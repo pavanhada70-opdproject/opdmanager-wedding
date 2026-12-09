@@ -1,4 +1,4 @@
-/* Install-as-app helper, shared by the family app and the vendor diary. */
+/* Install-as-app helper, shared by the family app and the event manager diary. */
 (function(){
  if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});
  var dp=null,ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1);

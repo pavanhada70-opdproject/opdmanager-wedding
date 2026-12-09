@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vendor Bookings · वेंडर बुकिंग</title>
+<title>Event Manager Bookings · इवेंट मैनेजर बुकिंग</title>
 <meta name="theme-color" content="#b0124a">
 <link rel="manifest" href="/vendor/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/v180.png">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vendor">
-<meta name="description" content="Free booking diary for wedding vendors: halwai, DJ, tent, photographer and more.">
+<meta name="description" content="Free booking diary for wedding event managers: halwai, DJ, tent, photographer and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -175,8 +175,8 @@ const API="https://ftlccyinrqrtweslmnai.supabase.co/functions/v1/vn";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const T={
-app:["वेंडर बुकिंग डायरी","Vendor booking diary"],welcome:["अपनी सारी बुकिंग एक जगह","All your bookings in one place"],
-welcomeS:["हलवाई, डीजे, टेंट, फोटोग्राफर और सभी शादी वेंडरों के लिए मुफ़्त। मोबाइल नंबर से खाता बनाएं।","Free for halwai, DJ, tent, photographers and every wedding vendor. Sign up with your mobile number."],
+app:["इवेंट मैनेजर बुकिंग डायरी","Event manager booking diary"],welcome:["अपनी सारी बुकिंग एक जगह","All your bookings in one place"],
+welcomeS:["हलवाई, डीजे, टेंट, फोटोग्राफर और सभी शादी इवेंट मैनेजरों के लिए मुफ़्त। मोबाइल नंबर से खाता बनाएं।","Free for halwai, DJ, tent, photographers and every wedding event manager. Sign up with your mobile number."],
 tin:["लॉग इन","Log in"],tup:["नया खाता","New account"],trs:["पासवर्ड भूले","Forgot password"],
 yourName:["आपका नाम*","Your name*"],biz:["दुकान / बिज़नेस का नाम*","Shop / business name*"],cat:["काम","Work type"],city:["शहर","City"],
 mobile:["मोबाइल नंबर*","Mobile number*"],pass:["पासवर्ड*","Password*"],newPass:["नया पासवर्ड (कम से कम 6 अक्षर)","New password (at least 6 characters)"],oldPass:["पुराना पासवर्ड","Current password"],
@@ -288,7 +288,7 @@ try{const d=await api("save",{id:curB?curB.id:undefined,data});if(curB)curB.data
 $("fB").addEventListener("submit",e=>{if(e.submitter&&e.submitter.value==="save"&&(!$("bClient").value.trim()||!$("bDate").value)){e.preventDefault();$("bErr").textContent=t("client")+" / "+t("date")}});
 $("bDel").onclick=async()=>{if(!delArm){delArm=1;$("bErr").textContent=t("sureDel");return}const r=curB;$("dB").close("cancel");try{await api("del",{id:r.id});rows=rows.filter(x=>x!==r);render();toast(t("deleted"))}catch(e){toast(errMsg(e))}};
 
-// ready WhatsApp templates for the vendor's own client
+// ready WhatsApp templates for the event manager's own client
 let cfR=null,cfKind="conf";
 const longDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`${WD[wd][lang]}, ${d} ${(lang?MON:MONH)[m-1]} ${y}`};
 function cfText(b,k){const E=lang,due=(+b.total||0)-(+b.adv||0),L=[],line="━━━━━━━━━━━━━━",nm=b.client+(E?" ji":" जी");
