@@ -203,6 +203,8 @@ textarea{min-height:120px}
     <h2 style="font-size:24px" data-t="byPlace">जगह के हिसाब से मेहमान</h2>
     <div id="places"></div>
   </div>
+  <div class="card" id="grpCard"><div class="row"><h2 style="font-size:22px;margin:0" class="grow" data-t="grpT"></h2><button type="button" class="btn alt" id="grpNew" data-t="grpNew"></button></div>
+    <p class="note" data-t="grpHelp"></p><div id="grpList"></div></div>
   <details class="card" id="addG">
     <summary><span class="mic" aria-hidden="true">+</span><span data-t="addGuest">नया मेहमान जोड़ें</span></summary>
     <form id="gform">
@@ -217,6 +219,7 @@ textarea{min-height:120px}
       </div>
       <label data-t="side">पक्ष</label><div class="chips" id="gSide"></div>
       <label data-t="invitedTo">किन कार्यक्रमों में</label><div class="chips" id="gFn"></div>
+      <label data-t="grpIn"></label><div class="chips" id="gGrp"></div>
       <label data-t="stayQ">ठहरना और आना</label><div class="chips"><button type="button" class="chip" id="gRoom" aria-pressed="false" data-t="needRoom">कमरा चाहिए</button><button type="button" class="chip" id="gPick" aria-pressed="false" data-t="needPick">स्टेशन से लाना है</button></div>
       <div class="row"><div class="grow"><label for="gArr" data-t="arrDate">आने की तारीख</label><input id="gArr" type="date" min="2027-02-25" max="2027-03-11"></div><div class="grow"><label for="gArrT" data-t="arrTime">आने का समय</label><input id="gArrT" type="time"></div></div>
       <p class="row" style="margin-top:14px"><button class="btn" data-t="save">सेव करें</button></p>
@@ -415,6 +418,23 @@ textarea{min-height:120px}
   <p class="note" id="vrNote"></p>
   <div class="row" style="margin-top:8px"><a class="btn wa grow" id="vrGo" target="_blank" rel="noopener" data-t="vrSend"></a><button class="btn alt" value="close" data-t="close"></button></div>
 </form></dialog>
+<dialog id="grEd"><form method="dialog" style="padding:18px">
+  <div class="row"><h2 style="font-size:22px;flex:1" data-t="grpEdit"></h2><button class="tag" value="close" aria-label="close">✕</button></div>
+  <label for="grName" data-t="grpName"></label><input id="grName">
+  <label data-t="grpFns"></label><div class="chips" id="grFns"></div>
+  <label data-t="grpMembers"></label><input id="grSearch" type="search" data-tp="search"><div id="grMem" style="max-height:40vh;overflow:auto;margin-top:6px"></div>
+  <div class="row" style="margin-top:12px"><button type="button" class="btn grow" id="grSave" data-t="save"></button><button type="button" class="btn alt" id="grDel" data-t="grpDel"></button></div>
+</form></dialog>
+<dialog id="grSend"><form method="dialog" style="padding:18px">
+  <div class="row"><h2 style="font-size:22px;flex:1" id="gsT"></h2><button class="tag" value="close" aria-label="close">✕</button></div>
+  <label data-t="gsKind"></label><div class="chips" id="gsKinds"></div>
+  <label data-t="gsFn"></label><div class="chips" id="gsFns"></div>
+  <label for="gsMsg" data-t="gsMsgL"></label><textarea id="gsMsg" rows="11" style="font-size:15px"></textarea>
+  <p class="note" data-t="gsNameHelp"></p>
+  <div class="card" style="background:var(--soft);padding:12px;margin:8px 0"><b data-t="gsOneT"></b><p class="note" data-t="gsOneH" style="margin:4px 0 8px"></p>
+    <a class="btn wa" id="gsNext" target="_blank" rel="noopener" style="width:100%"></a><p class="note" id="gsProg" style="margin:6px 0 0"></p><div id="gsList" style="max-height:28vh;overflow:auto;margin-top:6px"></div></div>
+  <div class="card" style="background:var(--soft);padding:12px;margin:8px 0"><b data-t="gsGrpT"></b><p class="note" data-t="gsGrpH" style="margin:4px 0 8px"></p><button type="button" class="btn alt" id="gsShare" style="width:100%" data-t="gsShare"></button></div>
+</form></dialog>
 <dialog id="upDlg"><form method="dialog" style="padding:18px">
   <h2 style="font-size:22px" data-t="upRevT"></h2><p class="note" data-t="upRevH"></p>
   <div id="upList"></div>
@@ -509,7 +529,12 @@ stayHelp:["मेहमान जोड़ते समय \"कमरा चा
 shagun:["शगुन और उपहार रजिस्टर","Shagun and gift register"],shshort:["शगुन","Shagun"],giver:["किसने दिया*","Given by*"],amount:["रकम (₹)","Amount (₹)"],gift:["उपहार","Gift"],shTotal:["कुल शगुन","Total shagun"],entries:["एंट्री","Entries"],
 expense:["रोज़ का खर्च","Daily expenses"],exshort:["खर्च","Expenses"],exWhat:["किस पर खर्च*","Spent on*"],exCat:["किस तरह का","Type"],exTotal:["कुल खर्च","Total spent"],exToday:["आज का खर्च","Spent today"],byWho:["किसने किया","Paid by"],spent:["नकद खर्च","Cash spent"],
 needs:["सामान की ज़रूरत","Items needed"],phone2:["दूसरा नंबर","Alternate number"],vpBtn:["📷 फोटो / सूची","📷 Photo / list"],vpListT:["📋 इस वेंडर को सामान की सूची","📋 Items list for this vendor"],vpListH:["सूची की फोटो लें या लिखें। सारा सामान सीधे इसी वेंडर के नाम जुड़ेगा, फिर व्हाट्सऐप से भेजें।","Photo or type the list. All items go straight to this vendor, then send on WhatsApp."],
-vpPhotosT:["📎 फोटो (रसीद, कोटेशन, सूची)","📎 Photos (receipts, quotes, lists)"],vpAdd:["📷 फोटो खींचें / जोड़ें","📷 Take / add a photo"],vpNone:["अभी कोई फोटो नहीं","No photos yet"],uploading:["⏳ अपलोड हो रहा है…","⏳ Uploading…"],vrBtn:["रिमाइंडर","Reminder"],vDelB:["🗑 यह विक्रेता हटाएं","🗑 Delete this vendor"],vDelC:["⚠️ पक्का? हटाने के लिए फिर दबाएं","⚠️ Sure? Tap again to delete"],waddr:["घर का पता","Home address"],wcname:["संपर्क व्यक्ति","Contact person"],wcphone:["संपर्क नंबर","Contact number"],bkT:["बुकिंग कन्फर्मेशन","Booking confirmation"],vrQ:["किस कार्यक्रम के लिए?","For which event?"],vrAll:["सभी कार्यक्रम","All events"],vrKind:["कौन सा संदेश भेजना है?","Which message to send?"],vrPrev:["संदेश (बदल सकते हैं)","Message (you can edit)"],vrSend:["व्हाट्सऐप पर भेजें","Send on WhatsApp"],vrLast:["आखिरी रिमाइंडर","Last reminder"],vNoteL:["बुकिंग की जानकारी / टिप्पणी (क्या-क्या शामिल है, शर्तें)","Booking details / notes (what is included, terms)"],vBookedH:["✅ बुक हो चुके","✅ Booked"],vOpenH:["⏳ अभी बुक नहीं","⏳ Not booked yet"],vDet:["पूरी जानकारी","Details"],vServ:["काम","Services"],vAmt:["रकम","Amount"],vAdv:["एडवांस","Advance"],vBal:["बाकी","Balance"],vPh:["फ़ोन","Phone"],vInc2:["ज़िम्मेदार","In charge"],vNoteH:["टिप्पणी","Notes"],vpSave:["💾 फोटो सेव करें","💾 Save photo"],vpNoteL:["यह क्या है? (रसीद, कोटेशन, सूची…)","What is it? (receipt, quote, list…)"],vpSavedAt:["✅ सेव हो गई। नीचे फोटो में दिख रही है","✅ Saved. It is shown under Photos"],vpN:["फोटो","Photos"],photoN:["फोटो","photos"],
+vpPhotosT:["📎 फोटो (रसीद, कोटेशन, सूची)","📎 Photos (receipts, quotes, lists)"],vpAdd:["📷 फोटो खींचें / जोड़ें","📷 Take / add a photo"],vpNone:["अभी कोई फोटो नहीं","No photos yet"],uploading:["⏳ अपलोड हो रहा है…","⏳ Uploading…"],vrBtn:["रिमाइंडर","Reminder"],grpT:["👥 मेहमानों के ग्रुप","👥 Guest groups"],grpNew:["+ नया ग्रुप","+ New group"],grpHelp:["गाँव वाले, दोस्त, खास रिश्तेदार जैसे ग्रुप बनाएं, तय करें किन कार्यक्रमों में बुलाना है, और एक ही संदेश पूरे ग्रुप को भेजें।","Make groups like village people, friends or close relatives, choose which events they are invited to, and send one message to the whole group."],
+grpIn:["ग्रुप","Groups"],grpEdit:["ग्रुप","Group"],grpName:["ग्रुप का नाम","Group name"],grpFns:["किन कार्यक्रमों में बुलाना है","Invited to"],grpMembers:["ग्रुप के मेहमान (टिक करें)","Guests in this group (tick)"],grpDel:["🗑 ग्रुप हटाएं","🗑 Delete group"],grpSend:["💬 पूरे ग्रुप को व्हाट्सऐप","💬 WhatsApp whole group"],grpEditB:["✎ बदलें","✎ Edit"],grpNone:["अभी कोई मेहमान नहीं। ✎ दबाकर जोड़ें।","No guests yet. Tap ✎ to add."],grpHeadOnly:["नया ग्रुप सिर्फ़ मुखिया बना सकते हैं।","Only the head can create or rename groups."],
+gsKind:["कौन सा संदेश?","Which message?"],gsFn:["किस कार्यक्रम के लिए?","For which event?"],gsMsgL:["संदेश (बदल सकते हैं)","Message (you can edit)"],gsNameHelp:["{name} की जगह हर मेहमान का नाम अपने आप आएगा।","{name} is replaced with each guest's name."],
+gsOneT:["1️⃣ हर मेहमान को अलग-अलग (नाम के साथ)","1️⃣ To each guest, one by one (with their name)"],gsOneH:["बटन दबाएं, व्हाट्सऐप में भेजें, वापस आएं, अगला नाम तैयार मिलेगा।","Tap, send in WhatsApp, come back: the next guest is ready."],gsNextB:["भेजें","Send to"],gsDone:["✅ सबको भेज दिया","✅ Sent to everyone"],gsNoPh:["नंबर नहीं","no number"],gsLeft:["बाकी","left"],
+gsGrpT:["2️⃣ व्हाट्सऐप ग्रुप या ब्रॉडकास्ट लिस्ट में","2️⃣ To a WhatsApp group or broadcast list"],gsGrpH:["एक बार में सबको। ब्रॉडकास्ट लिस्ट में हर किसी को अलग संदेश जाता है (उनके फ़ोन में आपका नंबर सेव होना चाहिए)।","Everyone at once. A broadcast list delivers it to each person privately (they must have your number saved)."],gsShare:["📤 व्हाट्सऐप में शेयर करें","📤 Share to WhatsApp"],
+gk_inv:["💌 निमंत्रण","💌 Invitation"],gk_tom:["🌙 कल है","🌙 Tomorrow"],gk_today:["🚩 आज है","🚩 Today"],gk_thanks:["🙏 धन्यवाद","🙏 Thank you"],vDelB:["🗑 यह विक्रेता हटाएं","🗑 Delete this vendor"],vDelC:["⚠️ पक्का? हटाने के लिए फिर दबाएं","⚠️ Sure? Tap again to delete"],waddr:["घर का पता","Home address"],wcname:["संपर्क व्यक्ति","Contact person"],wcphone:["संपर्क नंबर","Contact number"],bkT:["बुकिंग कन्फर्मेशन","Booking confirmation"],vrQ:["किस कार्यक्रम के लिए?","For which event?"],vrAll:["सभी कार्यक्रम","All events"],vrKind:["कौन सा संदेश भेजना है?","Which message to send?"],vrPrev:["संदेश (बदल सकते हैं)","Message (you can edit)"],vrSend:["व्हाट्सऐप पर भेजें","Send on WhatsApp"],vrLast:["आखिरी रिमाइंडर","Last reminder"],vNoteL:["बुकिंग की जानकारी / टिप्पणी (क्या-क्या शामिल है, शर्तें)","Booking details / notes (what is included, terms)"],vBookedH:["✅ बुक हो चुके","✅ Booked"],vOpenH:["⏳ अभी बुक नहीं","⏳ Not booked yet"],vDet:["पूरी जानकारी","Details"],vServ:["काम","Services"],vAmt:["रकम","Amount"],vAdv:["एडवांस","Advance"],vBal:["बाकी","Balance"],vPh:["फ़ोन","Phone"],vInc2:["ज़िम्मेदार","In charge"],vNoteH:["टिप्पणी","Notes"],vpSave:["💾 फोटो सेव करें","💾 Save photo"],vpNoteL:["यह क्या है? (रसीद, कोटेशन, सूची…)","What is it? (receipt, quote, list…)"],vpSavedAt:["✅ सेव हो गई। नीचे फोटो में दिख रही है","✅ Saved. It is shown under Photos"],vpN:["फोटो","Photos"],photoN:["फोटो","photos"],
 upT:["📋 सामान की सूची डालें","📋 Add a list of items"],upHelp:["हलवाई या किसी की दी हुई सूची की फोटो लें या यहाँ लिख दें। ऐप हर सामान को सही दुकान (टेंट, किराना, सब्ज़ी...) में बांट देगा।","Photo or type a list (e.g. from the halwai). The app sorts each item to the right shop: tent, kirana, vegetables and so on."],
 upPhoto:["📷 सूची की फोटो","📷 Photo of the list"],upTextL:["या यहाँ लिखें (हर लाइन में एक सामान)","Or type it here (one item per line)"],upFrom:["सूची किसने दी","List given by"],upGo:["सूची बांटें","Sort the list"],
 upWait:["⏳ सूची पढ़ रहे हैं…","⏳ Reading the list…"],upRevT:["सूची जांच लें","Check the list"],upRevH:["हर सामान की दुकान सही है? बदलनी हो तो चुनें। फिर जोड़ें।","Is each item's shop right? Change it if needed, then add."],upAdd:["सारा सामान जोड़ें","Add all items"],upNone:["सूची में कोई सामान नहीं मिला","No items found in the list"],
@@ -595,9 +620,9 @@ if(fresh){Object.assign(S,{guests:[],needs:[],shagun:[],exp:[],family:[],custom:
 S.vendors.forEach(v=>{v.name="";v.phone="";v.total=0;v.paid=0;v.inc=0;v.st=["halwai","photo","dj","tent"].includes(v.cat)?2:0})}
 const COLLS=["guests","vendors","needs","slots","family","shagun","exp","custom","sugg"],ORD={guests:-1,needs:-1,shagun:-1,sugg:-1};
 let last=(C&&C.last)||{},rev=(C&&C.rev)||0,pushing=false,again=false,online=false;
-function snap(){const m={};COLLS.forEach(c=>(S[c]||[]).forEach(x=>m[c+"|"+x.id]=JSON.stringify(x)));for(const k in S.done)m["done|"+k]=JSON.stringify(S.done[k]);for(const k in S.assign)m["assign|"+k]=JSON.stringify(S.assign[k]);m["settings|main"]=JSON.stringify({msg:S.msg,tpl:S.tpl,head:S.head,hl:S.hl,wd:S.wd});return m}
+function snap(){const m={};COLLS.forEach(c=>(S[c]||[]).forEach(x=>m[c+"|"+x.id]=JSON.stringify(x)));for(const k in S.done)m["done|"+k]=JSON.stringify(S.done[k]);for(const k in S.assign)m["assign|"+k]=JSON.stringify(S.assign[k]);m["settings|main"]=JSON.stringify({msg:S.msg,tpl:S.tpl,head:S.head,hl:S.hl,wd:S.wd,grps:S.grps});return m}
 function fromMap(m){const o={done:{},assign:{}};COLLS.forEach(c=>o[c]=[]);for(const k in m){const i=k.indexOf("|"),c=k.slice(0,i),id=k.slice(i+1);let v;try{v=JSON.parse(m[k])}catch(e){continue}
-if(o[c]&&Array.isArray(o[c]))o[c].push(v);else if(c==="done"||c==="assign")o[c][id]=v;else if(c==="settings"&&v){if(v.msg)o.msg=v.msg;if(v.tpl)o.tpl=v.tpl;if(v.head!==undefined)o.head=v.head;if(v.hl)o.hl=v.hl;if(v.wd)o.wd=v.wd}}
+if(o[c]&&Array.isArray(o[c]))o[c].push(v);else if(c==="done"||c==="assign")o[c][id]=v;else if(c==="settings"&&v){if(v.msg)o.msg=v.msg;if(v.tpl)o.tpl=v.tpl;if(v.head!==undefined)o.head=v.head;if(v.hl)o.hl=v.hl;if(v.wd)o.wd=v.wd;if(v.grps)o.grps=v.grps}}
 COLLS.forEach(c=>o[c].sort((a,b)=>(ORD[c]||1)*(a.id>b.id?1:a.id<b.id?-1:0)));return o}
 const cache=()=>{try{localStorage.setItem("wm-real-1",JSON.stringify({S,last,rev,wid:ses&&ses.wid}))}catch(e){}};
 const setSync=ok=>{online=ok;$("sync").style.background=ok?"#3ccf6e":"#f5a400";$("sync").title=ok?"":t("offline")};
@@ -614,7 +639,7 @@ const before=snap(),pend={};for(const k in before)if(last[k]!==before[k])pend[k]
 if(first)last={};res.rows.forEach(x=>{const k=x.c+"|"+x.id;if(+x.del)delete last[k];else last[k]=x.data;rev=Math.max(rev,+x.rev)});
 if(first&&!res.rows.length){cache();push();return true}
 const m=Object.assign({},last);for(const k in pend){if(pend[k]===null)delete m[k];else m[k]=pend[k]}
-const o=fromMap(m);COLLS.forEach(c=>S[c]=o[c]);S.done=o.done;S.assign=o.assign;if(o.msg)S.msg=o.msg;if(o.tpl)S.tpl=o.tpl;if(o.head!==undefined)S.head=o.head;if(o.hl)S.hl=o.hl;if(o.wd)S.wd=o.wd;
+const o=fromMap(m);COLLS.forEach(c=>S[c]=o[c]);S.done=o.done;S.assign=o.assign;if(o.msg)S.msg=o.msg;if(o.tpl)S.tpl=o.tpl;if(o.head!==undefined)S.head=o.head;if(o.hl)S.hl=o.hl;if(o.wd)S.wd=o.wd;if(o.grps)S.grps=o.grps;
 if(ensureSlots())pend.slots=1;for(const c of CAT)if(!S.vendors.some(v=>v.cat===c[0]))S.vendors.push({id:"v-"+c[0],cat:c[0],name:"",st:0,total:0,paid:0,phone:""});
 cache();if(Object.keys(pend).length)push();if((res.rows.length||first)&&!busy())render();return true}
 const save=()=>{cache();push()};
@@ -659,7 +684,7 @@ $("soon").innerHTML=soon.map(v=>{const c=catOf(v.cat);return`<div class="item"><
 $("homeRem").innerHTML=upcoming().slice(0,3).map(remRow).join("")||t("allSent");
 $("nextTasks").innerHTML=at.filter(x=>!S.done[x.id]).slice(0,5).map(x=>`<div class="task"><input type="checkbox" data-task="${esc(x.id)}" aria-label="done"><span>${esc(pick(x.txt))}</span></div>`).join("")}
 
-function renderGuests(){const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0);
+function renderGuests(){renderGroups();const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0);
 const pl={};G.forEach(g=>{pl[g.place]=(pl[g.place]||0)+ +g.n});const ps=Object.entries(pl).sort((a,b)=>b[1]-a[1]),mx=ps.length?ps[0][1]:1;
 $("gstats").innerHTML=stat(tot,t("sGuests"))+stat(ps.length,t("sPlaces"))+stat(`${G.filter(g=>g.st>0).length}/${G.length}`,t("sInv"))+stat(G.filter(g=>g.st===3).reduce((a,g)=>a+ +g.n,0),t("sConf"));
 $("places").innerHTML=ps.map(([p,n])=>`<div class="item" style="display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px"><b>${esc(p)}</b><div class="bar"><i style="width:${n/mx*100}%"></i></div><span class="num">${n}</span></div>`).join("");
@@ -671,7 +696,7 @@ const fv=$("gFilter").value||"all";$("gFilter").innerHTML=`<option value="all">$
 const q=$("gSearch").value.trim().toLowerCase();
 const list=G.filter(g=>(fv==="all"||g.st==fv)&&(!q||(g.name+" "+g.place).toLowerCase().includes(q)));
 $("glist").innerHTML=list.map(g=>{const ph=String(g.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;const txt=encodeURIComponent(S.msg.replaceAll("{name}",g.name));
-return`<div class="item"><div class="who"><b>${esc(g.name)}</b><small>${esc(g.place)} · ${esc(g.n)} ${t("people")} · ${esc(pick(SIDES[g.side]||SIDES[0]))}<br>${g.fn.map(fname).map(esc).join(", ")}${g.room?" · 🛏 "+t("room"):""}${g.pick?" · 🚉 "+t("pickups"):""}${g.by?" · ✉ "+esc(memName(g.by)):""}</small></div>
+return`<div class="item"><div class="who"><b>${esc(g.name)}</b><small>${esc(g.place)} · ${esc(g.n)} ${t("people")} · ${esc(pick(SIDES[g.side]||SIDES[0]))}<br>${g.fn.map(fname).map(esc).join(", ")}${g.room?" · 🛏 "+t("room"):""}${g.pick?" · 🚉 "+t("pickups"):""}${g.by?" · ✉ "+esc(memName(g.by)):""}${(g.grp||[]).length?" · 👥 "+esc(grps().filter(x=>g.grp.includes(x.id)).map(x=>x.name).join(", ")):""}</small></div>
 <button class="tag t${g.st}" data-gst="${g.id}">${esc(pick(ST[g.st]))}</button>
 <a class="btn wa" href="https://wa.me/${num}?text=${txt}" target="_blank" rel="noopener" data-wa="${g.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.2 1.5z"/></svg>${num?t("send"):t("noPhone")}</a>
 <button class="tag" data-gdel="${g.id}" aria-label="${t("remove")}">✕</button></div>`}).join("");
@@ -782,6 +807,53 @@ function openVR(v,kind){if(!v)return;vrV=v;const fs=vEv(v),td=isoToday();const n
 $("vrDlg").addEventListener("click",e=>{const b=e.target.closest("[data-vrf],[data-vrk]");if(!b)return;if(b.dataset.vrf)vrF=b.dataset.vrf;else vrK=b.dataset.vrk;drawVR()});
 $("vrMsg").oninput=vrLink;
 $("vrGo").addEventListener("click",()=>{const v=S.vendors.find(x=>String(x.id)===String(vrV.id))||vrV;if(vrK==="book")v.bk=isoToday();v.rs=Object.assign({},v.rs,{[vrF]:isoToday()+" "+(VRK.find(x=>x[0]===vrK)||VRK[0])[1][L()]});save();setTimeout(renderVendors,300)});
+let grCur=null,grMemSel=new Set(),grFnSel=new Set(),gsG=null,gsK="inv",gsF="",gsQ=0;
+const DEF_GRPS=[["खास रिश्तेदार","Close relatives"],["गाँव वाले","Village people"],["दोस्त","Friends"],["ऑफिस / साथी","Office / colleagues"],["पड़ोसी","Neighbours"]];
+function grps(){if(!S.grps){S.grps=DEF_GRPS.map((x,i)=>({id:"g"+(i+1),name:x[L()],fns:GFN.map(f=>f.k)}));if(isHead())save()}return S.grps}
+const inGrp=(g,gr)=>(g.grp||[]).includes(gr.id);
+function renderGroups(){const G=grps();$("grpNew").hidden=!isHead();
+ $("grpList").innerHTML=G.map(gr=>{const m=S.guests.filter(g=>inGrp(g,gr)),ppl=m.reduce((a,g)=>a+ +g.n,0);return`<div class="item"><div class="who"><b>${esc(gr.name)} <span class="tag">${m.length} · ${ppl} ${t("people")}</span></b><small>${(gr.fns||[]).map(fname).map(esc).join(", ")||"—"}</small></div>
+ <button type="button" class="tag" data-gred="${gr.id}">${t("grpEditB")}</button>${m.length?`<button type="button" class="btn wa" style="min-height:38px;padding:6px 14px;font-size:14px" data-grsend="${gr.id}">${t("grpSend")}</button>`:`<small class="note">${t("grpNone")}</small>`}</div>`}).join("");
+ $("gGrp").innerHTML=G.map(gr=>`<button type="button" class="chip" data-ggrp="${gr.id}" aria-pressed="${gGrpSel.has(gr.id)}">${esc(gr.name)}</button>`).join("")}
+let gGrpSel=new Set();
+function openGrEd(gr){grCur=gr;const h=isHead();$("grName").value=gr?gr.name:"";$("grName").disabled=!h;grFnSel=new Set(gr?gr.fns||[]:GFN.map(f=>f.k));grMemSel=new Set(gr?S.guests.filter(g=>inGrp(g,gr)).map(g=>String(g.id)):[]);$("grDel").hidden=!gr||!h;$("grSearch").value="";drawGrEd();$("grEd").showModal()}
+function drawGrEd(){$("grFns").innerHTML=GFN.map(f=>`<button type="button" class="chip" data-grf="${f.k}" aria-pressed="${grFnSel.has(f.k)}" ${isHead()?"":"disabled"}>${esc(fname(f.k))}</button>`).join("");
+ const q=$("grSearch").value.trim().toLowerCase();$("grMem").innerHTML=S.guests.filter(g=>!q||(g.name+" "+g.place).toLowerCase().includes(q)).map(g=>`<label class="task" style="font-weight:400;margin:0;display:flex;gap:10px;align-items:center;padding:6px 0"><input type="checkbox" data-grm="${g.id}" ${grMemSel.has(String(g.id))?"checked":""} style="width:22px;height:22px"><span class="grow">${esc(g.name)} <small class="note">· ${esc(g.place)} · ${esc(g.n)}${g.phone?"":" · "+t("gsNoPh")}</small></span></label>`).join("")||`<p class="note">—</p>`}
+$("grEd").addEventListener("click",e=>{const f=e.target.closest("[data-grf]");if(f){grFnSel.has(f.dataset.grf)?grFnSel.delete(f.dataset.grf):grFnSel.add(f.dataset.grf);drawGrEd()}});
+$("grEd").addEventListener("change",e=>{const c=e.target.closest("[data-grm]");if(c){c.checked?grMemSel.add(c.dataset.grm):grMemSel.delete(c.dataset.grm)}});
+$("grSearch").oninput=drawGrEd;
+$("grSave").onclick=()=>{let gr=grCur;const nm=$("grName").value.trim();if(!gr){if(!isHead()){toast(t("grpHeadOnly"));return}if(!nm){$("grName").focus();return}gr={id:"g"+Date.now(),name:nm,fns:[]};S.grps=[...grps(),gr]}
+ else gr=grps().find(x=>x.id===gr.id)||gr;if(isHead()){if(nm)gr.name=nm;gr.fns=[...grFnSel]}
+ S.guests.forEach(g=>{const has=inGrp(g,gr),want=grMemSel.has(String(g.id));if(has!==want)g.grp=want?[...(g.grp||[]),gr.id]:(g.grp||[]).filter(x=>x!==gr.id)});
+ save();$("grEd").close();renderGuests();toast(t("saved"))};
+$("grDel").onclick=()=>{if(!grCur||!confirm(t("grpDel")+"?"))return;S.grps=grps().filter(x=>x.id!==grCur.id);S.guests.forEach(g=>{if(inGrp(g,grCur))g.grp=g.grp.filter(x=>x!==grCur.id)});save();$("grEd").close();renderGuests()};
+$("grpNew").onclick=()=>openGrEd(null);
+const GSK=["inv","tom","today","thanks"];
+function gsText(){const E=L(),f=FN.find(x=>x.k===gsF)||GFN[0],dt=`${f.d} ${E?"March":"मार्च"} 2027 (${pick(f.wd)})`,pl=pick(f.venue),hm0=/home|घर/i.test(pl)&&S.wd&&S.wd.addr,map="https://maps.google.com/?q="+encodeURIComponent([hm0?S.wd.addr:pl,S.wd&&S.wd.city].filter(Boolean).join(", "));
+ const me=S.family.find(m=>m.id==S.me)||{},fam=famName(),fnN=fname(f.k);
+ const top={inv:E?"💌 *Invitation*":"💌 *सादर निमंत्रण*",tom:E?"🌙 *Tomorrow is the day!*":"🌙 *कल है शुभ अवसर*",today:E?"🚩 *Today!*":"🚩 *आज है शुभ अवसर*",thanks:E?"🙏 *Thank you*":"🙏 *हार्दिक धन्यवाद*"}[gsK];
+ const body={inv:E?`Dear *{name}* ji 🙏\n\nWith great joy, the ${fam} family warmly invites you and your family to the *${fnN}*.\n\nYour presence will make the occasion truly special. 🌸`:`आदरणीय *{name}* जी 🙏\n\nबड़े हर्ष के साथ ${fam} परिवार आपको सपरिवार *${fnN}* में सादर आमंत्रित करता है।\n\nआपकी उपस्थिति से कार्यक्रम की शोभा बढ़ेगी। 🌸`,
+  tom:E?`Dear *{name}* ji 🙏\n\nTomorrow is the *${fnN}*. Kindly grace the occasion and make the ambience brighter with your presence. 🌸`:`आदरणीय *{name}* जी 🙏\n\nकल *${fnN}* है। कृपया पधारकर अपनी उपस्थिति से माहौल को और भी खुशनुमा बनाएं। 🌸`,
+  today:E?`Dear *{name}* ji 🙏\n\nToday is the *${fnN}*! We are waiting to welcome you. 🌸`:`आदरणीय *{name}* जी 🙏\n\nआज *${fnN}* है! हम आपके स्वागत की राह देख रहे हैं। 🌸`,
+  thanks:E?`Dear *{name}* ji 🙏\n\nThank you for blessing the *${fnN}* with your presence. It meant a lot to our family. 💐`:`आदरणीय *{name}* जी 🙏\n\n*${fnN}* में पधारकर आशीर्वाद देने के लिए हार्दिक धन्यवाद। आपका आना हमारे परिवार के लिए बहुत खास रहा। 💐`}[gsK];
+ const det=gsK==="thanks"?"":`\n\n📅 *${dt}*\n⏰ ${pick(f.time)}\n📍 ${pl}\n🗺 ${map}${f.dress?`\n👗 ${E?"Dress":"पोशाक"}: ${pick(f.dress)}`:""}`;
+ return wHead({top})+"\n"+body+det+`\n\n${E?"With love":"सप्रेम"},\n${me.name?me.name+" & ":""}${fam} ${E?"family":"परिवार"}`}
+const gsMembers=()=>S.guests.filter(g=>inGrp(g,gsG));
+const gsKey=()=>gsG.id+"|"+gsK+"|"+gsF;
+function waNum(p){const d=String(p||"").replace(/\D/g,"");return d.length===10?"91"+d:d}
+function drawGs(){$("gsKinds").innerHTML=GSK.map(k=>`<button type="button" class="chip" data-gsk="${k}" aria-pressed="${gsK===k}">${t("gk_"+k)}</button>`).join("");
+ $("gsFns").innerHTML=(gsG.fns&&gsG.fns.length?gsG.fns:GFN.map(f=>f.k)).map(k=>{const f=FN.find(x=>x.k===k);return`<button type="button" class="chip" data-gsf="${k}" aria-pressed="${gsF===k}">${esc(fname(k))} · ${f.d}</button>`}).join("");drawGsQ()}
+function drawGsQ(){const M=gsMembers(),K=gsKey(),todo=M.filter(g=>g.phone&&!(g.gs&&g.gs[K])),nx=todo[0],msg=$("gsMsg").value;
+ if(nx){$("gsNext").href=`https://wa.me/${waNum(nx.phone)}?text=${encodeURIComponent(msg.replaceAll("{name}",nx.name))}`;$("gsNext").textContent=`${t("gsNextB")}: ${nx.name} (${M.filter(g=>g.phone).length-todo.length+1}/${M.filter(g=>g.phone).length})`;$("gsNext").dataset.gid=nx.id;$("gsNext").style.pointerEvents=""}
+ else{$("gsNext").removeAttribute("href");$("gsNext").textContent=t("gsDone");$("gsNext").dataset.gid="";$("gsNext").style.pointerEvents="none"}
+ $("gsProg").textContent=`${todo.length} ${t("gsLeft")}`;
+ $("gsList").innerHTML=M.map(g=>`<div class="row" style="padding:3px 0;font-size:14px"><span class="grow">${g.gs&&g.gs[K]?"✅":g.phone?"⏳":"⚠️"} ${esc(g.name)}</span><small class="note">${g.phone?esc(g.phone):t("gsNoPh")}</small></div>`).join("")}
+function openGs(gr){gsG=gr;const td=isoToday(),fs=gr.fns&&gr.fns.length?gr.fns:GFN.map(f=>f.k);gsF=fs.find(k=>{const f=FN.find(x=>x.k===k);return"2027-03-"+String(f.d).padStart(2,"0")>=td})||fs[0];gsK="inv";
+ $("gsT").textContent="📤 "+gr.name;$("gsMsg").value=gsText();drawGs();$("grSend").showModal()}
+$("grSend").addEventListener("click",e=>{const k=e.target.closest("[data-gsk]"),f=e.target.closest("[data-gsf]");if(k)gsK=k.dataset.gsk;else if(f)gsF=f.dataset.gsf;else return;$("gsMsg").value=gsText();drawGs()});
+$("gsMsg").oninput=drawGsQ;
+$("gsNext").addEventListener("click",()=>{const id=$("gsNext").dataset.gid;if(!id)return;const g=S.guests.find(x=>String(x.id)===id);if(!g)return;const K=gsKey();g.gs=Object.assign({},g.gs,{[K]:isoToday()});if(gsK==="inv"&&g.st===0)g.st=1;save();setTimeout(()=>{drawGsQ();renderGuests()},400)});
+$("gsShare").onclick=()=>shareText($("gsMsg").value.replaceAll("*{name}* ji","all").replaceAll("*{name}* जी","सभी").replaceAll("{name}",L()?"all":"सभी"));
 function famName(){return S.hl&&S.hl.name||ses&&ses.name||(L()?"our family":"हमारे परिवार")}
 function vPage(v){const me=S.family.find(m=>m.id==S.me)||{},uq=a=>[...new Set(a.filter(Boolean))];
 const e=vFns(v).map(k=>{const f=FN.find(x=>x.k===k),sls=S.slots.filter(sl=>sl.fn===k&&vFor(sl.cat)===v).sort((a,b)=>mins(a.time)-mins(b.time));
@@ -870,6 +942,9 @@ else if(d.wa){const g=S.guests.find(x=>x.id==d.wa);if(g.st===0){g.st=1;save();se
 else if(d.gdel){const i=S.guests.findIndex(x=>x.id==d.gdel),g=S.guests[i];S.guests.splice(i,1);save();render();toast(t("deleted")+": "+g.name,()=>{S.guests.splice(i,0,g);save();render()})}
 else if(d.vphoto){openVP(S.vendors.find(x=>x.id==d.vphoto))}
 else if(d.vrem){openVR(S.vendors.find(x=>x.id==d.vrem))}
+else if(d.gred){openGrEd(grps().find(x=>x.id===d.gred))}
+else if(d.grsend){openGs(grps().find(x=>x.id===d.grsend))}
+else if(d.ggrp){gGrpSel.has(d.ggrp)?gGrpSel.delete(d.ggrp):gGrpSel.add(d.ggrp);renderGroups()}
 else if(d.vbk){const v=S.vendors.find(x=>x.id==d.vbk);openVR(v,v&&v.st>=2?(v.bk?"gen":"book"):"msg")}
 else if(d.ngot){const n=S.needs.find(x=>x.id==d.ngot);n.st=n.st===2?1:2;save();renderNeeds();renderHome()}
 else if(d.nrem){S.needs.forEach(n=>{if(nKey(n)===d.nrem&&n.st===1)n.rem=isoToday()});save();setTimeout(renderNeeds,300)}
@@ -909,7 +984,7 @@ $("nform").onsubmit=e=>{e.preventDefault();const item=$("nItem").value.trim();if
 $("nItem").value="";$("nQty").value="";renderNeeds();renderHome();toast(t("saved")+": "+item)};$("gFilter").onchange=renderGuests;
 $("msg").oninput=e=>{S.msg=e.target.value;save()};$("msg").onchange=renderGuests;
 $("gform").onsubmit=e=>{e.preventDefault();const name=$("gName").value.trim(),place=$("gPlace").value.trim();if(!name||!place)return;
-S.guests.unshift({id:Date.now(),name,place,n:Math.max(1,+$("gCount").value||1),phone:$("gPhone").value.trim(),side:gSide,fn:[...gFn],st:0,room:$("gRoom").getAttribute("aria-pressed")==="true"?1:0,pick:$("gPick").getAttribute("aria-pressed")==="true"?1:0,arr:$("gArr").value,arrT:$("gArrT").value,by:S.me});$("gRoom").setAttribute("aria-pressed","false");$("gPick").setAttribute("aria-pressed","false");save();
+S.guests.unshift({id:Date.now(),name,place,n:Math.max(1,+$("gCount").value||1),phone:$("gPhone").value.trim(),side:gSide,fn:[...gFn],st:0,room:$("gRoom").getAttribute("aria-pressed")==="true"?1:0,pick:$("gPick").getAttribute("aria-pressed")==="true"?1:0,arr:$("gArr").value,arrT:$("gArrT").value,by:S.me,grp:[...gGrpSel]});gGrpSel=new Set();$("gRoom").setAttribute("aria-pressed","false");$("gPick").setAttribute("aria-pressed","false");save();
 $("gform").reset();$("gCount").value=1;render();toast(t("saved")+": "+name)};
 $("tform").onsubmit=e=>{e.preventDefault();const v=$("tNew").value.trim();if(!v)return;S.custom.push({id:"c"+Date.now(),txt:v});save();$("tNew").value="";
 const k=document.querySelector('#tlist details[data-g="c"]');renderTasks();document.querySelector('#tlist details[data-g="c"]').open=true;renderHome();toast(t("saved"))};
