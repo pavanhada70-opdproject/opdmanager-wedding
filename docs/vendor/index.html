@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vendor Bookings · वेंडर बुकिंग</title>
 <meta name="theme-color" content="#b0124a">
+<link rel="manifest" href="/vendor/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/v180.png">
+<link rel="icon" href="/icons/v192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vendor">
 <meta name="description" content="Free booking diary for wedding vendors: halwai, DJ, tent, photographer and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
@@ -313,5 +319,6 @@ try{me=JSON.parse(localStorage.vn_me||"null")}catch(e){me=null}
 show();if(tok&&me){load().then(()=>{if(imp)askImport()});api("me").then(d=>{me=d.me;localStorage.vn_me=JSON.stringify(me);paintStatic();render()}).catch(()=>{})}
 }
 </script>
+<script src="/install.js" defer></script>
 </body>
 </html>

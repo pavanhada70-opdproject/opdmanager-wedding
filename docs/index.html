@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wedding Manager</title>
 <meta name="theme-color" content="#b0124a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/w180.png">
+<link rel="icon" href="/icons/w192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="शादी">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -943,11 +949,12 @@ ${m.rel!=="self"?`<label for="pfRel">${t("relation")}</label><select id="pfRel">
 <div class="row"><div class="grow"><label for="pfG">${t("groom")}</label><input id="pfG" ${dis} value="${esc(w.groom||"")}"></div><div class="grow"><label for="pfB">${t("bride")}</label><input id="pfB" ${dis} value="${esc(w.bride||"")}"></div></div>
 <label for="pfC">${t("wcity")}</label><input id="pfC" ${dis} value="${esc(w.city||"")}">${h?`<p class="row" style="margin-top:10px"><button type="button" class="btn" id="pfSaveW">${t("save")}</button></p>`:""}</div>
 <div class="pfsec"><h3>${t("shareT")}</h3>${h?`<p><button type="button" class="btn wa" style="width:100%" id="invOpen">${t("invBtn")}</button></p>`:""}<p style="margin:8px 0 0"><button type="button" class="btn alt" style="width:100%" id="pfRec">${t("recBtn")}</button></p></div>
-<div class="pfsec row"><span class="grow">${t("acctT")}</span><button type="button" class="btn alt" id="logoutBtn">${t("logout")}</button></div>`;
+${window.wmCanInstall&&wmCanInstall()?`<div class="pfsec"><button type="button" class="btn" style="width:100%" id="pfInst">📲 ${L()?"Install as an app":"ऐप की तरह इंस्टॉल करें"}</button></div>`:""}<div class="pfsec row"><span class="grow">${t("acctT")}</span><button type="button" class="btn alt" id="logoutBtn">${t("logout")}</button></div>`;
 $("pfDlg").showModal()}
 $("pfDlg").addEventListener("click",async e=>{if(e.target===$("pfDlg")){$("pfDlg").close();return}const b=e.target.closest("button");if(!b)return;
  if(b.id==="pfX")$("pfDlg").close();
  else if(b.id==="pfRec")shareText(t("recMsg"));
+ else if(b.id==="pfInst"){$("pfDlg").close();window.wmInstall&&wmInstall()}
  else if(b.id==="invOpen")$("pfDlg").close();
  else if(b.id==="pfSaveMe"){const m=mem(S.me);if(!m)return;const n=$("pfName").value.trim();if(n)m.name=n;m.phone=$("pfPhone").value.trim();if($("pfRel"))m.rel=$("pfRel").value;save();render();toast(t("saved"));$("pfDlg").close()}
  else if(b.id==="pfSaveW"){const nm=$("pfW").value.trim();S.wd={groom:$("pfG").value.trim(),bride:$("pfB").value.trim(),city:$("pfC").value.trim()};
@@ -1032,5 +1039,6 @@ window.__askMatch=match;
 })();
 }
 </script>
+<script src="/install.js" defer></script>
 </body>
 </html>

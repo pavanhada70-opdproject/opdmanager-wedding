@@ -1,0 +1,2 @@
+{"name":"Vendor Bookings · वेंडर बुकिंग","short_name":"Vendor","description":"Booking diary for wedding vendors","id":"/vendor/","start_url":"/vendor/?src=app","scope":"/vendor/","display":"standalone","orientation":"portrait","background_color":"#fbf7f8","theme_color":"#b0124a","lang":"hi",
+"icons":[{"src":"/icons/v192.png","sizes":"192x192","type":"image/png"},{"src":"/icons/v512.png","sizes":"512x512","type":"image/png"},{"src":"/icons/v512m.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
