@@ -30,6 +30,12 @@ button{cursor:pointer}
 .top h1{font-size:20px;flex:1;display:flex;align-items:center;gap:10px}
 .top h1::before{content:"💍";display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--red),var(--red2));font-size:18px;flex:none;box-shadow:0 4px 12px color-mix(in srgb,var(--red) 35%,transparent)}
 #meBtn{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.pfbtn{width:40px;height:40px;border-radius:50%;border:2px solid color-mix(in srgb,var(--red) 40%,transparent);background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-weight:800;font-size:17px;flex:none;display:grid;place-items:center}
+#pfDlg{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(430px,100vw);border-radius:24px 0 0 24px;padding:0}
+#pfDlg[open]{animation:pfIn .22s ease-out}@keyframes pfIn{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+#pfBody{padding:18px 18px 40px}.pfhead{display:flex;gap:12px;align-items:center;margin-bottom:6px}.pfhead .pfbtn{width:56px;height:56px;font-size:24px}
+.pfsec{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;background:var(--card2)}.pfsec h3{margin:0 0 4px;font-size:16px}
+.nudge{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:15;width:min(560px,94vw);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px -10px #0005;padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .lang{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
 .lang button{background:none;border:0;color:var(--mute);padding:4px 14px;min-height:36px;font-weight:700;border-radius:999px}
 .lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
@@ -143,7 +149,10 @@ textarea{min-height:120px}
   <div class="lang" role="group" aria-label="Language">
     <button id="lhi" aria-pressed="true">हिंदी</button><button id="len" aria-pressed="false">English</button>
   </div>
+  <button class="pfbtn" id="pfBtn" type="button" aria-label="Profile"></button>
 </header>
+<dialog id="pfDlg"><div id="pfBody"></div></dialog>
+<div id="nudge" class="nudge" hidden><div class="grow"><b id="nudgeT"></b><br><small id="nudgeS"></small></div><div class="row"><button type="button" class="btn wa" id="nudgeGo"></button><button type="button" class="btn alt" id="nudgeX"></button></div></div>
 
 <section class="view" id="v-home">
   <div class="hero">
@@ -392,7 +401,12 @@ textarea{min-height:120px}
 <script>
 {
 const T={
-app:["शादी प्रबंधक","Wedding Manager"],lt_in:["लॉग इन","Log in"],lt_up:["नई शादी","New wedding"],lt_v:["🛠 वेंडर हैं?","🛠 Vendor?"],wid:["वेडिंग ID","Wedding ID"],wname:["शादी / परिवार का नाम","Wedding / family name"],
+app:["शादी प्रबंधक","Wedding Manager"],lt_in:["लॉग इन","Log in"],pfT:["प्रोफ़ाइल","Profile"],myInfo:["मेरी जानकारी","My details"],wedInfo:["शादी की जानकारी","Wedding details"],groom:["दूल्हे का नाम","Groom's name"],bride:["दुल्हन का नाम","Bride's name"],wcity:["शहर / गाँव","City / village"],
+onlyHeadEdit:["इसे सिर्फ़ मुखिया बदल सकते हैं","Only the head can change this"],shareT:["शेयर करें","Share"],recBtn:["💌 शादी की तैयारी कर रहे किसी अपने को भेजें","💌 Send to someone planning a wedding"],
+recMsg:["🙏 नमस्ते! हम अपनी शादी की सारी तैयारी (मेहमान, न्योते, वेंडर, खर्च, रिमाइंडर) एक मुफ़्त ऐप से कर रहे हैं। बहुत आसान है, हिंदी में भी है।\nआपके घर भी शादी है तो ज़रूर आज़माएं:\nhttps://wedding.opdmanager.in\n“नई शादी” दबाकर 1 मिनट में शुरू करें।","🙏 Hi! We're planning our whole wedding (guests, invites, vendors, expenses, reminders) on a free app. It's simple and works in Hindi too.\nIf there's a wedding in your family, try it:\nhttps://wedding.opdmanager.in\nTap “New wedding” to start in a minute."],
+nudgeT:["किसी अपने के घर भी शादी है?","Someone you love planning a wedding?"],nudgeS:["उन्हें यह मुफ़्त ऐप भेजें, तैयारी आसान हो जाएगी।","Send them this free app to make planning easier."],later:["बाद में","Later"],
+nudgeHeadT:["परिवार को ऐप में जोड़ा?","Invited your family yet?"],nudgeHeadS:["सब मिलकर काम बांटें: ID और पासवर्ड व्हाट्सऐप पर भेजें।","Share the work: send the ID and password on WhatsApp."],
+lt_up:["नई शादी","New wedding"],lt_v:["🛠 वेंडर हैं?","🛠 Vendor?"],wid:["वेडिंग ID","Wedding ID"],wname:["शादी / परिवार का नाम","Wedding / family name"],
 lpIn:["पासवर्ड","Password"],lpUp:["आपका पासवर्ड (कम से कम 6 अक्षर)","Your password (at least 6 characters)"],lhIn:["परिवार के सदस्य: मुखिया ने जो ID और पासवर्ड भेजा है, वह डालें।","Family members: enter the ID and password the head sent you."],
 lhUp:["आप इस शादी के मुखिया बनेंगे। ID छोटा और आसान रखें, जैसे hada-2027। बाद में परिवार के लिए अलग पासवर्ड बनाकर शेयर करेंगे।","You become the head of this wedding. Keep the ID short, like hada-2027. You'll set a separate family password to share."],
 goIn:["लॉग इन करें","Log in"],goUp:["शादी बनाएं","Create wedding"],goJoin:["आगे बढ़ें","Continue"],whoAreYou:["आप कौन हैं? अपना नाम चुनें","Who are you? Pick your name"],orNew:["नाम नहीं है? नीचे लिखें और रिश्ता चुनें।","Not listed? Type your name and pick your relation."],relation:["दूल्हे / परिवार से रिश्ता","Relation to the groom / family"],
@@ -513,9 +527,9 @@ if(fresh){Object.assign(S,{guests:[],needs:[],shagun:[],exp:[],family:[],custom:
 S.vendors.forEach(v=>{v.name="";v.phone="";v.total=0;v.paid=0;v.inc=0;v.st=["halwai","photo","dj","tent"].includes(v.cat)?2:0})}
 const COLLS=["guests","vendors","needs","slots","family","shagun","exp","custom","sugg"],ORD={guests:-1,needs:-1,shagun:-1,sugg:-1};
 let last=(C&&C.last)||{},rev=(C&&C.rev)||0,pushing=false,again=false,online=false;
-function snap(){const m={};COLLS.forEach(c=>(S[c]||[]).forEach(x=>m[c+"|"+x.id]=JSON.stringify(x)));for(const k in S.done)m["done|"+k]=JSON.stringify(S.done[k]);for(const k in S.assign)m["assign|"+k]=JSON.stringify(S.assign[k]);m["settings|main"]=JSON.stringify({msg:S.msg,tpl:S.tpl,head:S.head,hl:S.hl});return m}
+function snap(){const m={};COLLS.forEach(c=>(S[c]||[]).forEach(x=>m[c+"|"+x.id]=JSON.stringify(x)));for(const k in S.done)m["done|"+k]=JSON.stringify(S.done[k]);for(const k in S.assign)m["assign|"+k]=JSON.stringify(S.assign[k]);m["settings|main"]=JSON.stringify({msg:S.msg,tpl:S.tpl,head:S.head,hl:S.hl,wd:S.wd});return m}
 function fromMap(m){const o={done:{},assign:{}};COLLS.forEach(c=>o[c]=[]);for(const k in m){const i=k.indexOf("|"),c=k.slice(0,i),id=k.slice(i+1);let v;try{v=JSON.parse(m[k])}catch(e){continue}
-if(o[c]&&Array.isArray(o[c]))o[c].push(v);else if(c==="done"||c==="assign")o[c][id]=v;else if(c==="settings"&&v){if(v.msg)o.msg=v.msg;if(v.tpl)o.tpl=v.tpl;if(v.head!==undefined)o.head=v.head;if(v.hl)o.hl=v.hl}}
+if(o[c]&&Array.isArray(o[c]))o[c].push(v);else if(c==="done"||c==="assign")o[c][id]=v;else if(c==="settings"&&v){if(v.msg)o.msg=v.msg;if(v.tpl)o.tpl=v.tpl;if(v.head!==undefined)o.head=v.head;if(v.hl)o.hl=v.hl;if(v.wd)o.wd=v.wd}}
 COLLS.forEach(c=>o[c].sort((a,b)=>(ORD[c]||1)*(a.id>b.id?1:a.id<b.id?-1:0)));return o}
 const cache=()=>{try{localStorage.setItem("wm-real-1",JSON.stringify({S,last,rev,wid:ses&&ses.wid}))}catch(e){}};
 const setSync=ok=>{online=ok;$("sync").style.background=ok?"#3ccf6e":"#f5a400";$("sync").title=ok?"":t("offline")};
@@ -532,7 +546,7 @@ const before=snap(),pend={};for(const k in before)if(last[k]!==before[k])pend[k]
 if(first)last={};res.rows.forEach(x=>{const k=x.c+"|"+x.id;if(+x.del)delete last[k];else last[k]=x.data;rev=Math.max(rev,+x.rev)});
 if(first&&!res.rows.length){cache();push();return true}
 const m=Object.assign({},last);for(const k in pend){if(pend[k]===null)delete m[k];else m[k]=pend[k]}
-const o=fromMap(m);COLLS.forEach(c=>S[c]=o[c]);S.done=o.done;S.assign=o.assign;if(o.msg)S.msg=o.msg;if(o.tpl)S.tpl=o.tpl;if(o.head!==undefined)S.head=o.head;if(o.hl)S.hl=o.hl;
+const o=fromMap(m);COLLS.forEach(c=>S[c]=o[c]);S.done=o.done;S.assign=o.assign;if(o.msg)S.msg=o.msg;if(o.tpl)S.tpl=o.tpl;if(o.head!==undefined)S.head=o.head;if(o.hl)S.hl=o.hl;if(o.wd)S.wd=o.wd;
 for(const c of CAT)if(!S.vendors.some(v=>v.cat===c[0]))S.vendors.push({id:"v-"+c[0],cat:c[0],name:"",st:0,total:0,paid:0,phone:""});
 cache();if(Object.keys(pend).length)push();if((res.rows.length||first)&&!busy())render();return true}
 const save=()=>{cache();push()};
@@ -563,7 +577,7 @@ const fdate=d=>new Date(2027,2,d);
 function allTasks(){const out=[];FN.forEach(f=>TASKS[f.k].forEach((x,i)=>out.push({id:f.k+"-"+i,txt:x,grp:f.k})));MONTHS.forEach((m,mi)=>m[2].forEach((x,i)=>out.push({id:"m"+mi+"-"+i,txt:x,grp:"m"+mi})));S.custom.forEach(c=>out.push({id:c.id,txt:[c.txt,c.txt],grp:"c"}));return out}
 const stat=(n,l)=>`<div class="stat"><div class="big">${n}</div><span>${l}</span></div>`;
 
-function renderHome(){const d=Math.max(0,Math.round((fdate(9)-today())/864e5));const fam=S.hl&&S.hl.mode==="family"&&S.hl.name;$("days").textContent=fam?S.hl.name:d;$("days").classList.toggle("fam",!!fam);$("heroT").textContent=fam?d+" "+t("daysTo"):t("daysTo");$("heroS").textContent=t("heroS");if($("invHome")){$("invHome").hidden=!isHead();$("invHome").textContent=t("invBtn")}if($("hlNow"))$("hlNow").textContent=fam?S.hl.name:t("hlCount");
+function renderHome(){const d=Math.max(0,Math.round((fdate(9)-today())/864e5));const fam=S.hl&&S.hl.mode==="family"&&S.hl.name;$("days").textContent=fam?S.hl.name:d;$("days").classList.toggle("fam",!!fam);$("heroT").textContent=fam?d+" "+t("daysTo"):t("daysTo");$("heroS").textContent=S.wd&&S.wd.groom&&S.wd.bride?`${S.wd.groom} ❤ ${S.wd.bride}${S.wd.city?" · "+S.wd.city:""}`:t("heroS");$("pfBtn").textContent=(memName(S.me)||"?").trim().charAt(0).toUpperCase();if($("invHome")){$("invHome").hidden=!isHead();$("invHome").textContent=t("invBtn")}if($("hlNow"))$("hlNow").textContent=fam?S.hl.name:t("hlCount");
 $("strip").innerHTML=FN.map(f=>`<a href="#schedule" class="${fdate(f.d)<today()?"past":""}"><b>${f.d} ${L()?"Mar":"मार्च"}</b>${esc(L()?f.en:f.hi)}<br><small>${esc(pick(f.wd))}</small></a>`).join("");
 const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0),sent=G.filter(g=>g.st>0).length,bk=VL().filter(v=>v.st>=2).length,paid=S.vendors.reduce((a,v)=>a+ +v.paid,0),bal=S.vendors.reduce((a,v)=>a+Math.max(0,v.total-v.paid),0),at=allTasks(),dn=at.filter(x=>S.done[x.id]).length;
 $("stats").innerHTML=(hid("guests")?"":stat(tot,t("sGuests"))+stat(`${sent}/${G.length}`,t("sInv")))+(hid("vendors")?"":stat(`${bk}/${VL().length}`,t("sVend"))+stat(rs(paid),t("sPaid"))+stat(rs(bal),t("sBal")))+stat(`${dn}/${at.length}`,t("sTask"))+stat(S.needs.filter(n=>n.st===0).length,t("pendingItems"))+(hid("exp")?"":stat(rs(S.exp.reduce((a,x)=>a+ +x.amt,0)),t("spent")))+`<a href="#more" style="text-decoration:none;color:inherit" data-mtab="head">${stat(S.sugg.filter(x=>x.st===0).length,t("sgWait"))}</a>`;
@@ -716,7 +730,7 @@ else if(d.pm!==undefined){const id=+d.pm;$("mdlg").close();pickCb&&pickCb(id)}
 else if(d.who){e.preventDefault();const[k,id]=d.who.split("|");pickMember(t("assign"),m=>{if(k==="t"){m?S.assign[id]=m:delete S.assign[id];renderTasks()}else{S.guests.find(g=>g.id==id).pickBy=m}save();renderMore()})}
 else if(d.del){const[k,id]=d.del.split("|"),arr=S[k],i=arr.findIndex(x=>x.id==id),x=arr[i];arr.splice(i,1);save();renderMore();renderHome();toast(t("deleted"),()=>{arr.splice(i,0,x);save();renderMore();renderHome()})}
 else if(b.id==="gRoom"||b.id==="gPick"){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}
-else if(b.id==="meBtn"){mtab="head";location.hash="#more";renderMore()}
+else if(b.id==="meBtn"||b.id==="pfBtn"){openPf()}
 else if(d.vf){vf=d.vf;renderVendors()}
 else if(d.vedit!==undefined)openV(S.vendors.find(x=>x.id==d.vedit)||null);
 else if(d.vst){vSt=+d.vst;drawVSt()}
@@ -811,6 +825,34 @@ $("invWa").onclick=e=>{if(!share||!share.famPass){e.preventDefault();$("invErr")
 document.addEventListener("click",async e=>{const b=e.target.closest("button,a");if(!b)return;
  if(b.id==="logoutBtn")logout();else if(b.id==="invOpen"||b.id==="invHome")openInv();else if(b.dataset.perm){const[k,sc]=b.dataset.perm.split("|");togglePerm(k,sc)}
  else if(b.id==="hpSave"){const r=await call("adminpass",{old:$("hpOld").value,pass:$("hpNew").value});if(!r.ok)return $("hpErr").textContent=lErr(r.j);localStorage.setItem("wm_tok",r.j.token);$("hpOld").value=$("hpNew").value="";toast(t("saved"))}});
+/* profile drawer, share-the-app, gentle reminder every 3 days */
+function shareText(txt){if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener")}
+function openPf(){const m=mem(S.me)||{},w=S.wd||{},h=isHead(),dis=h?"":"disabled";
+$("pfBody").innerHTML=`<div class="pfhead"><div class="pfbtn">${esc((m.name||"?").charAt(0).toUpperCase())}</div><div class="grow"><b style="font-size:20px">${esc(m.name||"—")}</b><br><small>${esc(m.rel&&m.rel!=="self"?m.rel+" · ":"")}${h?"👑 "+t("roleHead"):t("roleMem")} · ${t("wid")}: <b>${esc(ses&&ses.code||"")}</b></small></div><button type="button" class="tag" id="pfX" aria-label="close">✕</button></div>
+<div class="pfsec"><h3>${t("myInfo")}</h3><label for="pfName">${t("yourName")}</label><input id="pfName" value="${esc(m.name||"")}"><label for="pfPhone">${t("phone")}</label><input id="pfPhone" type="tel" inputmode="tel" value="${esc(m.phone||"")}">
+${m.rel!=="self"?`<label for="pfRel">${t("relation")}</label><select id="pfRel">${RELS.map(r=>`<option value="${esc(r[0])}" ${r[0]===m.rel?"selected":""}>${esc(r[L()])}</option>`).join("")}</select>`:""}<p class="row" style="margin-top:10px"><button type="button" class="btn" id="pfSaveMe">${t("save")}</button></p></div>
+<div class="pfsec"><h3>${t("wedInfo")}</h3>${h?"":`<p class="note">${t("onlyHeadEdit")}</p>`}<label for="pfW">${t("wname")}</label><input id="pfW" ${dis} value="${esc(ses&&ses.name||"")}">
+<div class="row"><div class="grow"><label for="pfG">${t("groom")}</label><input id="pfG" ${dis} value="${esc(w.groom||"")}"></div><div class="grow"><label for="pfB">${t("bride")}</label><input id="pfB" ${dis} value="${esc(w.bride||"")}"></div></div>
+<label for="pfC">${t("wcity")}</label><input id="pfC" ${dis} value="${esc(w.city||"")}">${h?`<p class="row" style="margin-top:10px"><button type="button" class="btn" id="pfSaveW">${t("save")}</button></p>`:""}</div>
+<div class="pfsec"><h3>${t("shareT")}</h3>${h?`<p><button type="button" class="btn wa" style="width:100%" id="invOpen">${t("invBtn")}</button></p>`:""}<p style="margin:8px 0 0"><button type="button" class="btn alt" style="width:100%" id="pfRec">${t("recBtn")}</button></p></div>
+<div class="pfsec row"><span class="grow">${t("acctT")}</span><button type="button" class="btn alt" id="logoutBtn">${t("logout")}</button></div>`;
+$("pfDlg").showModal()}
+$("pfDlg").addEventListener("click",async e=>{if(e.target===$("pfDlg")){$("pfDlg").close();return}const b=e.target.closest("button");if(!b)return;
+ if(b.id==="pfX")$("pfDlg").close();
+ else if(b.id==="pfRec")shareText(t("recMsg"));
+ else if(b.id==="invOpen")$("pfDlg").close();
+ else if(b.id==="pfSaveMe"){const m=mem(S.me);if(!m)return;const n=$("pfName").value.trim();if(n)m.name=n;m.phone=$("pfPhone").value.trim();if($("pfRel"))m.rel=$("pfRel").value;save();render();toast(t("saved"));$("pfDlg").close()}
+ else if(b.id==="pfSaveW"){const nm=$("pfW").value.trim();S.wd={groom:$("pfG").value.trim(),bride:$("pfB").value.trim(),city:$("pfC").value.trim()};
+  if(nm&&ses&&nm!==ses.name){const r=await call("rename",{name:nm});if(r.ok){ses.name=nm;try{localStorage.setItem("wm_ses",JSON.stringify(ses))}catch(e){}if(S.hl&&S.hl.mode==="family")S.hl.name=nm;if(share)share.name=nm}}
+  save();render();toast(t("saved"));$("pfDlg").close()}});
+const NUDGE_DAYS=3;
+function maybeNudge(){if(!ses||$("login").style.display!=="none"||document.querySelector("dialog[open]"))return;let last=+localStorage.getItem("wm_nudge")||0;
+ if(!last){localStorage.setItem("wm_nudge",Date.now()-(NUDGE_DAYS-1)*864e5);return}if(Date.now()-last<NUDGE_DAYS*864e5)return;
+ const k=+localStorage.getItem("wm_nudgeN")||0,head=isHead()&&k%2===0;$("nudge").dataset.kind=head?"inv":"rec";
+ $("nudgeT").textContent=t(head?"nudgeHeadT":"nudgeT");$("nudgeS").textContent=t(head?"nudgeHeadS":"nudgeS");$("nudgeGo").textContent=head?t("invBtn"):"💌 "+t("shareT");$("nudgeX").textContent=t("later");$("nudge").hidden=false}
+const nudgeDone=()=>{$("nudge").hidden=true;localStorage.setItem("wm_nudge",Date.now());localStorage.setItem("wm_nudgeN",(+localStorage.getItem("wm_nudgeN")||0)+1)};
+$("nudgeGo").onclick=()=>{const k=$("nudge").dataset.kind;nudgeDone();if(k==="inv")openInv();else shareText(t("recMsg"))};$("nudgeX").onclick=nudgeDone;
+setTimeout(maybeNudge,20000);setInterval(maybeNudge,120000);
 render();
 if(!localStorage.getItem("wm_tok")||!ses)showLogin(1);else pull(true).then(ok=>{if(ok)afterPull()});
 setInterval(()=>{if(!document.hidden){push();pull()}},12000);
