@@ -687,7 +687,15 @@ const vLabelCat=k=>{const c=catOf(k);return L()?c[2]:c[1]};
 const vLabel=v=>vCats(v).map(k=>{const c=catOf(k);return L()?c[2]:c[1]}).join(" + ");
 const vFns=v=>[...new Set(S.slots.filter(sl=>vFor(sl.cat)===v).map(sl=>sl.fn))].sort((a,b)=>FN.findIndex(f=>f.k===a)-FN.findIndex(f=>f.k===b));
 const nKey=n=>{const v=vFor(n.cat);return v?"v"+v.id:"c"+n.cat};
-function famName(){return S.hl&&S.hl.name||(L()?"our family":"हमारे परिवार")}
+function wTitle(){let n=(ses&&ses.name||S.hl&&S.hl.name||"").trim();if(!n)return L()?"Wedding":"शादी";if(/wedding|शादी|विवाह/i.test(n))return n;if(!/family|परिवार/i.test(n))n+=L()?" Family":" परिवार";return L()?n+" Wedding":n+" की शादी"}
+function fnLine(k,sls){const f=FN.find(x=>x.k===k);if(!f)return"";const my=(sls||[]).filter(x=>x.fn===k),tm=my.length?[...new Set(my.map(x=>fmtT(x.time)))].join(", "):pick(f.time),pl=my.length?[...new Set(my.map(x=>x.place).filter(Boolean))].join(" / "):pick(f.venue);
+ return`📅 *${f.d} ${L()?"Mar":"मार्च"} 2027* (${pick(f.wd)}) · *${fname(k)}*\n      ⏰ ${tm} · 📍 ${pl}`}
+function wHead(o){o=o||{};const w=S.wd||{},L1=[`💐 *${wTitle()}* 💐`];
+ if(w.groom&&w.bride)L1.push(`🤵 *${w.groom}*  ❤  👰 *${w.bride}*`);if(w.city)L1.push(`🏡 ${w.city}`);
+ L1.push("━━━━━━━━━━━━━━");if(o.top)L1.push(o.top);
+ const fns=[...new Set(o.fns||[])].sort((a,b)=>FN.findIndex(f=>f.k===a)-FN.findIndex(f=>f.k===b));if(fns.length){fns.forEach(k=>L1.push(fnLine(k,o.sls)));L1.push("━━━━━━━━━━━━━━")}
+ return L1.join("\n")+"\n"}
+function famName(){return S.hl&&S.hl.name||ses&&ses.name||(L()?"our family":"हमारे परिवार")}
 function vPage(v){const me=S.family.find(m=>m.id==S.me)||{},uq=a=>[...new Set(a.filter(Boolean))];
 const e=vFns(v).map(k=>{const f=FN.find(x=>x.k===k),sls=S.slots.filter(sl=>sl.fn===k&&vFor(sl.cat)===v).sort((a,b)=>mins(a.time)-mins(b.time));
 return[f.hi,f.en,"2027-03-"+String(f.d).padStart(2,"0"),sls[0].time,uq(sls.map(x=>x.place)).join(" / "),uq(sls.map(x=>x.note||cl(x.cat))).join(", ")]});
@@ -696,7 +704,7 @@ const b=new TextEncoder().encode(JSON.stringify(d));let bin="";b.forEach(x=>bin+
 return"https://wedding.opdmanager.in/v.html#d="+btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function bookLink(v){const fns=vFns(v),me=S.family.find(m=>m.id==S.me)||{};
 const dates=fns.map(k=>{const f=FN.find(x=>x.k===k);return f.d+" "+(L()?"March":"मार्च")+" ("+fname(k)+")"}).join(", ")||"—";
-const msg=(S.tpl.book||BOOK)[L()].replaceAll("{vendor}",v.name||vLabel(v)).replaceAll("{family}",famName()).replaceAll("{work}",vLabel(v)).replaceAll("{dates}",dates).replaceAll("{link}",vPage(v)).replaceAll("{sender}",me.name||"");
+const msg=wHead({top:L()?"✅ *Thank you! Your booking is confirmed* 🙏":"✅ *धन्यवाद! आपकी बुकिंग पक्की है* 🙏",fns,sls:S.slots.filter(x=>vFor(x.cat)===v)})+"\n"+(S.tpl.book||BOOK)[L()].replaceAll("{vendor}",v.name||vLabel(v)).replaceAll("{family}",famName()).replaceAll("{work}",vLabel(v)).replaceAll("{dates}",dates).replaceAll("{link}",vPage(v)).replaceAll("{sender}",me.name||"");
 const ph=String(v.phone||v.phone2||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(msg)}`}
 function renderNeeds(){const cn=L()?2:1;
 const fv=$("nFn").value;$("nFn").innerHTML=`<option value="">${t("any")}</option>`+FN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");$("nFn").value=fv;
@@ -705,12 +713,12 @@ $("nItem").placeholder=t("itemPh");$("nQty").placeholder=t("qtyPh");
 $("tolist").innerHTML=[...new Set([...S.needs.map(n=>n.to),...FN.map(f=>pick(f.venue))])].map(x=>`<option value="${esc(x)}">`).join("");
 const grp={};S.needs.forEach(n=>{const k=nKey(n);(grp[k]=grp[k]||{k,cat:n.cat,items:[]}).items.push(n)});const NS=[t("pending"),t("sentV"),t("delivered")];
 const upf=$("upFn").value;$("upFn").innerHTML=`<option value="">${t("any")}</option>`+FN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");$("upFn").value=upf;
-const line=(n,i)=>`${i+1}. ${n.item}${n.qty?" – "+n.qty:""}${n.fn?" ("+fname(n.fn)+")":""} → ${n.to||"-"}`;
+const line=(n,i)=>`${i+1}. *${n.item}*${n.qty?" – "+n.qty:""}${n.fn?" ("+fname(n.fn)+")":""}\n      📍 ${n.to||"-"}`,nh=(a,top)=>wHead({top,fns:a.map(n=>n.fn).filter(Boolean)})+"\n";
 $("nlist").innerHTML=Object.values(grp).map(g=>{const cat=g.cat,c=catOf(cat),v=vFor(cat),items=[...g.items].sort((a,b)=>(a.st===2)-(b.st===2)),pend=items.filter(n=>n.st===0),open=items.filter(n=>n.st!==2),wait=items.filter(n=>n.st===1),gotN=items.length-open.length;
 const ph=String(v&&(v.phone||v.phone2)||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph,vn=v&&v.name||"";
-const msg=encodeURIComponent((L()?`Namaste ${vn} ji,\nPlease send these items for the wedding:\n`:`नमस्ते ${vn} जी,\nशादी के लिए यह सामान भेजें:\n`)+pend.map(line).join("\n")+(L()?"\nThank you 🙏":"\nधन्यवाद 🙏"));
-const omsg=encodeURIComponent((L()?`Items needed for the wedding (${c[cn]}):\n`:`शादी के लिए यह सामान चाहिए (${c[cn]}):\n`)+open.map(line).join("\n"));
-const rmsg=encodeURIComponent(t("remindMsg").replaceAll("{v}",vn).replace("{list}",wait.map(line).join("\n")));
+const msg=encodeURIComponent(nh(pend,L()?"🛒 *Order: items needed*":"🛒 *सामान का ऑर्डर*")+(L()?`Namaste ${vn} ji 🙏\nPlease send these items:\n\n`:`नमस्ते ${vn} जी 🙏\nकृपया यह सामान भेजें:\n\n`)+pend.map(line).join("\n")+(L()?"\nThank you 🙏":"\nधन्यवाद 🙏"));
+const omsg=encodeURIComponent(nh(open,L()?`🛒 *Items needed* (${c[cn]})`:`🛒 *यह सामान चाहिए* (${c[cn]})`)+open.map(line).join("\n"));
+const rmsg=encodeURIComponent(nh(wait,L()?"⏰ *Reminder: items pending*":"⏰ *याद दिलाना: सामान बाकी है*")+t("remindMsg").replaceAll("{v}",vn).replace("{list}",wait.map(line).join("\n")));
 return`<div class="card"><div class="row"><div class="grow"><b style="font-size:19px">${esc(v?vLabel(v):c[cn])}</b> <span class="tag ${gotN===items.length?"t3":""}">${gotN}/${items.length} ${t("gotOf")}</span><br><small>${esc(vn||"—")} · ${ph?esc(ph):`<span class="warn">${t("noNum")}</span>`}</small></div>
 ${ph?"":`<button class="tag t0" data-vedit="${v?v.id:""}">${t("addNum")}</button>`}${v?`<button class="tag" data-vphoto="${v.id}">📷</button>`:""}</div>
 <div class="row" style="margin:8px 0">${pend.length?`<a class="btn wa" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener" data-nsend="${esc(g.k)}">${t("sendAll")} (${pend.length})</a>`:""}
@@ -723,7 +731,7 @@ const fmtT=s=>{const m=mins(s),h=Math.floor(m/60);return L()?`${(h+11)%12+1}:${S
 const cl=k=>{const c=catOf(k);return L()?c[2]:c[1]};
 function remMsg(sls,k){sls=[].concat(sls);const sl=sls[0],f=FN.find(x=>x.k===sl.fn),v=vFor(sl.cat)||{},uq=a=>[...new Set(a.filter(Boolean))];
 const work=uq(sls.map(x=>x.note||cl(x.cat))).join(", "),tm=sls.length>1?uq(sls.map(x=>fmtT(x.time)+" ("+(x.note||cl(x.cat))+")")).join(", "):fmtT(sl.time);
-return S.tpl[k][L()].replaceAll("{vendor}",v.name||uq(sls.map(x=>cl(x.cat))).join(" + ")).replaceAll("{work}",work).replaceAll("{function}",fname(f.k)).replaceAll("{date}",fmtD(new Date(2027,2,f.d))+" 2027").replaceAll("{time}",tm).replaceAll("{place}",uq(sls.map(x=>x.place)).join(" / ")||"—")}
+return wHead({top:k==="confirm"?(L()?"✅ *Booking confirmation*":"✅ *बुकिंग की पुष्टि*"):k==="before"?(L()?"⏰ *Reminder: tomorrow*":"⏰ *याद दिलाना: कल*"):(L()?"🚩 *Today*":"🚩 *आज*"),fns:[f.k],sls})+"\n"+S.tpl[k][L()].replaceAll("{vendor}",v.name||uq(sls.map(x=>cl(x.cat))).join(" + ")).replaceAll("{work}",work).replaceAll("{function}",fname(f.k)).replaceAll("{date}",fmtD(new Date(2027,2,f.d))+" 2027").replaceAll("{time}",tm).replaceAll("{place}",uq(sls.map(x=>x.place)).join(" / ")||"—")}
 function waLink(sls,k){const v=vFor([].concat(sls)[0].cat)||{},ph=String(v.phone||v.phone2||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(remMsg(sls,k))}`}
 function upcoming(){const g={};S.slots.forEach(sl=>TK.forEach(k=>{if(sl.sent[k])return;const v=vFor(sl.cat),key=(v?"v"+v.id:"c"+sl.cat)+"|"+sl.fn+"|"+k;(g[key]=g[key]||{sls:[],k}).sls.push(sl)}));
 return Object.values(g).map(r=>{r.sls.sort((a,b)=>mins(a.time)-mins(b.time));r.sl=r.sls[0];r.d=dueOf(r.sl,r.k);return r}).sort((a,b)=>a.d-b.d)}
