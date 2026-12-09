@@ -110,6 +110,7 @@ Deno.serve(async (req) => {
       const phone = phoneOf(body.phone);
       const { data: u } = await db.from("vn_users").select("*").eq("phone", phone).maybeSingle();
       if (!u) { await pause(); return out({ error: "nouser" }, 404); }
+      if (u.lock_until && new Date(u.lock_until).getFullYear() > 2900) return out({ error: "disabled" }, 403);
       if (u.lock_until && new Date(u.lock_until) > new Date()) {
         return out({ error: "locked", minutes: Math.ceil((new Date(u.lock_until).getTime() - Date.now()) / 60000) }, 429);
       }
@@ -151,6 +152,7 @@ Deno.serve(async (req) => {
       return out({ ok: 1 });
     }
     if (action === "scan") {
+      db.from("wm_audit").insert({ who: me.phone, action: "ai_scan", target: "vendor register" }).then(() => {});
       // Read a photo of the vendor's booking register with Gemini and return draft bookings for review.
       const key = Deno.env.get("GEMINI_API_KEY");
       if (!key) return out({ error: "nokey" }, 503);

@@ -73,6 +73,7 @@ async function session(t: string | null): Promise<Ses | null> {
   if (!same(sig, await hmac("wm2." + p.slice(0, 5).join(".")))) return null;
   const { data: w } = await db.from("wm_weddings").select("*").eq("id", wid).maybeSingle();
   if (!w) return null;
+  if (w.lock_until && new Date(w.lock_until).getFullYear() > 2900) return null; // disabled by super-admin
   if (String(role === "a" ? w.av : w.fv) !== ver) return null;
   return { w, role, mid };
 }
@@ -167,6 +168,7 @@ Deno.serve(async (req) => {
       const code = codeOf(body.code), pass = String(body.pass ?? "");
       const { data: w } = await db.from("wm_weddings").select("*").eq("code", code).maybeSingle();
       if (!w) { await pause(); return out({ error: "nocode" }, 404); }
+      if (w.lock_until && new Date(w.lock_until).getFullYear() > 2900) return out({ error: "disabled" }, 403);
       if (w.lock_until && new Date(w.lock_until) > new Date()) {
         return out({ error: "locked", minutes: Math.ceil((new Date(w.lock_until).getTime() - Date.now()) / 60000) }, 429);
       }
@@ -231,6 +233,7 @@ Deno.serve(async (req) => {
     }
 
     if (action === "listscan") {
+      db.from("wm_audit").insert({ who: s.w.code, action: "ai_scan", target: "family list" }).then(() => {});
       // Read a needed-items list (photo or typed text), e.g. from the halwai, and sort each item to a vendor category.
       const cats = (Array.isArray(body.cats) ? body.cats : []).slice(0, 60).map((c: unknown[]) => [String(c?.[0] ?? "").slice(0, 20), String(c?.[1] ?? "").slice(0, 60)]);
       const keys = new Set(cats.map((c: string[]) => c[0]));

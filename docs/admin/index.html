@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Super Admin · Wedding Manager</title>
+<meta name="theme-color" content="#1d1724">
+<link rel="icon" href="/icons/w192.png">
+<style>
+:root{--bg:#f5f3f7;--card:#fff;--ink:#1d1724;--mute:#6b6475;--line:#e6e1ea;--red:#b0124a;--red2:#7a1fa2;--ok:#1f8a4c;--warn:#b26a00;--bad:#b3261e;--soft:#f3eef5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;min-height:38px}
+textarea{min-height:80px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.btn{border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;min-height:38px;white-space:nowrap}
+.btn.alt{background:var(--soft);color:var(--ink)}.btn.bad{background:var(--bad)}.btn.ok{background:var(--ok)}.btn.sm{padding:4px 10px;min-height:30px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+h1{font-size:20px;margin:0}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 6px}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;background:var(--soft);color:var(--mute)}
+.tag.ok{background:#e3f5ea;color:var(--ok)}.tag.bad{background:#fde7e5;color:var(--bad)}.tag.warn{background:#fff1d6;color:var(--warn)}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}.top nav a{color:#cfc6d8;text-decoration:none;padding:6px 12px;border-radius:9px;font-weight:700;font-size:14px}
+.top nav a.on{background:#ffffff1f;color:#fff}
+main{max-width:1200px;margin:16px auto;padding:0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi b{display:block;font-size:24px}.kpi small{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;border-top:0}
+tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
+.tw{overflow-x:auto}
+.bars{display:flex;gap:4px;align-items:flex-end;height:120px;padding-top:8px}.bars div{flex:1;background:linear-gradient(180deg,var(--red),var(--red2));border-radius:5px 5px 0 0;min-height:2px;position:relative}
+.bars div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mute)}
+.sub{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}.sub button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;cursor:pointer}
+.sub button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 14px}
+.note{color:var(--mute);font-size:13px}
+.err{color:var(--bad);font-weight:700;min-height:1.4em}
+#login{max-width:380px;margin:12vh auto;padding:0 12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:50}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.ph a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft)}.ph img{width:100%;height:100%;object-fit:cover}
+td input,td select{min-height:32px;padding:4px 8px;font-size:13px}
+.back{cursor:pointer;color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="card">
+    <h1>🛡️ Super Admin</h1><p class="note">Wedding Manager platform control</p>
+    <form id="lf"><label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+    <p class="err" id="lerr"></p><button class="btn" style="width:100%" id="lgo">Log in</button></form>
+  </div>
+</div>
+<div id="app" hidden>
+  <div class="top"><h1>🛡️ Admin</h1><nav id="nav"></nav><span class="grow"></span><small id="who" style="color:#cfc6d8"></small><button class="btn alt sm" id="out">Log out</button></div>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const API="https://ftlccyinrqrtweslmnai.supabase.co/functions/v1/adm";
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs=n=>"₹"+Number(n||0).toLocaleString("en-IN"),dt=s=>s?new Date(s).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"—",dd=s=>s?new Date(s).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"—";
+let tok=sessionStorage.adm_tok||"",view="overview",cur=null,sub="vendors",wq="",vq="";
+const VS=["To find","Talking","Booked","Paid in full"],NS=["Pending","Sent","Received"];
+const FNS={mp:"Matapujan",hd:"Haldi",mh:"Mehndi + Sangeet",pr:"Preparation",br:"Barat + Wedding",rc:"Reception"};
+function toast(m){$("toast").textContent=m;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",2600)}
+async function call(a,b){try{const r=await fetch(API+"?action="+a,{method:"POST",headers:{"Content-Type":"application/json","x-adm-token":tok},body:JSON.stringify(b||{})});const j=await r.json().catch(()=>({}));
+ if(r.status===401&&a!=="login"&&a!=="adminpass"){logout();return null}if(!r.ok){toast("Error: "+(j.error||r.status));return null}return j}catch(e){toast("Network error");return null}}
+function logout(){tok="";sessionStorage.removeItem("adm_tok");$("app").hidden=true;$("login").hidden=false}
+$("out").onclick=logout;
+$("lf").onsubmit=async e=>{e.preventDefault();$("lerr").textContent="";$("lgo").disabled=true;
+ try{const r=await fetch(API+"?action=login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("le").value,pass:$("lp").value})});const j=await r.json().catch(()=>({}));
+ if(!r.ok){$("lerr").textContent=j.error==="locked"?`Too many wrong tries. Try again in ${j.minutes} min.`:j.error==="wrong"?"Wrong email or password"+(j.left?` (${j.left} tries left)`:""):"Could not log in";return}
+ tok=j.token;sessionStorage.adm_tok=tok;sessionStorage.adm_who=j.email;$("lp").value="";start()}catch(e){$("lerr").textContent="Network error"}finally{$("lgo").disabled=false}};
+const TABS=[["overview","Overview"],["weddings","Weddings"],["vendors","Vendor accounts"],["activity","Activity"],["audit","Admin log"],["settings","Settings"]];
+function start(){$("login").hidden=true;$("app").hidden=false;$("who").textContent=sessionStorage.adm_who||"";go(location.hash.slice(1)||"overview")}
+function go(v){view=v.split("/")[0]||"overview";$("nav").innerHTML=TABS.map(([k,l])=>`<a href="#${k}" class="${k===view?"on":""}">${l}</a>`).join("");
+ const id=v.split("/")[1];({overview:ovw,weddings:()=>id?wedding(id):weddings(),vendors:()=>id?vendor(id):vendors(),activity,audit,settings}[view]||ovw)()}
+addEventListener("hashchange",()=>tok&&go(location.hash.slice(1)));
+const M=h=>$("main").innerHTML=h,load=()=>M(`<p class="note">Loading…</p>`);
+
+async function ovw(){load();const j=await call("overview");if(!j)return;const c=j.counts||{},A=j.activity||{},mx=Math.max(1,...Object.values(A));
+ const k=(v,l)=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`;
+ M(`<div class="kpis">${k(j.weddings,"Weddings")+k(j.newWeddings7,"New weddings (7 days)")+k(c.family||0,"Family members")+k(c.guests||0,"Guest entries")+k(j.guestsPeople,"Expected guests")+k(j.vendorsBooked,"Vendors booked")+k(rs(j.agreed),"Vendor amount agreed")+k(rs(j.paid),"Advance paid")+k(c.needs||0,"Needs items")+k(j.vendorAccounts,"Vendor accounts")+k(j.newVendors7,"New vendors (7 days)")+k(j.vendorBookings,"Vendor diary bookings")+k(j.aiScans30,"AI photo reads (30 days)")+k(j.weddingsOff,"Disabled weddings")}</div>
+ <div class="card"><h2>Changes per day (last 14 days)</h2><div class="bars">${Object.entries(A).map(([d,n])=>`<div style="height:${n/mx*100}%" title="${d}: ${n}"><span>${d.slice(8)}</span></div>`).join("")}</div><p style="height:14px"></p></div>
+ <div class="card"><h2>Data stored</h2><div class="row">${Object.entries(c).map(([k,v])=>`<span class="tag">${esc(k)}: ${v}</span>`).join(" ")}</div></div>`)}
+
+async function weddings(){load();const j=await call("weddings");if(!j)return;cur=null;
+ const draw=()=>{const L=j.list.filter(w=>!wq||(w.code+" "+w.name+" "+JSON.stringify(w.wd||{})).toLowerCase().includes(wq));
+ $("wl").innerHTML=L.map(w=>`<tr class="click" data-w="${w.id}"><td><b>${esc(w.code)}</b><br><small class="note">${esc(w.name)}</small></td><td>${w.wd&&w.wd.groom?esc(w.wd.groom+" & "+(w.wd.bride||"")):"—"}<br><small class="note">${esc(w.wd&&w.wd.city||"")}</small></td>
+ <td>${w.members||0}</td><td>${w.guests||0} <small class="note">(${w.people||0})</small></td><td>${w.booked||0}/${w.vendors||0}</td><td>${w.needs||0}</td><td>${dd(w.created)}</td><td>${dt(w.last)}<br><small class="note">${esc(w.lastWho||"")}</small></td>
+ <td>${w.off?'<span class="tag bad">Disabled</span>':w.locked?'<span class="tag warn">Locked</span>':'<span class="tag ok">Active</span>'}</td></tr>`).join("")||`<tr><td colspan="9" class="note">No weddings</td></tr>`};
+ M(`<div class="card"><div class="row"><h2 class="grow" style="margin:0">Weddings (${j.list.length})</h2><input id="wq" placeholder="Search ID, name, couple, city" style="max-width:320px" value="${esc(wq)}"></div>
+ <div class="tw"><table><thead><tr><th>Wedding ID</th><th>Couple</th><th>Members</th><th>Guests (people)</th><th>Booked/vendors</th><th>Needs</th><th>Created</th><th>Last change</th><th>Status</th></tr></thead><tbody id="wl"></tbody></table></div></div>`);
+ draw();$("wq").oninput=e=>{wq=e.target.value.toLowerCase();draw()};$("wl").onclick=e=>{const r=e.target.closest("[data-w]");if(r)location.hash="weddings/"+r.dataset.w}}
+
+let W=null;
+async function wedding(id){load();const j=await call("wedding",{id});if(!j)return;W=j;const w=j.w;const by=c=>j.rows.filter(r=>r.c===c);
+ const set=(by("settings")[0]||{}).data||{},wd=set.wd||{};
+ M(`<p><span class="back" onclick="location.hash='weddings'">← All weddings</span></p>
+ <div class="card"><div class="row"><h2 class="grow" style="margin:0">${esc(w.code)} · ${esc(w.name)}</h2>${w.off?'<span class="tag bad">Disabled</span>':'<span class="tag ok">Active</span>'}</div>
+ <p class="note">Created ${dd(w.created_at)} · Family password: <b>${esc(w.fam_pass||"not set")}</b> · ${by("family").length} members · ${by("guests").length} guest entries · ${by("vendors").filter(v=>v.data&&v.data.name).length} vendors</p>
+ <div class="row">
+  <button class="btn alt sm" data-op="rename">Rename</button><button class="btn alt sm" data-op="code">Change Wedding ID</button>
+  <button class="btn alt sm" data-op="headpass">Set head password</button><button class="btn alt sm" data-op="fampass">Set family password</button>
+  <button class="btn alt sm" data-op="unlock">Unlock</button><button class="btn alt sm" data-op="logoutall">Log out everyone</button>
+  ${w.off?'<button class="btn ok sm" data-op="enable">Enable</button>':'<button class="btn bad sm" data-op="disable">Disable</button>'}<button class="btn bad sm" data-op="delete">Delete wedding</button></div></div>
+ <div class="sub" id="ws">${[["vendors","Vendors"],["slots","Schedule"],["family","Members"],["guests","Guests"],["needs","Needs"],["details","Wedding details"],["photos","Photos"],["raw","All data (JSON)"]].map(([k,l])=>`<button data-s="${k}" class="${k===sub?"on":""}">${l}</button>`).join("")}</div>
+ <div class="card" id="wbody"></div>`);
+ $("ws").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;sub=b.dataset.s;[...$("ws").children].forEach(x=>x.classList.toggle("on",x===b));drawSub()};
+ document.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>wedOp(b.dataset.op));drawSub()}
+async function wedOp(op){const w=W.w;let body={id:w.id,op};
+ if(op==="rename"){const n=prompt("New wedding name",w.name);if(!n)return;body.name=n}
+ else if(op==="code"){const n=prompt("New Wedding ID (letters, numbers, dashes)",w.code);if(!n)return;body.code=n}
+ else if(op==="headpass"){const p=prompt("New head password (min 6). The head will be logged out.");if(!p)return;body.pass=p}
+ else if(op==="fampass"){const p=prompt("New family password (min 4). Members will be logged out.",w.fam_pass||"");if(!p)return;body.pass=p}
+ else if(op==="disable"&&!confirm("Disable this wedding? Everyone is logged out and nobody can log in until you enable it."))return;
+ else if(op==="logoutall"&&!confirm("Log out every device of this wedding?"))return;
+ else if(op==="delete"){const c=prompt(`This permanently deletes the wedding, all its data and photos. It cannot be undone.\nType the Wedding ID "${w.code}" to confirm.`);if(c!==w.code){if(c!==null)toast("ID did not match");return}
+  const r=await call("weddel",{id:w.id,confirm:c});if(r){toast("Wedding deleted");location.hash="weddings"}return}
+ const r=await call("wedset",body);if(r){toast("Done");wedding(w.id)}}
+const val=(id)=>{const e=$(id);return e?e.value:""};
+async function save(c,id,data){const r=await call("itemsave",{wid:W.w.id,c,id:String(id),data});if(r){toast("Saved");const x=W.rows.find(r=>r.c===c&&String(r.id)===String(id));if(x)x.data=data;else W.rows.push({c,id:String(id),data})}return r}
+async function del(c,id){if(!confirm("Delete this "+c.replace(/s$/,"")+"?"))return;const r=await call("itemdel",{wid:W.w.id,c,id:String(id)});if(r){toast("Deleted");W.rows=W.rows.filter(x=>!(x.c===c&&String(x.id)===String(id)));drawSub()}}
+function drawSub(){const B=$("wbody"),rows=c=>W.rows.filter(r=>r.c===c&&r.data);
+ if(sub==="vendors"){const V=rows("vendors").sort((a,b)=>(b.data.st||0)-(a.data.st||0)||String(a.data.cat).localeCompare(b.data.cat));
+  B.innerHTML=`<div class="tw"><table><thead><tr><th>Type</th><th>Name</th><th>Phone</th><th>Phone 2</th><th>Status</th><th>Total ₹</th><th>Paid ₹</th><th>Notes</th><th></th></tr></thead><tbody>${V.map((r,i)=>{const v=r.data;return`<tr data-i="${esc(r.id)}"><td>${esc(v.cat)}${(v.also||[]).length?`<br><small class="note">+${esc(v.also.join(", "))}</small>`:""}</td>
+  <td><input data-k="name" value="${esc(v.name)}"></td><td><input data-k="phone" value="${esc(v.phone)}"></td><td><input data-k="phone2" value="${esc(v.phone2||"")}"></td>
+  <td><select data-k="st">${VS.map((s,k)=>`<option value="${k}" ${k==v.st?"selected":""}>${s}</option>`).join("")}</select></td><td><input data-k="total" type="number" value="${+v.total||0}" style="width:100px"></td><td><input data-k="paid" type="number" value="${+v.paid||0}" style="width:100px"></td>
+  <td><input data-k="note" value="${esc(v.note||"")}"></td><td class="row" style="flex-wrap:nowrap"><button class="btn sm" data-save>Save</button><button class="btn bad sm" data-del>✕</button></td></tr>`}).join("")}</tbody></table></div>`;
+  B.onclick=async e=>{const tr=e.target.closest("tr[data-i]");if(!tr)return;const r=W.rows.find(x=>x.c==="vendors"&&x.id===tr.dataset.i);
+   if(e.target.closest("[data-del]"))return del("vendors",r.id);if(!e.target.closest("[data-save]"))return;const d={...r.data};tr.querySelectorAll("[data-k]").forEach(x=>{const k=x.dataset.k;d[k]=["st","total","paid"].includes(k)?+x.value||0:x.value.trim()});save("vendors",r.id,d)}}
+ else if(sub==="slots"){const S=rows("slots").sort((a,b)=>Object.keys(FNS).indexOf(a.data.fn)-Object.keys(FNS).indexOf(b.data.fn)||String(a.data.time).localeCompare(b.data.time));
+  B.innerHTML=S.length?`<div class="tw"><table><thead><tr><th>Function</th><th>Vendor type</th><th>Arrive</th><th>Place</th><th>Work / note</th><th></th></tr></thead><tbody>${S.map(r=>{const s=r.data;return`<tr data-i="${esc(r.id)}"><td>${esc(FNS[s.fn]||s.fn)}</td><td>${esc(s.cat)}</td><td><input data-k="time" type="time" value="${esc(s.time)}" style="width:120px"></td><td><input data-k="place" value="${esc(s.place)}"></td><td><input data-k="note" value="${esc(s.note||"")}"></td><td class="row" style="flex-wrap:nowrap"><button class="btn sm" data-save>Save</button><button class="btn bad sm" data-del>✕</button></td></tr>`}).join("")}</tbody></table></div>`:`<p class="note">No schedule saved yet. It is created the next time a family member opens the app.</p>`;
+  B.onclick=e=>{const tr=e.target.closest("tr[data-i]");if(!tr)return;const r=W.rows.find(x=>x.c==="slots"&&x.id===tr.dataset.i);if(e.target.closest("[data-del]"))return del("slots",r.id);if(!e.target.closest("[data-save]"))return;const d={...r.data};tr.querySelectorAll("[data-k]").forEach(x=>d[x.dataset.k]=x.value.trim());save("slots",r.id,d)}}
+ else if(sub==="family"){const F=rows("family");B.innerHTML=`<div class="tw"><table><thead><tr><th>Name</th><th>Phone</th><th>Relation</th><th>Last change</th><th></th></tr></thead><tbody>${F.map(r=>`<tr data-i="${esc(r.id)}"><td><input data-k="name" value="${esc(r.data.name)}"></td><td><input data-k="phone" value="${esc(r.data.phone||"")}"></td><td><input data-k="rel" value="${esc(r.data.rel||"")}"></td><td>${dt(r.at)}</td><td class="row" style="flex-wrap:nowrap"><button class="btn sm" data-save>Save</button><button class="btn bad sm" data-del>✕</button></td></tr>`).join("")}</tbody></table></div>`;
+  B.onclick=e=>{const tr=e.target.closest("tr[data-i]");if(!tr)return;const r=W.rows.find(x=>x.c==="family"&&x.id===tr.dataset.i);if(e.target.closest("[data-del]"))return del("family",r.id);if(!e.target.closest("[data-save]"))return;const d={...r.data};tr.querySelectorAll("[data-k]").forEach(x=>d[x.dataset.k]=x.value.trim());save("family",r.id,d)}}
+ else if(sub==="guests"){const G=rows("guests");B.innerHTML=`<p class="note">${G.length} entries · ${G.reduce((a,r)=>a+(+r.data.n||0),0)} people</p><div class="tw"><table><thead><tr><th>Name</th><th>Place</th><th>People</th><th>Phone</th><th>Functions</th><th>Invite</th><th></th></tr></thead><tbody>${G.map(r=>{const g=r.data;return`<tr data-i="${esc(r.id)}"><td>${esc(g.name)}</td><td>${esc(g.place)}</td><td>${esc(g.n)}</td><td>${esc(g.phone||"")}</td><td>${esc((g.fn||[]).map(k=>FNS[k]||k).join(", "))}</td><td>${["Not sent","Sent","Coming","Not coming"][g.st]||""}</td><td><button class="btn bad sm" data-del>✕</button></td></tr>`}).join("")}</tbody></table></div>`;
+  B.onclick=e=>{const tr=e.target.closest("tr[data-i]");if(tr&&e.target.closest("[data-del]"))del("guests",tr.dataset.i)}}
+ else if(sub==="needs"){const N=rows("needs");B.innerHTML=`<div class="tw"><table><thead><tr><th>Item</th><th>Qty</th><th>Vendor type</th><th>Function</th><th>Deliver to</th><th>Status</th><th></th></tr></thead><tbody>${N.map(r=>{const n=r.data;return`<tr data-i="${esc(r.id)}"><td>${esc(n.item)}</td><td>${esc(n.qty||"")}</td><td>${esc(n.cat)}</td><td>${esc(FNS[n.fn]||n.fn||"")}</td><td>${esc(n.to||"")}</td><td>${NS[n.st]||""}</td><td><button class="btn bad sm" data-del>✕</button></td></tr>`}).join("")}</tbody></table></div>`;
+  B.onclick=e=>{const tr=e.target.closest("tr[data-i]");if(tr&&e.target.closest("[data-del]"))del("needs",tr.dataset.i)}}
+ else if(sub==="details"){const r=rows("settings")[0],s=r?r.data:{},wd=s.wd||{};const f=(k,l)=>`<div><label>${l}</label><input id="d_${k}" value="${esc(wd[k]||"")}"></div>`;
+  B.innerHTML=`<div class="grid2">${f("groom","Groom")+f("bride","Bride")+f("city","City")+f("addr","Home address")+f("cname","Contact person")+f("cphone","Contact number")}</div><p class="row" style="margin-top:12px"><button class="btn" id="dsave">Save details</button></p>`;
+  $("dsave").onclick=()=>{const d={...s,wd:{...wd}};["groom","bride","city","addr","cname","cphone"].forEach(k=>d.wd[k]=val("d_"+k).trim());save("settings","main",d)}}
+ else if(sub==="photos"){B.innerHTML=`<p class="note">Loading photos…</p>`;call("photos",{wid:W.w.id}).then(j=>{if(!j)return;B.innerHTML=j.list.length?`<div class="ph">${j.list.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(dt(p.at))}"><img src="${esc(p.url)}" alt="" loading="lazy"></a>`).join("")}</div>`:`<p class="note">No photos</p>`})}
+ else if(sub==="raw"){const C=[...new Set(W.rows.map(r=>r.c))].sort();B.innerHTML=`<div class="row"><select id="rc" style="max-width:200px">${C.map(c=>`<option>${c}</option>`).join("")}</select><select id="ri" class="grow"></select></div><textarea id="rj" style="min-height:280px;margin-top:8px"></textarea>
+  <p class="row"><button class="btn" id="rsave">Save JSON</button><button class="btn bad" id="rdel">Delete item</button><span class="note">Changes reach the family's phones on their next sync.</span></p>`;
+  const fillI=()=>{const L=W.rows.filter(r=>r.c===$("rc").value);$("ri").innerHTML=L.map(r=>`<option value="${esc(r.id)}">${esc(r.id)} ${esc(r.data&&(r.data.name||r.data.item)||"")}</option>`).join("");fillJ()},
+   fillJ=()=>{const r=W.rows.find(x=>x.c===$("rc").value&&x.id===$("ri").value);$("rj").value=r?JSON.stringify(r.data,null,2):""};
+  $("rc").onchange=fillI;$("ri").onchange=fillJ;fillI();
+  $("rsave").onclick=()=>{let d;try{d=JSON.parse($("rj").value)}catch(e){toast("Invalid JSON");return}save($("rc").value,$("ri").value,d)};$("rdel").onclick=()=>del($("rc").value,$("ri").value)}}
+
+async function vendors(){load();const j=await call("vendors");if(!j)return;
+ const draw=()=>{const L=j.list.filter(u=>!vq||(u.phone+" "+u.name+" "+u.biz+" "+u.cat+" "+u.city).toLowerCase().includes(vq));
+ $("vl").innerHTML=L.map(u=>`<tr class="click" data-u="${u.id}"><td><b>${esc(u.biz)}</b><br><small class="note">${esc(u.name)}</small></td><td>${esc(u.phone)}</td><td>${esc(u.cat)}</td><td>${esc(u.city)}</td><td>${u.bookings}</td><td>${dd(u.created_at)}</td><td>${dt(u.last)}</td><td>${u.off?'<span class="tag bad">Disabled</span>':u.locked?'<span class="tag warn">Locked</span>':'<span class="tag ok">Active</span>'}</td></tr>`).join("")||`<tr><td colspan="8" class="note">No vendor accounts</td></tr>`};
+ M(`<div class="card"><div class="row"><h2 class="grow" style="margin:0">Vendor accounts (${j.list.length})</h2><input id="vq" placeholder="Search phone, name, business, city" style="max-width:320px" value="${esc(vq)}"></div>
+ <div class="tw"><table><thead><tr><th>Business</th><th>Mobile</th><th>Type</th><th>City</th><th>Bookings</th><th>Joined</th><th>Last booking change</th><th>Status</th></tr></thead><tbody id="vl"></tbody></table></div></div>`);
+ draw();$("vq").oninput=e=>{vq=e.target.value.toLowerCase();draw()};$("vl").onclick=e=>{const r=e.target.closest("[data-u]");if(r)location.hash="vendors/"+r.dataset.u}}
+async function vendor(id){load();const j=await call("vendor",{id});if(!j)return;const u=j.u;
+ M(`<p><span class="back" onclick="location.hash='vendors'">← All vendor accounts</span></p>
+ <div class="card"><div class="row"><h2 class="grow" style="margin:0">${esc(u.biz)} · ${esc(u.phone)}</h2>${u.off?'<span class="tag bad">Disabled</span>':'<span class="tag ok">Active</span>'}</div>
+ <div class="grid2"><div><label>Name</label><input id="v_name" value="${esc(u.name)}"></div><div><label>Business</label><input id="v_biz" value="${esc(u.biz)}"></div><div><label>Type</label><input id="v_cat" value="${esc(u.cat)}"></div><div><label>City</label><input id="v_city" value="${esc(u.city)}"></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn sm" data-vo="edit">Save profile</button><button class="btn alt sm" data-vo="pass">Reset password</button><button class="btn alt sm" data-vo="pin">Set reset PIN</button><button class="btn alt sm" data-vo="unlock">Unlock</button>
+ ${u.off?'<button class="btn ok sm" data-vo="enable">Enable</button>':'<button class="btn bad sm" data-vo="disable">Disable</button>'}<button class="btn bad sm" data-vo="delete">Delete account</button></div><p class="note">Joined ${dd(u.created_at)}</p></div>
+ <div class="card"><h2>Bookings (${j.bookings.length})</h2><div class="tw"><table><thead><tr><th>Date</th><th>Client</th><th>Event</th><th>Place</th><th>Work</th><th>Total</th><th>Advance</th><th></th></tr></thead><tbody id="bl">${j.bookings.map(b=>{const d=b.data||{};return`<tr data-b="${b.id}"><td>${esc(d.date||"")} ${esc(d.time||"")}</td><td>${esc(d.client||"")}<br><small class="note">${esc(d.cphone||"")}</small></td><td>${esc(d.ev||"")}</td><td>${esc(d.place||"")}</td><td>${esc(d.work||"")}</td><td>${rs(d.total)}</td><td>${rs(d.adv)}</td><td><button class="btn bad sm" data-bd>✕</button></td></tr>`}).join("")}</tbody></table></div></div>`);
+ document.querySelectorAll("[data-vo]").forEach(b=>b.onclick=async()=>{const op=b.dataset.vo,body={id:u.id,op};
+  if(op==="edit"){["name","biz","cat","city"].forEach(k=>body[k]=val("v_"+k))}
+  else if(op==="pass"){const p=prompt("New password for this vendor (min 6). They will be logged out.");if(!p)return;body.pass=p}
+  else if(op==="pin"){const p=prompt("New 4-digit reset PIN");if(!p)return;body.pin=p}
+  else if(op==="disable"&&!confirm("Disable this vendor account? They are logged out and cannot log in."))return;
+  else if(op==="delete"){const c=prompt(`This permanently deletes the account and all its bookings. Type the mobile number ${u.phone} to confirm.`);if(c!==u.phone){if(c!==null)toast("Number did not match");return}const r=await call("vendordel",{id:u.id,confirm:c});if(r){toast("Account deleted");location.hash="vendors"}return}
+  const r=await call("vendorset",body);if(r){toast("Done");vendor(u.id)}});
+ $("bl").onclick=async e=>{const tr=e.target.closest("[data-b]");if(!tr||!e.target.closest("[data-bd]"))return;if(!confirm("Delete this booking?"))return;const r=await call("bookingdel",{id:tr.dataset.b});if(r){tr.remove();toast("Deleted")}}}
+
+async function activity(){load();const j=await call("activity");if(!j)return;
+ M(`<div class="card"><h2>Latest changes across all weddings</h2><div class="tw"><table><thead><tr><th>When</th><th>Wedding</th><th>What</th><th>Item</th><th>By</th></tr></thead><tbody>${j.list.map(r=>`<tr class="click" data-w="${r.wid}"><td>${dt(r.updated_at)}</td><td><b>${esc(r.code)}</b></td><td>${esc(r.coll)}${+r.del?' <span class="tag bad">deleted</span>':""}</td><td><small>${esc(r.id)}</small></td><td>${esc(r.who||"")}</td></tr>`).join("")}</tbody></table></div></div>`);
+ $("main").onclick=e=>{const r=e.target.closest("tr[data-w]");if(r&&view==="activity")location.hash="weddings/"+r.dataset.w}}
+async function audit(){load();const j=await call("audit",{limit:300});if(!j)return;
+ M(`<div class="card"><h2>Admin actions, logins and AI photo reads</h2><div class="tw"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th></tr></thead><tbody>${j.list.map(a=>`<tr><td>${dt(a.at)}</td><td>${esc(a.who)}</td><td><span class="tag ${/fail|delete|disable/.test(a.action)?"bad":a.action==="ai_scan"?"warn":""}">${esc(a.action)}</span></td><td>${esc(a.target)}</td></tr>`).join("")}</tbody></table></div></div>`)}
+function settings(){M(`<div class="card" style="max-width:460px"><h2>Change admin password</h2><label for="po">Current password</label><input id="po" type="password" autocomplete="current-password"><label for="pn">New password (min 8)</label><input id="pn" type="password" autocomplete="new-password"><label for="pn2">Repeat new password</label><input id="pn2" type="password" autocomplete="new-password">
+ <p class="err" id="perr"></p><button class="btn" id="pgo">Change password</button></div>
+ <div class="card" style="max-width:460px"><h2>Sessions</h2><p class="note">Admin sessions last 12 hours. Log out every device where the admin is logged in:</p><button class="btn alt" id="lall">Log out all admin sessions</button></div>`);
+ $("pgo").onclick=async()=>{$("perr").textContent="";if(val("pn")!==val("pn2"))return $("perr").textContent="New passwords do not match";if(val("pn").length<8)return $("perr").textContent="Use at least 8 characters";
+  const r=await fetch(API+"?action=adminpass",{method:"POST",headers:{"Content-Type":"application/json","x-adm-token":tok},body:JSON.stringify({old:val("po"),pass:val("pn")})});const j=await r.json().catch(()=>({}));
+  if(!r.ok)return $("perr").textContent=j.error==="wrong"?"Current password is wrong":"Could not change";tok=j.token;sessionStorage.adm_tok=tok;toast("Password changed");settings()};
+ $("lall").onclick=async()=>{if(!confirm("Log out all admin sessions, including this one?"))return;if(await call("logoutall"))logout()}}
+if(tok)start();
+</script>
+</body>
+</html>
