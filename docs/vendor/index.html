@@ -142,6 +142,13 @@ dialog form{padding:18px}
   <div class="row" style="margin-top:8px"><button class="btn pri grow" value="save" id="bSave"></button><button class="btn" value="cancel" formnovalidate id="bCancel"></button><button class="btn" type="button" id="bDel" style="color:var(--red)"></button></div>
 </form></dialog>
 
+<dialog id="dC"><form method="dialog" style="padding:18px">
+  <h2 style="font-size:22px" data-t="cfT"></h2>
+  <div class="chips" id="cfK" style="margin:8px 0"></div>
+  <textarea id="cfTx" rows="14" style="width:100%;font-size:15px"></textarea>
+  <p class="note" id="cfTo"></p>
+  <div class="row" style="margin-top:10px"><button class="btn wa grow" type="button" id="cfGo" data-t="cfGo"></button><button class="btn" type="button" id="cfCopy" data-t="cfCopy"></button><button class="btn" value="cancel" data-t="close"></button></div>
+</form></dialog>
 <dialog id="dS"><form method="dialog" style="padding:18px">
   <h2 style="font-size:22px" data-t="scanT"></h2><p class="note" data-t="scanH"></p>
   <div id="scanList"></div>
@@ -181,7 +188,8 @@ e_disabled:["यह खाता बंद कर दिया गया है�
 e_locked:["बहुत गलत कोशिशें। इतने मिनट बाद कोशिश करें:","Too many wrong tries. Try again in minutes:"],e_net:["इंटरनेट या सर्वर की दिक्कत। फिर कोशिश करें।","Network or server problem. Please try again."],
 whatT:["इसमें क्या मिलेगा?","What you get"],
 f1:["📅 तारीख के हिसाब से सारी बुकिंग, ताकि कोई तारीख दो बार न बिके","📅 Every booking by date, so no date gets double-booked"],f2:["💰 कुल रकम, एडवांस और बाकी पैसे का हिसाब","💰 Total, advance and balance for each booking"],f3:["⏰ फ़ोन के कैलेंडर में रिमाइंडर","⏰ Reminders in your phone calendar"],f4:["💬 ग्राहक को एक टैप में कॉल या व्हाट्सऐप","💬 Call or WhatsApp the client in one tap"],f5:["🔒 आपका डेटा सिर्फ़ आपका। कोई और नहीं देख सकता।","🔒 Your data is only yours. Nobody else can see it."],
-hi:["नमस्ते","Namaste"],add:["+ नई बुकिंग","+ New booking"],newB:["नई बुकिंग","New booking"],editB:["बुकिंग बदलें","Edit booking"],
+hi:["नमस्ते","Namaste"],cfB:["✅ कन्फ़र्मेशन भेजें","✅ Send confirmation"],cfT:["व्हाट्सऐप संदेश","WhatsApp message"],cfGo:["💬 व्हाट्सऐप पर भेजें","💬 Send on WhatsApp"],cfCopy:["📋 कॉपी","📋 Copy"],copied:["कॉपी हो गया","Copied"],
+k_conf:["बुकिंग कन्फ़र्म","Booking confirmed"],k_rem:["एक दिन पहले याद","Day-before reminder"],k_pay:["बाकी पैसे","Payment due"],k_thx:["धन्यवाद","Thank you"],cfTo:["भेजेंगे:","Sending to:"],cfNo:["ग्राहक का फ़ोन नहीं है। व्हाट्सऐप में व्यक्ति चुनें।","No client phone saved. Pick the person in WhatsApp."],add:["+ नई बुकिंग","+ New booking"],newB:["नई बुकिंग","New booking"],editB:["बुकिंग बदलें","Edit booking"],
 client:["ग्राहक / परिवार का नाम*","Client / family name*"],cphone:["ग्राहक का फ़ोन","Client phone"],ev:["कार्यक्रम","Event"],date:["तारीख*","Date*"],time:["पहुंचने का समय","Arrival time"],place:["जगह","Place"],work:["काम / सेवा","Work / service"],
 total:["कुल रकम (₹)","Total amount (₹)"],adv:["एडवांस मिला (₹)","Advance received (₹)"],status:["स्थिति","Status"],notes:["नोट","Notes"],
 save:["सेव करें","Save"],cancel:["रद्द","Cancel"],del:["हटाएं","Delete"],close:["बंद करें","Close"],logout:["लॉग आउट","Log out"],
@@ -248,7 +256,7 @@ return head+`<div class="bk"><div class="day"><b>${d}</b>${esc((lang?MON:MONH)[m
 <div class="m">${[b.ev,b.time?"⏰ "+fmtT(b.time):"",b.place?"📍 "+b.place:""].filter(Boolean).map(esc).join(" · ")}</div>
 ${b.work?`<div class="m">🛠 ${esc(b.work)}</div>`:""}${b.total?`<div class="m">💰 ${rs(b.total)} · ${t("adv").replace(/ \(₹\)/,"")}: ${rs(b.adv)} · <b style="color:${due>0?"var(--red)":"var(--leaf)"}">${t("due")}: ${rs(due)}</b></div>`:""}
 ${b.note?`<div class="m">📝 ${esc(b.note)}</div>`:""}
-<div class="row" style="margin-top:8px"><button class="btn sm" data-edit="${r.id}">✎</button>${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm wa" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm" data-ics="${r.id}">${t("cal")}</button></div></div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`}
+<div class="row" style="margin-top:8px"><button class="btn sm" data-edit="${r.id}">✎</button>${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${r.id}">${t("cfB")}</button><button class="btn sm" data-ics="${r.id}">${t("cal")}</button></div></div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`}
 
 async function load(){try{const d=await api("list");rows=d.rows||[];render()}catch(e){if(e.message!=="login")toast(t("e_net"))}}
 function logout(){tok="";me=null;rows=[];localStorage.removeItem("vn_tok");localStorage.removeItem("vn_me");show()}
@@ -279,6 +287,25 @@ if(!data.client||!data.date){toast(t("client")+" / "+t("date"));return}
 try{const d=await api("save",{id:curB?curB.id:undefined,data});if(curB)curB.data=data;else rows.push({id:d.ids[0],data});render();toast(t("saved"))}catch(e){toast(errMsg(e))}});
 $("fB").addEventListener("submit",e=>{if(e.submitter&&e.submitter.value==="save"&&(!$("bClient").value.trim()||!$("bDate").value)){e.preventDefault();$("bErr").textContent=t("client")+" / "+t("date")}});
 $("bDel").onclick=async()=>{if(!delArm){delArm=1;$("bErr").textContent=t("sureDel");return}const r=curB;$("dB").close("cancel");try{await api("del",{id:r.id});rows=rows.filter(x=>x!==r);render();toast(t("deleted"))}catch(e){toast(errMsg(e))}};
+
+// ready WhatsApp templates for the vendor's own client
+let cfR=null,cfKind="conf";
+const longDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`${WD[wd][lang]}, ${d} ${(lang?MON:MONH)[m-1]} ${y}`};
+function cfText(b,k){const E=lang,due=(+b.total||0)-(+b.adv||0),L=[],line="━━━━━━━━━━━━━━",nm=b.client+(E?" ji":" जी");
+const det=()=>{L.push(line);if(b.ev)L.push(`🎉 ${E?"Event":"कार्यक्रम"}: *${b.ev}*`);L.push(`📅 ${E?"Date":"तारीख"}: *${longDate(b.date)}*`);if(b.time)L.push(`⏰ ${E?"Arrival":"पहुंचने का समय"}: *${fmtT(b.time)}*`);if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)};
+const pay=(all)=>{if(!b.total)return;L.push(`💰 ${E?"Total":"कुल रकम"}: ${rs(b.total)}`);if(all||b.adv)L.push(`✅ ${E?"Advance received":"एडवांस मिला"}: ${rs(b.adv)}`);L.push(`🧾 *${E?"Balance":"बाकी"}: ${rs(due)}*`)};
+L.push(`*${me.biz}*${me.city?" · "+me.city:""}`,"");
+if(k==="conf"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"Thank you for booking us. Your booking is *confirmed* ✅":"हमें बुक करने के लिए धन्यवाद। आपकी बुकिंग *पक्की* है ✅","");det();pay(1);if(b.note)L.push("",`📝 ${b.note}`);L.push("",E?"We will be there on time. For any change, please call us.":"हम समय पर पहुंचेंगे। कोई बदलाव हो तो कृपया फ़ोन करें।")}
+if(k==="rem"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"A reminder for your programme 👇":"आपके कार्यक्रम की याद दिला रहे हैं 👇","");det();L.push("",E?"Our team will reach on time. Please share the exact location / contact person if anything has changed.":"हमारी टीम समय पर पहुंचेगी। जगह या संपर्क व्यक्ति बदला हो तो बता दें।")}
+if(k==="pay"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"Payment details for your booking:":"आपकी बुकिंग का हिसाब:","");det();pay(1);L.push("",E?"Kindly clear the balance at your convenience. Thank you 🙏":"कृपया सुविधा अनुसार बाकी रकम दे दें। धन्यवाद 🙏")}
+if(k==="thx"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?`Thank you for choosing us for your ${b.ev||"programme"}. It was a pleasure to serve you. 💐`:`अपने ${b.ev||"कार्यक्रम"} के लिए हमें चुनने का धन्यवाद। आपकी सेवा करके खुशी हुई। 💐`,"",E?"Please recommend us to family and friends.":"अपने परिवार और दोस्तों को हमारे बारे में ज़रूर बताएं।")}
+L.push("",`— ${me.name}, ${me.biz}`,`📞 ${me.phone}`);return L.join("\n")}
+function cfDraw(){$("cfK").innerHTML=["conf","rem","pay","thx"].map(k=>`<button type="button" class="chip" data-cfk="${k}" aria-pressed="${k===cfKind}">${esc(t("k_"+k))}</button>`).join("");$("cfTx").value=cfText(B(cfR),cfKind)}
+function openCf(r){if(!r)return;cfR=r;const b=B(r),due=(+b.total||0)-(+b.adv||0);cfKind=b.date<today()?(due>0?"pay":"thx"):"conf";const ph=String(b.cphone||"").replace(/\D/g,"");
+$("cfTo").textContent=ph?`${t("cfTo")} ${b.client} · ${ph}`:t("cfNo");cfDraw();$("dC").showModal()}
+$("cfK").addEventListener("click",e=>{const c=e.target.closest("[data-cfk]");if(!c)return;cfKind=c.dataset.cfk;cfDraw()});
+$("cfGo").onclick=()=>{const ph=String(B(cfR).cphone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;window.open(`https://wa.me/${num}?text=${encodeURIComponent($("cfTx").value)}`,"_blank","noopener")};
+$("cfCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("cfTx").value);toast(t("copied"))}catch{$("cfTx").select()}};
 
 // calendar (.ics) export
 const icsEsc=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
@@ -314,7 +341,7 @@ $("pDel").onclick=async()=>{if(!$("pDelPass").value)return $("pErr").textContent
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
 if(d.tab){tab=d.tab;$("aErr").textContent="";paintStatic()}else if(d.f){filt=d.f;render()}else if(d.edit)openB(rows.find(r=>r.id===d.edit))
-else if(d.ics){ics([rows.find(r=>r.id===d.ics)])}else if(d.st!==undefined){bSt=+d.st;drawSt()}});
+else if(d.ics){ics([rows.find(r=>r.id===d.ics)])}else if(d.cf){openCf(rows.find(r=>r.id===d.cf))}else if(d.st!==undefined){bSt=+d.st;drawSt()}});
 $("addBtn").onclick=()=>openB(null);$("q").oninput=render;
 const setLang=l=>{lang=l;localStorage.vn_lang=l;show()};$("lhi").onclick=()=>setLang(0);$("len").onclick=()=>setLang(1);
 if(imp)tab="up";
