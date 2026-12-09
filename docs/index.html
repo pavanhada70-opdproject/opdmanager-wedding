@@ -368,7 +368,7 @@ addVendor:["नया विक्रेता जोड़ें","Add a vendor
 restNote:["8 मार्च आराम का दिन है, उस दिन कोई कार्यक्रम नहीं।","8 March is a rest day, no function that day."],
 venue:["स्थान","Venue"],dress:["पोशाक","Dress"],menu:["मेन्यू","Menu"],guestsFor:["अनुमानित मेहमान","Expected guests"],vendorsFor:["विक्रेता","Vendors"],
 newTask:["नया काम","New task"],add:["जोड़ें","Add"],done:["पूरे","done"],myTasks:["मेरे जोड़े काम","Tasks I added"],
-saved:["सेव हो गया","Saved"],deleted:["हटा दिया","Removed"],undo:["वापस लाएं","Undo"],listening:["बोलिए…","Speak now…"],
+saved:["सेव हो गया","Saved"],deleted:["हटा दिया","Removed"],undo:["वापस लाएं","Undo"],listening:["बोलिए…","Speak now…"],iosTip:["iPhone: कीबोर्ड पर 🎤 दबाकर बोलें। या सेटिंग्स → Siri चालू करें और Safari में खोलें।","iPhone: tap 🎤 on the keyboard and speak. Or turn on Settings → Siri and open in Safari."],noHeard:["आवाज़ सुनाई नहीं दी, फिर से बोलें।","Didn't hear anything, try again."],
 noMic:["माइक की अनुमति नहीं मिली। ब्राउज़र में इस साइट के लिए माइक चालू करें।","Microphone permission was refused. Allow the mic for this site in your browser settings."],
 noSpeech:["यह ब्राउज़र आवाज़ नहीं पहचानता। Chrome इस्तेमाल करें।","This browser can't take voice input. Try Chrome."],
 remove:["हटाएं","Remove"],high:["ज़रूरी","High"],
@@ -673,12 +673,22 @@ $("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("
 if(curV)Object.assign(curV,o);else S.vendors.push({id:Date.now(),...o});save();render();toast(t("saved"))};
 
 let rec;
-function listen(id,btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(t("noSpeech"));return}
-if(rec){try{rec.stop()}catch(e){}return}
-try{rec=new SR();rec.lang=L()?"en-IN":"hi-IN";rec.interimResults=false;btn.classList.add("on");toast(t("listening"));
-rec.onresult=e=>{const s=e.results[0][0].transcript;const f=$(id);f.value=(f.value?f.value+" ":"")+s;f.dispatchEvent(new Event("input"))};
-rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture")toast(t("noMic"))};
-rec.onend=()=>{btn.classList.remove("on");rec=null};rec.start()}catch(e){btn.classList.remove("on");rec=null;toast(t("noMic"))}}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function iosFallback(f){if(f){f.focus();try{f.click()}catch(e){}}toast(t(IOS?"iosTip":"noSpeech"))}
+/* One recogniser for every mic button. iPhone: often sends only interim results and needs Siri on, so keep the last text and fall back to keyboard dictation. */
+function recog(btn,field,onText){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){iosFallback(field);return null}
+ let r,got="",fin=false,tried=false;
+ const go=lang=>{r=new SR();r.lang=lang;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  r.onresult=e=>{let txt="";for(let i=0;i<e.results.length;i++){txt+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=true}got=txt.trim();if(fin&&got){const g=got;got="";onText(g);try{r.stop()}catch(x){}}};
+  r.onerror=e=>{if(e.error==="language-not-supported"&&!tried){tried=true;try{go(L()?"hi-IN":"en-IN")}catch(x){}return}
+   if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture"){IOS?iosFallback(field):toast(t("noMic"))}};
+  r.onend=()=>{if(got){onText(got);got=""}btn&&btn.classList.remove("on");if(r===cur.r)cur.r=null};
+  cur.r=r;r.start()};
+ try{btn&&btn.classList.add("on");toast(t("listening"));go(L()?"en-IN":"hi-IN")}catch(e){btn&&btn.classList.remove("on");iosFallback(field)}
+ return cur}
+const cur={r:null,stop(){try{this.r&&this.r.stop()}catch(e){}}};
+function listen(id,btn){if(cur.r){cur.stop();return}const f=$(id);
+ recog(btn,f,s=>{f.value=(f.value?f.value+" ":"")+s;f.dispatchEvent(new Event("input"))})}
 
 let lstep=1;
 function showLogin(step){lstep=step;$("login").style.display="grid";$("lstep1").hidden=step!==1;$("lstep2").hidden=step!==2;$("lerr").textContent="";(step===1?$("lpass"):$("lname")).focus()}
@@ -733,18 +743,13 @@ function base(){return A.filter(a=>!["en","hi","remind","home"].includes(a.k))}
 function texts(){$("askT").textContent=L()?"What do you need?":"क्या करना है?";$("askHelp").textContent=L()?'Speak or type, e.g. "add a new guest", "halwai number", "write shagun".':'बोलें या लिखें, जैसे "नया मेहमान जोड़ना है", "हलवाई का नंबर", "शगुन लिखना है"।';$("askGo").textContent=L()?"Go":"आगे";$("askX").textContent=L()?"Close":"बंद करें";$("askIn").placeholder=L()?"Type here or tap 🎤":"यहां लिखें या 🎤 दबाएं";$("askLbl").textContent=L()?"Help":"मदद"}
 function go(){const q=$("askIn").value;const m=match(q);if(m){run(m.a,m.rest);return}
  $("askMsg").textContent=q.trim()?(L()?"Didn't catch that. Pick one:":"समझ नहीं आया। इनमें से चुनें:"):(L()?"Pick one:":"इनमें से चुनें:");chips(base())}
-let arec=null;
-function hear(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(t("noSpeech"));return}
- if(arec){try{arec.stop()}catch(e){}return}
- try{arec=new SR();arec.lang=L()?"en-IN":"hi-IN";arec.interimResults=false;$("askMic").classList.add("on");$("askMsg").textContent=L()?"Listening…":"सुन रहा हूँ…";
-  arec.onresult=e=>{$("askIn").value=e.results[0][0].transcript;go()};
-  arec.onerror=e=>{$("askMsg").textContent="";if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture")toast(t("noMic"))};
-  arec.onend=()=>{$("askMic").classList.remove("on");arec=null};arec.start()}catch(e){$("askMic").classList.remove("on");arec=null;toast(t("noMic"))}}
+function hear(){if(cur.r){cur.stop();return}$("askMsg").textContent=L()?"Listening…":"सुन रहा हूँ…";
+ recog($("askMic"),$("askIn"),txt=>{$("askIn").value=txt;go()})}
 $("askBtn").onclick=()=>{texts();$("askIn").value="";$("askMsg").textContent="";chips(base());$("askDlg").showModal();hear()};
-$("askMic").onclick=hear;$("askX").onclick=()=>{if(arec)try{arec.stop()}catch(e){}$("askDlg").close()};
+$("askMic").onclick=hear;$("askX").onclick=()=>{cur.stop();$("askDlg").close()};
 $("askForm").onsubmit=e=>{e.preventDefault();go()};
 $("askChips").onclick=e=>{const b=e.target.closest("[data-ask]");if(!b)return;const a=A.find(x=>x.k===b.dataset.ask);if(a)run(a,"")};
-$("askDlg").addEventListener("close",()=>{if(arec)try{arec.stop()}catch(e){}});
+$("askDlg").addEventListener("close",()=>cur.stop());
 texts();const _render=render;render=function(){_render.apply(this,arguments);texts()};
 window.__askMatch=match;
 })();
