@@ -60,12 +60,24 @@ const phoneOf = (p: unknown) => {
 };
 const str = (v: unknown, n = 80) => String(v ?? "").trim().slice(0, n);
 const pause = () => new Promise((r) => setTimeout(r, 600));
+// Per-IP throttle (stored as a salted hash of the IP in wm_audit): stops password guessing across many accounts.
+async function ipKey(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") ?? req.headers.get("cf-connecting-ip") ?? "").split(",")[0].trim() || "?";
+  const d = await crypto.subtle.digest("SHA-256", enc.encode("ip:" + ip + ":" + Deno.env.get("SUPABASE_URL")));
+  return b64(new Uint8Array(d)).slice(0, 22);
+}
+async function tooMany(req: Request, kind: string, max: number, minutes: number) {
+  const { count } = await db.from("wm_audit").select("id", { count: "exact", head: true }).eq("action", kind).eq("target", await ipKey(req)).gte("at", new Date(Date.now() - minutes * 60000).toISOString());
+  return (count ?? 0) >= max;
+}
+async function hit(req: Request, kind: string) { await db.from("wm_audit").insert({ who: "ip", action: kind, target: await ipKey(req) }); }
 
 // Count a wrong try; lock after MAX_FAILS. Returns an error response body.
-async function fail(u: { id: string; fails: number }) {
+async function fail(u: { id: string; fails: number }, req?: Request) {
   const fails = u.fails + 1;
   const lock = fails >= MAX_FAILS ? new Date(Date.now() + LOCK_MIN * 60000).toISOString() : null;
   await db.from("vn_users").update({ fails: lock ? 0 : fails, lock_until: lock }).eq("id", u.id);
+  if (req) await hit(req, "ip_fail_vn");
   await pause();
   return lock ? { error: "locked", minutes: LOCK_MIN } : { error: "wrong", left: MAX_FAILS - fails };
 }
@@ -89,6 +101,7 @@ Deno.serve(async (req) => {
     const profile = (u: Record<string, unknown>) => ({ phone: u.phone, name: u.name, biz: u.biz, cat: u.cat, city: u.city });
 
     if (action === "signup") {
+      if (await tooMany(req, "ip_signup_vn", 5, 60)) return out({ error: "locked", minutes: 60 }, 429);
       const phone = phoneOf(body.phone), pass = String(body.pass ?? ""), pin = String(body.pin ?? "");
       if (!/^[6-9][0-9]{9}$/.test(phone)) return out({ error: "phone" }, 400);
       if (pass.length < 6 || pass.length > 100) return out({ error: "pass" }, 400);
@@ -103,25 +116,27 @@ Deno.serve(async (req) => {
         if (error.code === "23505") return out({ error: "exists" }, 409);
         throw error;
       }
+      await hit(req, "ip_signup_vn");
       return out({ ok: 1, token: await token(data), me: profile(data) });
     }
 
     if (action === "login" || action === "reset") {
       const phone = phoneOf(body.phone);
+      if (await tooMany(req, "ip_fail_vn", 20, 15)) return out({ error: "locked", minutes: 15 }, 429);
       const { data: u } = await db.from("vn_users").select("*").eq("phone", phone).maybeSingle();
-      if (!u) { await pause(); return out({ error: "nouser" }, 404); }
+      if (!u) { await hit(req, "ip_fail_vn"); await pause(); return out({ error: "nouser" }, 404); }
       if (u.lock_until && new Date(u.lock_until).getFullYear() > 2900) return out({ error: "disabled" }, 403);
       if (u.lock_until && new Date(u.lock_until) > new Date()) {
         return out({ error: "locked", minutes: Math.ceil((new Date(u.lock_until).getTime() - Date.now()) / 60000) }, 429);
       }
       if (action === "login") {
-        if (!(await checkPw(String(body.pass ?? ""), u.pass_hash))) return out(await fail(u), 401);
+        if (!(await checkPw(String(body.pass ?? ""), u.pass_hash))) return out(await fail(u, req), 401);
         await db.from("vn_users").update({ fails: 0, lock_until: null }).eq("id", u.id);
         return out({ ok: 1, token: await token(u), me: profile(u) });
       }
       const pass = String(body.pass ?? "");
       if (pass.length < 6 || pass.length > 100) return out({ error: "pass" }, 400);
-      if (!(await checkPw(String(body.pin ?? ""), u.pin_hash))) return out(await fail(u), 401);
+      if (!(await checkPw(String(body.pin ?? ""), u.pin_hash))) return out(await fail(u, req), 401);
       const pv = u.pv + 1;
       await db.from("vn_users").update({ pass_hash: await hashPw(pass), pv, fails: 0, lock_until: null }).eq("id", u.id);
       return out({ ok: 1, token: await token({ id: u.id, pv }), me: profile(u) });

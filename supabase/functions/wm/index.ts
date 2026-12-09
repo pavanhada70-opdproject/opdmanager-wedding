@@ -82,6 +82,17 @@ const hiddenColls = (s: Ses) => new Set(hiddenFor(s).flatMap((k) => SECTION_COLL
 const info = (s: Ses) => ({ role: s.role, mid: s.mid, wid: s.w.id, code: s.w.code, name: s.w.name, hidden: hiddenFor(s) });
 const str = (v: unknown, n = 80) => String(v ?? "").trim().slice(0, n);
 const pause = () => new Promise((r) => setTimeout(r, 700));
+// Per-IP throttle (stored as a salted hash of the IP in wm_audit): stops password guessing across many accounts.
+async function ipKey(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") ?? req.headers.get("cf-connecting-ip") ?? "").split(",")[0].trim() || "?";
+  const d = await crypto.subtle.digest("SHA-256", enc.encode("ip:" + ip + ":" + Deno.env.get("SUPABASE_URL")));
+  return b64(new Uint8Array(d)).slice(0, 22);
+}
+async function tooMany(req: Request, kind: string, max: number, minutes: number) {
+  const { count } = await db.from("wm_audit").select("id", { count: "exact", head: true }).eq("action", kind).eq("target", await ipKey(req)).gte("at", new Date(Date.now() - minutes * 60000).toISOString());
+  return (count ?? 0) >= max;
+}
+async function hit(req: Request, kind: string) { await db.from("wm_audit").insert({ who: "ip", action: kind, target: await ipKey(req) }); }
 const codeOf = (v: unknown) => String(v ?? "").trim().toLowerCase().replace(/\s+/g, "-");
 
 async function headOf(wid: string) {
@@ -145,6 +156,7 @@ Deno.serve(async (req) => {
     const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
 
     if (action === "signup") {
+      if (await tooMany(req, "ip_signup_wm", 5, 60)) return out({ error: "locked", minutes: 60 }, 429);
       const code = codeOf(body.code), pass = String(body.pass ?? ""), name = str(body.name), you = str(body.you);
       if (!/^[a-z0-9][a-z0-9-]{2,29}$/.test(code)) return out({ error: "code" }, 400);
       if (pass.length < 6 || pass.length > 100) return out({ error: "pass" }, 400);
@@ -160,14 +172,16 @@ Deno.serve(async (req) => {
       ];
       const { error: e2 } = await db.rpc("wm_push", { rows, who: you, w: w.id });
       if (e2) throw e2;
+      await hit(req, "ip_signup_wm");
       const s: Ses = { w, role: "a", mid: String(mid) };
       return out({ ok: 1, token: await token(w, "a", mid), ...info(s) });
     }
 
     if (action === "login") {
       const code = codeOf(body.code), pass = String(body.pass ?? "");
+      if (await tooMany(req, "ip_fail_wm", 20, 15)) return out({ error: "locked", minutes: 15 }, 429);
       const { data: w } = await db.from("wm_weddings").select("*").eq("code", code).maybeSingle();
-      if (!w) { await pause(); return out({ error: "nocode" }, 404); }
+      if (!w) { await hit(req, "ip_fail_wm"); await pause(); return out({ error: "nocode" }, 404); }
       if (w.lock_until && new Date(w.lock_until).getFullYear() > 2900) return out({ error: "disabled" }, 403);
       if (w.lock_until && new Date(w.lock_until) > new Date()) {
         return out({ error: "locked", minutes: Math.ceil((new Date(w.lock_until).getTime() - Date.now()) / 60000) }, 429);
@@ -178,6 +192,7 @@ Deno.serve(async (req) => {
       if (!role) {
         const fails = w.fails + 1, lock = fails >= MAX_FAILS ? new Date(Date.now() + LOCK_MIN * 60000).toISOString() : null;
         await db.from("wm_weddings").update({ fails: lock ? 0 : fails, lock_until: lock }).eq("id", w.id);
+        await hit(req, "ip_fail_wm");
         await pause();
         return out(lock ? { error: "locked", minutes: LOCK_MIN } : { error: "wrong", left: MAX_FAILS - fails }, 401);
       }
@@ -222,9 +237,11 @@ Deno.serve(async (req) => {
     if (action === "push" && req.method === "POST") {
       let rows = Array.isArray(body?.rows) ? body.rows : [];
       if (rows.length > 2000) return out({ error: "too many rows" }, 413);
+      rows = rows.filter((r: { c?: unknown; id?: unknown; data?: unknown }) => r && typeof r.c === "string" && String(r.id ?? "").length <= 80 && (r.data == null || String(r.data).length <= 60000));
       if (s.role === "m") {
+        // Members: never settings or hidden sections; in "family" they may only change their own entry.
         const hide = hiddenColls(s);
-        rows = rows.filter((r: { c: string }) => r && r.c !== "settings" && !hide.has(r.c));
+        rows = rows.filter((r: { c: string; id: unknown }) => r.c !== "settings" && !hide.has(r.c) && (r.c !== "family" || String(r.id) === String(s.mid)));
       }
       const who = String(body?.who ?? "").slice(0, 80);
       const { data, error } = await db.rpc("wm_push", { rows, who, w: s.w.id });

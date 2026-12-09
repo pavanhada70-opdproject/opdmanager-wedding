@@ -27,6 +27,17 @@ async function checkPw(pw: string, h: string) { const [, it, s, x] = String(h).s
 const pause = () => new Promise((r) => setTimeout(r, 800));
 const str = (v: unknown, n = 120) => String(v ?? "").trim().slice(0, n);
 const parse = (s: string) => { try { return JSON.parse(s); } catch { return null; } };
+// Per-IP throttle (stored as a salted hash of the IP in wm_audit): stops password guessing across many accounts.
+async function ipKey(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") ?? req.headers.get("cf-connecting-ip") ?? "").split(",")[0].trim() || "?";
+  const d = await crypto.subtle.digest("SHA-256", enc.encode("ip:" + ip + ":" + Deno.env.get("SUPABASE_URL")));
+  return b64(new Uint8Array(d)).slice(0, 22);
+}
+async function tooMany(req: Request, kind: string, max: number, minutes: number) {
+  const { count } = await db.from("wm_audit").select("id", { count: "exact", head: true }).eq("action", kind).eq("target", await ipKey(req)).gte("at", new Date(Date.now() - minutes * 60000).toISOString());
+  return (count ?? 0) >= max;
+}
+async function hit(req: Request, kind: string) { await db.from("wm_audit").insert({ who: "ip", action: kind, target: await ipKey(req) }); }
 const isOff = (l: string | null) => !!l && new Date(l).getFullYear() > 2900;
 
 async function audit(who: string, action: string, target = "", detail: unknown = {}) {
@@ -80,13 +91,15 @@ Deno.serve(async (req) => {
 
     if (action === "login") {
       const email = str(body.email).toLowerCase(), pass = String(body.pass ?? "");
+      if (await tooMany(req, "ip_fail_adm", 10, 30)) return out({ error: "locked", minutes: 30 }, 429);
       const { data: a } = await db.from("wm_admin").select("*").eq("email", email).maybeSingle();
-      if (!a) { await pause(); return out({ error: "wrong" }, 401); }
+      if (!a) { await hit(req, "ip_fail_adm"); await pause(); return out({ error: "wrong" }, 401); }
       if (a.lock_until && new Date(a.lock_until) > new Date()) return out({ error: "locked", minutes: Math.ceil((new Date(a.lock_until).getTime() - Date.now()) / 60000) }, 429);
       if (!(await checkPw(pass, a.pass_hash))) {
         const fails = a.fails + 1, lock = fails >= MAX_FAILS ? new Date(Date.now() + LOCK_MIN * 60000).toISOString() : null;
         await db.from("wm_admin").update({ fails: lock ? 0 : fails, lock_until: lock }).eq("email", email);
         await audit(email, "login_failed");
+        await hit(req, "ip_fail_adm");
         await pause();
         return out(lock ? { error: "locked", minutes: LOCK_MIN } : { error: "wrong", left: MAX_FAILS - fails }, 401);
       }
