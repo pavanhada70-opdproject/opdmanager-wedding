@@ -108,6 +108,7 @@ dialog form{padding:18px}
   <div class="hero"><h2 id="hiName"></h2><p id="hiSub"></p></div>
   <div class="kpis" id="kpis"></div>
   <div class="card">
+    <label class="btn pri full" id="scanBtn" style="margin-bottom:12px;cursor:pointer"><span id="scanL"></span><input type="file" id="scanFile" accept="image/*" hidden></label>
     <div class="row"><input id="q" class="grow" type="search"><button class="btn sm" id="icsAll"></button></div>
     <div class="chips" id="filt"></div>
     <div id="list"></div>
@@ -132,6 +133,11 @@ dialog form{padding:18px}
   <div class="row" style="margin-top:8px"><button class="btn pri grow" value="save" id="bSave"></button><button class="btn" value="cancel" formnovalidate id="bCancel"></button><button class="btn" type="button" id="bDel" style="color:var(--red)"></button></div>
 </form></dialog>
 
+<dialog id="dS"><form method="dialog" style="padding:18px">
+  <h2 style="font-size:22px" data-t="scanT"></h2><p class="note" data-t="scanH"></p>
+  <div id="scanList"></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri grow" type="button" id="scanAdd"></button><button class="btn" value="cancel" id="scanX"></button></div>
+</form></dialog>
 <dialog id="dM"><form id="fM" method="dialog">
   <h2 style="font-size:22px" data-t="profile"></h2>
   <label for="pName" data-t="yourName"></label><input id="pName">
@@ -179,7 +185,11 @@ clash:["⚠️ इस तारीख को पहले से बुकिं
 profile:["मेरी प्रोफ़ाइल","My profile"],chPass:["पासवर्ड बदलें","Change password"],
 impT:["शादी की बुकिंग जोड़ें","Add the wedding booking"],impS:["लॉग इन करने या खाता बनाने के बाद यह बुकिंग अपने आप आपकी डायरी में आ जाएगी:","After you log in or sign up, this booking is added to your diary automatically:"],
 impQ:["क्या यह बुकिंग अपनी डायरी में जोड़ें?","Add this booking to your diary?"],impYes:["हाँ, जोड़ें","Yes, add"],impNo:["नहीं","No"],impDone:["बुकिंग जुड़ गई","Booking added"],
-delAcc:["खाता हमेशा के लिए हटाएं","Delete my account"],delAccH:["आपका खाता और सारी बुकिंग हमेशा के लिए मिट जाएंगी। यह वापस नहीं होगा।","Your account and all bookings will be erased for good. This cannot be undone."],sureDel:["पक्का हटाना है? दोबारा दबाएं।","Sure? Tap delete again."]};
+delAcc:["खाता हमेशा के लिए हटाएं","Delete my account"],delAccH:["आपका खाता और सारी बुकिंग हमेशा के लिए मिट जाएंगी। यह वापस नहीं होगा।","Your account and all bookings will be erased for good. This cannot be undone."],scanBtn:["📷 रजिस्टर की फोटो से बुकिंग जोड़ें","📷 Add bookings from a register photo"],scanning:["⏳ फोटो पढ़ रहे हैं… 10-30 सेकंड","⏳ Reading the photo… 10-30 seconds"],
+scanT:["फोटो से मिली बुकिंग","Bookings found in the photo"],scanH:["जांच लें। जो सही हैं उन पर ✓ रहने दें। बाद में ✎ से बदल सकते हैं।","Check them. Keep ✓ on the right ones. You can edit later with ✎."],
+scanAdd:["चुनी हुई बुकिंग जोड़ें","Add selected bookings"],scanNone:["फोटो में कोई बुकिंग नहीं मिली। साफ़, सीधी फोटो लें।","No bookings found. Take a clear, straight photo."],
+e_nokey:["फोटो पढ़ने की सुविधा अभी चालू नहीं है।","Photo reading is not switched on yet."],e_busy:["अभी बहुत लोग इस्तेमाल कर रहे हैं। 1 मिनट बाद कोशिश करें।","Busy right now. Try again in a minute."],e_ai:["फोटो नहीं पढ़ पाए। फिर कोशिश करें।","Couldn't read the photo. Please try again."],e_image:["फोटो बहुत बड़ी है","Photo is too large"],
+sureDel:["पक्का हटाना है? दोबारा दबाएं।","Sure? Tap delete again."]};
 const CATS=[["halwai","हलवाई / केटरर","Halwai / caterer"],["dj","डीजे / साउंड","DJ / sound"],["tent","टेंट हाउस","Tent house"],["photo","फोटोग्राफर / वीडियो","Photographer / video"],["decor","डेकोरेटर / फूल","Decorator / flowers"],["light","लाइट और जनरेटर","Light and generator"],["band","बैंड / ढोल","Band / dhol"],["ghodi","घोड़ी / बग्गी","Ghodi / baggi"],["venue","मैरिज गार्डन / हॉल","Marriage garden / hall"],["mehndi","मेहंदी","Mehndi"],["makeup","मेकअप","Makeup"],["pandit","पंडित जी","Pandit"],["transport","गाड़ी / बस","Transport"],["other","अन्य","Other"]];
 const EVS=[["शादी","Wedding"],["बारात","Barat"],["रिसेप्शन","Reception"],["मेहंदी","Mehndi"],["हल्दी","Haldi"],["माता पूजन","Matapujan"],["सगाई","Engagement"],["जन्मदिन","Birthday"],["पार्टी","Party"],["पूजा / कथा","Puja / katha"]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONH=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
@@ -207,7 +217,7 @@ $("feat").innerHTML=["f1","f2","f3","f4","f5"].map(k=>`<li>${esc(t(k))}</li>`).j
 $("impNote").hidden=!imp;if(imp)$("impNote").innerHTML=`<h2 style="font-size:18px">${t("impT")}</h2><p class="note">${t("impS")}</p><p style="margin:8px 0 0">${impDesc()}</p>`;
 $("hT").innerHTML=me?`${esc(me.biz)}<small>${t("app")}</small>`:esc(t("app"));
 $("addBtn").textContent=t("add");$("q").placeholder=t("search");$("icsAll").textContent=t("icsAll");
-$("bSave").textContent=t("save");$("bCancel").textContent=t("cancel");$("bDel").textContent=t("del");$("pSave").textContent=t("save");$("pPass").textContent=t("chPass");$("pClose").textContent=t("close");$("logout").textContent=t("logout");$("pDel").textContent=t("delAcc");
+$("scanL").textContent=t("scanBtn");$("scanAdd").textContent=t("scanAdd");$("scanX").textContent=t("cancel");$("bSave").textContent=t("save");$("bCancel").textContent=t("cancel");$("bDel").textContent=t("del");$("pSave").textContent=t("save");$("pPass").textContent=t("chPass");$("pClose").textContent=t("close");$("logout").textContent=t("logout");$("pDel").textContent=t("delAcc");
 $("evList").innerHTML=EVS.map(e=>`<option value="${esc(e[lang])}">`).join("");document.title=t("app")}
 
 function show(){const inApp=!!(tok&&me);$("auth").hidden=inApp;$("app").hidden=!inApp;$("addBtn").hidden=!inApp;$("menuBtn").hidden=!inApp;paintStatic();if(inApp)render()}
@@ -272,6 +282,20 @@ L.push("BEGIN:VEVENT","UID:"+r.id+"@vendor.opdmanager.in","DTSTAMP:"+now,"DTSTAR
 L.push("END:VCALENDAR");const blob=new Blob([L.map(fold).join("\r\n")],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bookings.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 $("icsAll").onclick=()=>{const td=today(),l=rows.filter(r=>B(r).date>=td&&B(r).st!==3);if(l.length)ics(l);else toast(t("empty"))};
 
+// register photo -> bookings
+let scanned=[];
+async function shrink(file){const url=URL.createObjectURL(file);const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+const m=1800,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+return c.toDataURL("image/jpeg",0.82).split(",")[1]}
+$("scanFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("scanL").textContent=t("scanning");$("scanBtn").style.pointerEvents="none";
+try{const image=await shrink(f);const d=await api("scan",{image,mime:"image/jpeg"});scanned=(d.items||[]).map(x=>({...x,st:1,src:"photo",on:true}));
+if(!scanned.length){toast(t("scanNone"));return}drawScan();$("dS").showModal()}catch(err){toast(errMsg(err))}finally{$("scanL").textContent=t("scanBtn");$("scanBtn").style.pointerEvents=""}};
+function drawScan(){$("scanList").innerHTML=scanned.map((b,i)=>{const [y,m,d]=b.date.split("-").map(Number);const clash=rows.some(r=>B(r).date===b.date&&B(r).st!==3);
+return`<label class="bk" style="cursor:pointer"><div class="day"><b>${d}</b>${esc((lang?MON:MONH)[m-1].slice(0,lang?3:5))}<br><span>${y}</span></div><div><h3><input type="checkbox" data-sc="${i}" ${b.on?"checked":""} style="width:auto;min-height:0;margin-right:6px">${esc(b.client)}${clash?' <span class="tag t3">⚠️</span>':""}</h3>
+<div class="m">${[b.ev,b.time?"⏰ "+fmtT(b.time):"",b.place?"📍 "+b.place:"",b.cphone?"📞 "+b.cphone:""].filter(Boolean).map(esc).join(" · ")}</div>${b.work?`<div class="m">🛠 ${esc(b.work)}</div>`:""}${b.total?`<div class="m">💰 ${rs(b.total)} · ${rs(b.adv)}</div>`:""}${b.note?`<div class="m">📝 ${esc(b.note)}</div>`:""}</div></label>`}).join("")}
+$("scanList").addEventListener("change",e=>{const i=e.target.dataset.sc;if(i!==undefined)scanned[+i].on=e.target.checked});
+$("scanAdd").onclick=async()=>{const items=scanned.filter(x=>x.on).map(({on,...data})=>({data}));if(!items.length)return $("dS").close();
+$("scanAdd").disabled=true;try{for(let i=0;i<items.length;i+=50)await api("save",{items:items.slice(i,i+50)});$("dS").close();toast(t("saved")+" ("+items.length+")");load()}catch(e){toast(errMsg(e))}finally{$("scanAdd").disabled=false}};
 // profile
 $("menuBtn").onclick=()=>{$("pName").value=me.name;$("pBiz").value=me.biz;$("pCat").value=me.cat||"other";$("pCity").value=me.city||"";$("pOld").value=$("pNew").value="";$("pErr").textContent="";$("dM").showModal()};
 $("pSave").onclick=async()=>{try{const d=await api("profile",{name:$("pName").value,biz:$("pBiz").value,cat:$("pCat").value,city:$("pCity").value});me=d.me;localStorage.vn_me=JSON.stringify(me);$("dM").close();show();toast(t("saved"))}catch(e){$("pErr").textContent=errMsg(e)}};

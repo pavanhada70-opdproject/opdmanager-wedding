@@ -1,5 +1,5 @@
 // Vendor booking app API: open sign-up with mobile number + password + 4-digit reset PIN.
-// Actions: signup, login, reset, me, profile, password, delete (account), list, save, del.
+// Actions: signup, login, reset, me, profile, password, delete (account), scan (register photo via Gemini), list, save, del.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
@@ -149,6 +149,42 @@ Deno.serve(async (req) => {
       if (!u || !(await checkPw(String(body.pass ?? ""), u.pass_hash))) { await pause(); return out({ error: "wrong" }, 401); }
       await db.from("vn_users").delete().eq("id", me.id);
       return out({ ok: 1 });
+    }
+    if (action === "scan") {
+      // Read a photo of the vendor's booking register with Gemini and return draft bookings for review.
+      const key = Deno.env.get("GEMINI_API_KEY");
+      if (!key) return out({ error: "nokey" }, 503);
+      const img = String(body.image ?? ""), mime = /^image\/(jpeg|png|webp)$/.test(String(body.mime)) ? String(body.mime) : "image/jpeg";
+      if (!img || img.length > 7_000_000) return out({ error: "image" }, 400);
+      const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+      const prompt = `This is a photo of an Indian wedding vendor's booking register (handwritten or printed, Hindi and/or English). Today is ${today}.
+Extract every booking entry. Return ONLY a JSON array; each item:
+{"client": name of client/family, "cphone": 10-digit phone or "", "ev": event (e.g. शादी, बारात, रिसेप्शन, Birthday) or "", "date": "YYYY-MM-DD" (if the year is missing, use the next such date on or after today), "time": "HH:MM" 24-hour or "", "place": place/venue or "", "work": service/items booked or "", "total": total amount number or 0, "adv": advance received number or 0, "note": anything else useful or ""}
+Read Hindi and Devanagari digits correctly. Keep names in the script written. Skip rows that have no date. Do not invent data; use "" or 0 when unsure.`;
+      const models = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash"];
+      let text = "", last = "";
+      for (const m of models) {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: img } }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.1 } }),
+        });
+        if ([400, 403, 404, 429].includes(r.status) && m !== models[models.length - 1]) { last = `${m}:${r.status}`; console.error("gemini skip", m, r.status, (await r.text()).slice(0, 200)); continue; }
+        if (r.status === 429) return out({ error: "busy" }, 429);
+        if (!r.ok) { console.error("gemini", m, r.status, (await r.text()).slice(0, 300)); return out({ error: "ai" }, 502); }
+        const j = await r.json();
+        text = j?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
+        break;
+      }
+      if (!text) { console.error("gemini none", last); return out({ error: "ai" }, 502); }
+      let items: unknown;
+      try { items = JSON.parse(text.replace(/^```(json)?|```$/g, "").trim()); } catch { return out({ ok: 1, items: [] }); }
+      const arr = (Array.isArray(items) ? items : []).slice(0, 60).map((x: Record<string, unknown>) => ({
+        client: str(x.client), cphone: String(x.cphone ?? "").replace(/\D/g, "").slice(-10), ev: str(x.ev, 40),
+        date: /^\d{4}-\d{2}-\d{2}$/.test(String(x.date)) ? String(x.date) : "", time: /^\d{2}:\d{2}$/.test(String(x.time)) ? String(x.time) : "",
+        place: str(x.place), work: str(x.work, 120), total: Math.max(0, Number(x.total) || 0), adv: Math.max(0, Number(x.adv) || 0), note: str(x.note, 200),
+      })).filter((x) => x.date && x.client);
+      return out({ ok: 1, items: arr });
     }
     if (action === "list") {
       const { data, error } = await db.from("vn_bookings").select("id, data, updated_at").eq("uid", me.id).limit(MAX_BOOKINGS);
