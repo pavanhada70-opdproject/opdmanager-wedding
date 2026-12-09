@@ -83,7 +83,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 .item{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .item:first-child{border-top:0}
 .item .who{flex:1 1 160px}.item .who b{display:block;font-weight:700}
-.item small{color:var(--mute)}
+.item small{color:var(--mute)}.vdt td{padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top}
 .tag{font-size:13px;border-radius:999px;padding:4px 12px;background:var(--soft);font-weight:700;border:0;min-height:34px}
 .t0{background:light-dark(#fde4ea,#4a1a2a);color:light-dark(#9f1239,#ff9db6)}.t1{background:light-dark(#fff3d6,#43360f);color:light-dark(#8a5a00,#ffd27a)}.t2{background:light-dark(#e3efff,#152b45);color:light-dark(#1e4f9c,#9cc7ff)}.t3{background:light-dark(#dcf5e6,#123a24);color:light-dark(#166a3d,#8de3b0)}
 .bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px}
@@ -403,6 +403,8 @@ textarea{min-height:120px}
     <div class="grow"><label for="vPaid" data-t="paid">एडवांस दिया (₹)</label><input id="vPaid" type="number" min="0" inputmode="numeric"></div>
   </div>
   <p class="note" id="vDue"></p>
+  <label for="vNote" data-t="vNoteL">बुकिंग की जानकारी / टिप्पणी</label>
+  <div class="field"><textarea id="vNote" rows="3"></textarea><button type="button" class="mic" data-mic="vNote" aria-label="voice">🎤</button></div>
   <p class="row" style="margin-top:14px"><button class="btn" value="save" data-t="save">सेव करें</button><button class="btn alt" value="cancel" formnovalidate data-t="cancel">रद्द करें</button></p>
 </form></dialog>
 
@@ -475,7 +477,7 @@ stayHelp:["मेहमान जोड़ते समय \"कमरा चा
 shagun:["शगुन और उपहार रजिस्टर","Shagun and gift register"],shshort:["शगुन","Shagun"],giver:["किसने दिया*","Given by*"],amount:["रकम (₹)","Amount (₹)"],gift:["उपहार","Gift"],shTotal:["कुल शगुन","Total shagun"],entries:["एंट्री","Entries"],
 expense:["रोज़ का खर्च","Daily expenses"],exshort:["खर्च","Expenses"],exWhat:["किस पर खर्च*","Spent on*"],exCat:["किस तरह का","Type"],exTotal:["कुल खर्च","Total spent"],exToday:["आज का खर्च","Spent today"],byWho:["किसने किया","Paid by"],spent:["नकद खर्च","Cash spent"],
 needs:["सामान की ज़रूरत","Items needed"],phone2:["दूसरा नंबर","Alternate number"],vpBtn:["📷 फोटो / सूची","📷 Photo / list"],vpListT:["📋 इस वेंडर को सामान की सूची","📋 Items list for this vendor"],vpListH:["सूची की फोटो लें या लिखें। सारा सामान सीधे इसी वेंडर के नाम जुड़ेगा, फिर व्हाट्सऐप से भेजें।","Photo or type the list. All items go straight to this vendor, then send on WhatsApp."],
-vpPhotosT:["📎 फोटो (रसीद, कोटेशन, सूची)","📎 Photos (receipts, quotes, lists)"],vpAdd:["📷 फोटो खींचें / जोड़ें","📷 Take / add a photo"],vpNone:["अभी कोई फोटो नहीं","No photos yet"],uploading:["⏳ अपलोड हो रहा है…","⏳ Uploading…"],vpSave:["💾 फोटो सेव करें","💾 Save photo"],vpNoteL:["यह क्या है? (रसीद, कोटेशन, सूची…)","What is it? (receipt, quote, list…)"],vpSavedAt:["✅ सेव हो गई। नीचे फोटो में दिख रही है","✅ Saved. It is shown under Photos"],vpN:["फोटो","Photos"],photoN:["फोटो","photos"],
+vpPhotosT:["📎 फोटो (रसीद, कोटेशन, सूची)","📎 Photos (receipts, quotes, lists)"],vpAdd:["📷 फोटो खींचें / जोड़ें","📷 Take / add a photo"],vpNone:["अभी कोई फोटो नहीं","No photos yet"],uploading:["⏳ अपलोड हो रहा है…","⏳ Uploading…"],vNoteL:["बुकिंग की जानकारी / टिप्पणी (क्या-क्या शामिल है, शर्तें)","Booking details / notes (what is included, terms)"],vBookedH:["✅ बुक हो चुके","✅ Booked"],vOpenH:["⏳ अभी बुक नहीं","⏳ Not booked yet"],vDet:["पूरी जानकारी","Details"],vServ:["काम","Services"],vAmt:["रकम","Amount"],vAdv:["एडवांस","Advance"],vBal:["बाकी","Balance"],vPh:["फ़ोन","Phone"],vInc2:["ज़िम्मेदार","In charge"],vNoteH:["टिप्पणी","Notes"],vpSave:["💾 फोटो सेव करें","💾 Save photo"],vpNoteL:["यह क्या है? (रसीद, कोटेशन, सूची…)","What is it? (receipt, quote, list…)"],vpSavedAt:["✅ सेव हो गई। नीचे फोटो में दिख रही है","✅ Saved. It is shown under Photos"],vpN:["फोटो","Photos"],photoN:["फोटो","photos"],
 upT:["📋 सामान की सूची डालें","📋 Add a list of items"],upHelp:["हलवाई या किसी की दी हुई सूची की फोटो लें या यहाँ लिख दें। ऐप हर सामान को सही दुकान (टेंट, किराना, सब्ज़ी...) में बांट देगा।","Photo or type a list (e.g. from the halwai). The app sorts each item to the right shop: tent, kirana, vegetables and so on."],
 upPhoto:["📷 सूची की फोटो","📷 Photo of the list"],upTextL:["या यहाँ लिखें (हर लाइन में एक सामान)","Or type it here (one item per line)"],upFrom:["सूची किसने दी","List given by"],upGo:["सूची बांटें","Sort the list"],
 upWait:["⏳ सूची पढ़ रहे हैं…","⏳ Reading the list…"],upRevT:["सूची जांच लें","Check the list"],upRevH:["हर सामान की दुकान सही है? बदलनी हो तो चुनें। फिर जोड़ें।","Is each item's shop right? Change it if needed, then add."],upAdd:["सारा सामान जोड़ें","Add all items"],upNone:["सूची में कोई सामान नहीं मिला","No items found in the list"],
@@ -642,9 +644,21 @@ function renderVendors(){const V=VL(),paid=V.reduce((a,v)=>a+ +v.paid,0),tot=V.r
 $("vstats").innerHTML=stat(`${V.filter(v=>v.st>=2).length}/${V.length}`,t("sVend"))+stat(rs(tot),L()?"Total agreed":"कुल तय रकम")+stat(rs(paid),t("sPaid"))+stat(rs(tot-paid),t("sBal"))+stat(`${V.filter(v=>v.st>=1&&String(v.phone||"").replace(/\D/g,"")).length}/${V.filter(v=>v.st>=1).length}`,t("nums"));
 $("vFilter").innerHTML=[["all",t("all")],...VS.map((s,i)=>[String(i),pick(s)])].map(([k,l])=>`<button class="chip" data-vf="${k}" aria-pressed="${vf===k}">${esc(l)}</button>`).join("");
 const list=V.filter(v=>vf==="all"||v.st==vf).sort((a,b)=>b.st>=2!==a.st>=2?(b.st>=2)-(a.st>=2):catOf(a.cat)[3]-catOf(b.cat)[3]);
-$("vlist").innerHTML=list.map(v=>{const c=catOf(v.cat),ph=String(v.phone||v.phone2||"").replace(/\D/g,""),ph2=v.phone&&v.phone2?String(v.phone2).replace(/\D/g,""):"";const fns=vFns(v);return`<div class="item"><div class="who"><b>${esc(vLabel(v))}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}${ph2?` / <a href="tel:${ph2}">${esc(ph2)}</a>`:""}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}${fns.length?`<br>📅 ${fns.map(fname).map(esc).join(", ")}`:""}</small></div>
+const vRow=v=>{const c=catOf(v.cat),ph=String(v.phone||v.phone2||"").replace(/\D/g,""),ph2=v.phone&&v.phone2?String(v.phone2).replace(/\D/g,""):"";const fns=vFns(v);return`<div class="item"><div class="who"><b>${esc(vLabel(v))}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}${ph2?` / <a href="tel:${ph2}">${esc(ph2)}</a>`:""}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}${fns.length?`<br>📅 ${fns.map(fname).map(esc).join(", ")}`:""}</small></div>
 ${v.total?`<div class="num"><small>${t("due")}</small><br><b>${rs(v.total-v.paid)}</b></div>`:""}
-<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button><button class="tag" data-vphoto="${v.id}">📷 ${t("vpN")}${(v.photos||[]).length?" ("+(v.photos||[]).length+")":""}</button>${v.st>=2&&fns.length?`<a class="btn wa" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bookLink(v))}" target="_blank" rel="noopener" data-vbook="${v.id}" title="${v.bk?t("bookSent")+" "+esc(v.bk):""}">${v.bk?"✓ ":""}${t("bookMsg")}</a>`:""}${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}</div>`}).join("")}
+<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button><button class="tag" data-vphoto="${v.id}">📷 ${t("vpN")}${(v.photos||[]).length?" ("+(v.photos||[]).length+")":""}</button>${v.st>=2&&fns.length?`<a class="btn wa" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bookLink(v))}" target="_blank" rel="noopener" data-vbook="${v.id}" title="${v.bk?t("bookSent")+" "+esc(v.bk):""}">${v.bk?"✓ ":""}${t("bookMsg")}</a>`:""}${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}${v.st>=2?vDetails(v):""}</div>`};
+const bk=list.filter(v=>v.st>=2),op=list.filter(v=>v.st<2),hd=(x,n)=>`<h3 style="margin:14px 0 2px;font-size:18px">${x} (${n})</h3>`;
+$("vlist").innerHTML=(bk.length?hd(t("vBookedH"),bk.length)+bk.map(vRow).join(""):"")+(op.length?hd(t("vOpenH"),op.length)+op.map(vRow).join(""):"")}
+function vDetails(v){const sl=S.slots.filter(x=>vFor(x.cat)===v).sort((a,b)=>FN.findIndex(f=>f.k===a.fn)-FN.findIndex(f=>f.k===b.fn)||String(a.time).localeCompare(String(b.time)));
+const rows=sl.map(x=>{const f=FN.find(y=>y.k===x.fn);return`<tr><td><b>${f?f.d+" "+(L()?"Mar":"मार्च"):""}</b></td><td>${esc(fname(x.fn))}${x.cat!==v.cat?` <small>(${esc(vLabelCat(x.cat))})</small>`:""}</td><td>⏰ ${esc(x.time||"—")}</td><td>📍 ${esc(x.place||"—")}${x.note?`<br><small>${esc(x.note)}</small>`:""}</td></tr>`}).join("");
+const ph=[v.phone,v.phone2].filter(Boolean).map(n=>`<a href="tel:${esc(String(n).replace(/[^\d+]/g,""))}">${esc(n)}</a>`).join(" / ");
+return`<details class="vdet" style="flex:1 1 100%;background:var(--soft);border-radius:14px;padding:8px 12px" open><summary style="font-weight:700;cursor:pointer">📋 ${t("vDet")}</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 14px;margin:8px 0">
+<div><small>${t("vServ")}</small><br><b>${vCats(v).map(vLabelCat).map(esc).join(", ")}</b></div>
+<div><small>${t("vAmt")}</small><br><b>${rs(v.total)}</b></div><div><small>${t("vAdv")}</small><br><b>${rs(v.paid)}</b></div><div><small>${t("vBal")}</small><br><b${v.total-v.paid>0?' class="warn"':""}>${rs(v.total-v.paid)}</b></div>
+<div><small>${t("vPh")}</small><br><b>${ph||"—"}</b></div><div><small>${t("vInc2")}</small><br><b>${v.inc?esc(memName(v.inc)):"—"}</b></div></div>
+${rows?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px" class="vdt">${rows}</table></div>`:""}
+${v.note?`<p style="margin:8px 0 2px;white-space:pre-wrap"><small>${t("vNoteH")}</small><br>${esc(v.note)}</p>`:""}</details>`}
 
 function renderSchedule(){$("slist").innerHTML=FN.map(f=>{const n=S.guests.filter(g=>g.fn.includes(f.k)).reduce((a,g)=>a+ +g.n,0);
 const vs=f.v.map(k=>{const v=vFor(k),c=catOf(k);return`<span class="tag t${v?v.st:0}">${esc(L()?c[2]:c[1])}${v&&v.name&&v.cat!==k?" · "+esc(v.name):""}</span>`}).join(" ");
@@ -665,6 +679,7 @@ function vendorFor(cat){return vFor(cat)}
 function coverer(v){if(v.name||v.st>=2)return null;return S.vendors.find(x=>x!==v&&(x.also||[]).includes(v.cat))||null}
 function VL(){return S.vendors.filter(v=>!coverer(v))}
 const vCats=v=>[v.cat,...(v.also||[]).filter(k=>k!==v.cat)];
+const vLabelCat=k=>{const c=catOf(k);return L()?c[2]:c[1]};
 const vLabel=v=>vCats(v).map(k=>{const c=catOf(k);return L()?c[2]:c[1]}).join(" + ");
 const vFns=v=>[...new Set(S.slots.filter(sl=>vFor(sl.cat)===v).map(sl=>sl.fn))].sort((a,b)=>FN.findIndex(f=>f.k===a)-FN.findIndex(f=>f.k===b));
 const nKey=n=>{const v=vFor(n.cat);return v?"v"+v.id:"c"+n.cat};
@@ -802,10 +817,10 @@ let curV,vSt=0,vAlso=new Set();
 const drawAlso=()=>{const m=$("vCat").value;$("vAlso").innerHTML=CAT.filter(c=>c[0]!==m).map(c=>`<button type="button" class="chip" data-valso="${c[0]}" aria-pressed="${vAlso.has(c[0])}">${vAlso.has(c[0])?"✓ ":""}${esc(L()?c[2]:c[1])}</button>`).join("");$("vAlsoN").textContent=[...vAlso].filter(k=>k!==m).length||""}
 const drawVSt=()=>{$("vStat").innerHTML=VS.map((s,i)=>`<button type="button" class="chip" data-vst="${i}" aria-pressed="${i===vSt}">${esc(pick(s))}</button>`).join("");$("vDue").textContent=t("due")+": "+rs((+$("vTotal").value||0)-(+$("vPaid").value||0))};
 function openV(v){curV=v;$("vdT").textContent=v?t("editV"):t("addVendor");$("vCat").innerHTML=CAT.map(c=>`<option value="${c[0]}">${esc(L()?c[2]:c[1])}</option>`).join("");
-$("vCat").value=v?v.cat:"halwai";$("vName").value=v?v.name:"";$("vPhone").value=v?v.phone:"";$("vPhone2").value=v&&v.phone2||"";$("vTotal").value=v&&v.total?v.total:"";$("vPaid").value=v&&v.paid?v.paid:"";vSt=v?v.st:0;$("vInc").innerHTML=`<option value="0">${t("nobody")}</option>`+S.family.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");$("vInc").value=v&&v.inc?v.inc:0;vAlso=new Set(v&&v.also||[]);drawAlso();$("vAlsoD").open=vAlso.size>0;drawVSt();$("vdlg").showModal()}
+$("vCat").value=v?v.cat:"halwai";$("vName").value=v?v.name:"";$("vPhone").value=v?v.phone:"";$("vPhone2").value=v&&v.phone2||"";$("vTotal").value=v&&v.total?v.total:"";$("vPaid").value=v&&v.paid?v.paid:"";$("vNote").value=v&&v.note||"";vSt=v?v.st:0;$("vInc").innerHTML=`<option value="0">${t("nobody")}</option>`+S.family.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");$("vInc").value=v&&v.inc?v.inc:0;vAlso=new Set(v&&v.also||[]);drawAlso();$("vAlsoD").open=vAlso.size>0;drawVSt();$("vdlg").showModal()}
 $("vTotal").oninput=$("vPaid").oninput=drawVSt;$("vCat").onchange=drawAlso;$("addV").onclick=()=>openV(null);
-$("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("vCat").value,name:$("vName").value.trim(),phone:$("vPhone").value.trim(),phone2:$("vPhone2").value.trim(),st:vSt,total:+$("vTotal").value||0,paid:+$("vPaid").value||0,inc:+$("vInc").value||0,also:[...vAlso].filter(k=>k!==$("vCat").value)};
-if(curV)Object.assign(curV,o);else S.vendors.push({id:Date.now(),...o});save();render();toast(t("saved"))};
+$("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("vCat").value,name:$("vName").value.trim(),phone:$("vPhone").value.trim(),phone2:$("vPhone2").value.trim(),st:vSt,total:+$("vTotal").value||0,paid:+$("vPaid").value||0,inc:+$("vInc").value||0,also:[...vAlso].filter(k=>k!==$("vCat").value),note:$("vNote").value.trim()};
+if(curV)curV=S.vendors.find(x=>String(x.id)===String(curV.id))||curV;if(curV)Object.assign(curV,o);else S.vendors.push({id:Date.now(),...o});save();render();toast(t("saved"))};
 
 let rec;
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
