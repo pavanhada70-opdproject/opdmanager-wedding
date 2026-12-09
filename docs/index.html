@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -554,7 +554,7 @@ const MONTHS=[["दिसंबर 2026","December 2026",[["कुल बजट 
 ["जनवरी 2027","January 2027",[["घोड़ी, बैंड, बग्गी, डेकोरेटर बुक करें","Book ghodi, band, baggi, decorator"],["मेहमानों के कमरे बुक करें","Book guest rooms"],["दूल्हे और परिवार के कपड़े","Groom and family clothes"],["कार्ड छपवाएं","Print invitation cards"]]],
 ["फ़रवरी 2027","February 2027",[["व्हाट्सऐप से न्योता भेजें (5 फ़रवरी तक)","Send WhatsApp invites (by 5 Feb)"],["हर जगह से मेहमानों की संख्या","Collect guest numbers per place"],["मेहमानों को याद दिलाएं (25 फ़रवरी)","Reminder to all guests (25 Feb)"]]]];
 
-const SEED={lang:0,done:{"m0-0":1,"m0-2":1},custom:[],
+const SEED={lang:1,done:{"m0-0":1,"m0-2":1},custom:[],
 msg:"🙏 आदरणीय {name} जी,\nहमारे घर शुभ विवाह है। माता पूजन 5 मार्च से रिसेप्शन 11 मार्च 2027 तक सभी कार्यक्रमों में आप सपरिवार सादर आमंत्रित हैं। बारात 9 मार्च को निकलेगी।\n\nDear {name} ji,\nYou and your family are warmly invited to our wedding celebrations, Matapujan on 5 March to the Reception on 11 March 2027. The Barat leaves on 9 March.\n— परिवार / The family",
 guests:[
 ["राजेश शर्मा","जयपुर",4,"",0,["mp","hd","mh","br","rc"],3],["सुनीता देवी","जयपुर",3,"",1,["mh","br","rc"],1],["मोहन लाल","अजमेर",5,"",0,["br","rc"],1],["कमला चाची","अजमेर",2,"",0,["mp","hd","mh","br","rc"],2],
@@ -566,7 +566,7 @@ let ses=null;try{ses=JSON.parse(localStorage.getItem("wm_ses")||"null")}catch(e)
 const setSes=j=>{ses={role:j.role,mid:String(j.mid||"0"),wid:j.wid,code:j.code,name:j.name,hidden:j.hidden||[]};try{localStorage.setItem("wm_ses",JSON.stringify(ses))}catch(e){}};
 const isHead=()=>!!ses&&ses.role==="a",hid=k=>!!ses&&ses.role!=="a"&&(ses.hidden||[]).includes(k);
 if(C&&ses&&C.wid&&C.wid!==ses.wid)C=null;
-let S=C&&C.S;const fresh=!S;
+let S=C&&C.S;const fresh=!S;try{if(S&&!localStorage.wm_en1){S.lang=1;localStorage.setItem("wm-real-1",JSON.stringify(C))}localStorage.wm_en1=1}catch(e){}
 if(!S){S=JSON.parse(JSON.stringify(SEED));S.guests=S.guests.map((g,i)=>({id:i+1,name:g[0],place:g[1],n:g[2],phone:g[3],side:g[4],fn:g[5],st:g[6]}));S.vendors=S.vendors.map((v,i)=>({id:i+1,cat:v[0],name:v[1],st:v[2],total:v[3],paid:v[4],phone:v[5]}));S.needs=S.needs.map((n,i)=>({id:i+1,item:n[0],qty:n[1],fn:n[2],cat:n[3],to:n[4],st:0}))}
 S.needs=S.needs||[];
 if(!S.family)S.family=[{id:1,name:"पवन",phone:""},{id:2,name:"पापा जी",phone:""},{id:3,name:"मम्मी",phone:""},{id:4,name:"दिनेश मामा",phone:""},{id:5,name:"राहुल (भाई का दोस्त)",phone:""}];

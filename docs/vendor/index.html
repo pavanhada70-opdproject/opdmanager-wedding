@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -200,7 +200,7 @@ const CATS=[["halwai","हलवाई / केटरर","Halwai / caterer"],["
 const EVS=[["शादी","Wedding"],["बारात","Barat"],["रिसेप्शन","Reception"],["मेहंदी","Mehndi"],["हल्दी","Haldi"],["माता पूजन","Matapujan"],["सगाई","Engagement"],["जन्मदिन","Birthday"],["पार्टी","Party"],["पूजा / कथा","Puja / katha"]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONH=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 const WD=[["रवि","Sun"],["सोम","Mon"],["मंगल","Tue"],["बुध","Wed"],["गुरु","Thu"],["शुक्र","Fri"],["शनि","Sat"]];
-let lang=+(localStorage.vn_lang||0),tok=localStorage.vn_tok||"",me=null,rows=[],tab="in",filt="up",curB=null,bSt=1,delArm=0,imp=null;
+let lang=localStorage.vn_en1?+(localStorage.vn_lang??1):1;try{localStorage.vn_en1=1;localStorage.vn_lang=lang}catch(e){};let tok=localStorage.vn_tok||"",me=null,rows=[],tab="in",filt="up",curB=null,bSt=1,delArm=0,imp=null;
 const t=k=>T[k]?T[k][lang]:k;
 try{const m=location.hash.match(/import=([A-Za-z0-9_-]+)/);if(m){const bin=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"));imp=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));if(!Array.isArray(imp.e))imp=null;else lang=imp.l?1:0}}catch(e){imp=null}
 const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)};
