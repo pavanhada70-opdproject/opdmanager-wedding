@@ -332,6 +332,7 @@ textarea{min-height:120px}
   <label for="vName" data-t="vname">विक्रेता का नाम*</label>
   <div class="field"><input id="vName"><button type="button" class="mic" data-mic="vName" aria-label="voice">🎤</button></div>
   <label for="vPhone" data-t="phone">फ़ोन</label><input id="vPhone" type="tel" inputmode="tel">
+  <details id="vAlsoD" style="margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:8px 12px"><summary style="font-weight:700;cursor:pointer"><span data-t="alsoP">यह और क्या-क्या देता है?</span> <span id="vAlsoN" class="tag"></span></summary><p class="note" data-t="alsoHelp" style="margin:6px 0"></p><div class="chips" id="vAlso"></div></details>
   <label for="vInc" data-t="incharge">ज़िम्मेदार</label><select id="vInc"></select>
   <label data-t="status">स्थिति</label><div class="chips" id="vStat"></div>
   <div class="row">
@@ -372,7 +373,7 @@ byPlace:["जगह के हिसाब से मेहमान","Guests by
 inviteMsg:["न्योता संदेश और कार्ड","Invite message and card"],msgHelp:["हर मेहमान के नाम के साथ यही संदेश व्हाट्सऐप में भरा हुआ खुलेगा। {name} की जगह मेहमान का नाम आएगा।","This message opens ready-typed in WhatsApp for each guest. {name} becomes the guest's name."],
 cardSlot:["निमंत्रण कार्ड / वीडियो","Invitation card / video"],cardHelp:["आप जो कार्ड या वीडियो देंगे, वह यहां लगेगा। असली ऐप में \"भेजें\" दबाने पर फ़ोन का शेयर मेन्यू कार्ड के साथ खुलेगा।","Your card or video goes here. In the real app, Send opens the phone's share menu with the card attached."],
 send:["व्हाट्सऐप भेजें","Send on WhatsApp"],people:["लोग","people"],noPhone:["नंबर नहीं, संपर्क चुनें","No number, pick contact"],
-addVendor:["नया विक्रेता जोड़ें","Add a vendor"],category:["श्रेणी*","Category*"],vname:["विक्रेता का नाम*","Vendor name*"],status:["स्थिति","Status"],total:["कुल रकम (₹)","Total (₹)"],paid:["एडवांस दिया (₹)","Advance paid (₹)"],due:["बाकी","Due"],bookBy:["बुक करें","Book by"],call:["कॉल","Call"],editV:["विक्रेता बदलें","Edit vendor"],
+addVendor:["नया विक्रेता जोड़ें","Add a vendor"],alsoP:["यह और क्या-क्या देता है? (टिक करें)","Also provides (tick all that apply)"],alsoHelp:["जैसे डीजे के साथ घोड़ी और बारात लाइट, टेंट के साथ स्टेज और लाइट सजावट। इनके सारे रिमाइंडर और सामान इसी विक्रेता को जाएंगे।","E.g. DJ with ghodi and barat lights, tent house with stage and light decor. All reminders and items for these go to this vendor."],category:["श्रेणी*","Category*"],vname:["विक्रेता का नाम*","Vendor name*"],status:["स्थिति","Status"],total:["कुल रकम (₹)","Total (₹)"],paid:["एडवांस दिया (₹)","Advance paid (₹)"],due:["बाकी","Due"],bookBy:["बुक करें","Book by"],call:["कॉल","Call"],editV:["विक्रेता बदलें","Edit vendor"],
 restNote:["8 मार्च आराम का दिन है, उस दिन कोई कार्यक्रम नहीं।","8 March is a rest day, no function that day."],
 venue:["स्थान","Venue"],dress:["पोशाक","Dress"],menu:["मेन्यू","Menu"],guestsFor:["अनुमानित मेहमान","Expected guests"],vendorsFor:["विक्रेता","Vendors"],
 newTask:["नया काम","New task"],add:["जोड़ें","Add"],done:["पूरे","done"],myTasks:["मेरे जोड़े काम","Tasks I added"],
@@ -518,9 +519,9 @@ const stat=(n,l)=>`<div class="stat"><div class="big">${n}</div><span>${l}</span
 
 function renderHome(){const d=Math.max(0,Math.round((fdate(9)-today())/864e5));const fam=S.hl&&S.hl.mode==="family"&&S.hl.name;$("days").textContent=fam?S.hl.name:d;$("days").classList.toggle("fam",!!fam);$("heroT").textContent=fam?d+" "+t("daysTo"):t("daysTo");$("heroS").textContent=t("heroS");if($("hlNow"))$("hlNow").textContent=fam?S.hl.name:t("hlCount");
 $("strip").innerHTML=FN.map(f=>`<a href="#schedule" class="${fdate(f.d)<today()?"past":""}"><b>${f.d} ${L()?"Mar":"मार्च"}</b>${esc(L()?f.en:f.hi)}<br><small>${esc(pick(f.wd))}</small></a>`).join("");
-const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0),sent=G.filter(g=>g.st>0).length,bk=S.vendors.filter(v=>v.st>=2).length,paid=S.vendors.reduce((a,v)=>a+ +v.paid,0),bal=S.vendors.reduce((a,v)=>a+Math.max(0,v.total-v.paid),0),at=allTasks(),dn=at.filter(x=>S.done[x.id]).length;
-$("stats").innerHTML=stat(tot,t("sGuests"))+stat(`${sent}/${G.length}`,t("sInv"))+stat(`${bk}/${S.vendors.length}`,t("sVend"))+stat(rs(paid),t("sPaid"))+stat(rs(bal),t("sBal"))+stat(`${dn}/${at.length}`,t("sTask"))+stat(S.needs.filter(n=>n.st===0).length,t("pendingItems"))+stat(rs(S.exp.reduce((a,x)=>a+ +x.amt,0)),t("spent"))+`<a href="#more" style="text-decoration:none;color:inherit" data-mtab="head">${stat(S.sugg.filter(x=>x.st===0).length,t("sgWait"))}</a>`;
-const soon=S.vendors.filter(v=>v.st<2&&catOf(v.cat)[3]===1);
+const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0),sent=G.filter(g=>g.st>0).length,bk=VL().filter(v=>v.st>=2).length,paid=S.vendors.reduce((a,v)=>a+ +v.paid,0),bal=S.vendors.reduce((a,v)=>a+Math.max(0,v.total-v.paid),0),at=allTasks(),dn=at.filter(x=>S.done[x.id]).length;
+$("stats").innerHTML=stat(tot,t("sGuests"))+stat(`${sent}/${G.length}`,t("sInv"))+stat(`${bk}/${VL().length}`,t("sVend"))+stat(rs(paid),t("sPaid"))+stat(rs(bal),t("sBal"))+stat(`${dn}/${at.length}`,t("sTask"))+stat(S.needs.filter(n=>n.st===0).length,t("pendingItems"))+stat(rs(S.exp.reduce((a,x)=>a+ +x.amt,0)),t("spent"))+`<a href="#more" style="text-decoration:none;color:inherit" data-mtab="head">${stat(S.sugg.filter(x=>x.st===0).length,t("sgWait"))}</a>`;
+const soon=VL().filter(v=>v.st<2&&catOf(v.cat)[3]===1);
 $("soon").innerHTML=soon.map(v=>{const c=catOf(v.cat);return`<div class="item"><div class="who"><b>${esc(L()?c[2]:c[1])}</b><small>${t("bookBy")}: ${esc(c[4])}</small></div><span class="tag t${v.st}">${esc(pick(VS[v.st]))}</span></div>`}).join("")||"✓";
 $("homeRem").innerHTML=upcoming().slice(0,3).map(remRow).join("")||t("allSent");
 $("nextTasks").innerHTML=at.filter(x=>!S.done[x.id]).slice(0,5).map(x=>`<div class="task"><input type="checkbox" data-task="${esc(x.id)}" aria-label="done"><span>${esc(pick(x.txt))}</span></div>`).join("")}
@@ -544,21 +545,21 @@ return`<div class="item"><div class="who"><b>${esc(g.name)}</b><small>${esc(g.pl
 if(document.activeElement!==$("msg"))$("msg").value=S.msg}
 
 let vf="all";
-function renderVendors(){const V=S.vendors,paid=V.reduce((a,v)=>a+ +v.paid,0),tot=V.reduce((a,v)=>a+ +v.total,0);
+function renderVendors(){const V=VL(),paid=V.reduce((a,v)=>a+ +v.paid,0),tot=V.reduce((a,v)=>a+ +v.total,0);
 $("vstats").innerHTML=stat(`${V.filter(v=>v.st>=2).length}/${V.length}`,t("sVend"))+stat(rs(tot),L()?"Total agreed":"कुल तय रकम")+stat(rs(paid),t("sPaid"))+stat(rs(tot-paid),t("sBal"))+stat(`${V.filter(v=>v.st>=1&&String(v.phone||"").replace(/\D/g,"")).length}/${V.filter(v=>v.st>=1).length}`,t("nums"));
 $("vFilter").innerHTML=[["all",t("all")],...VS.map((s,i)=>[String(i),pick(s)])].map(([k,l])=>`<button class="chip" data-vf="${k}" aria-pressed="${vf===k}">${esc(l)}</button>`).join("");
 const list=V.filter(v=>vf==="all"||v.st==vf).sort((a,b)=>b.st>=2!==a.st>=2?(b.st>=2)-(a.st>=2):catOf(a.cat)[3]-catOf(b.cat)[3]);
-$("vlist").innerHTML=list.map(v=>{const c=catOf(v.cat),ph=String(v.phone||"").replace(/\D/g,"");return`<div class="item"><div class="who"><b>${esc(L()?c[2]:c[1])}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}</small></div>
+$("vlist").innerHTML=list.map(v=>{const c=catOf(v.cat),ph=String(v.phone||"").replace(/\D/g,"");const fns=vFns(v);return`<div class="item"><div class="who"><b>${esc(vLabel(v))}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}${fns.length?`<br>📅 ${fns.map(fname).map(esc).join(", ")}`:""}</small></div>
 ${v.total?`<div class="num"><small>${t("due")}</small><br><b>${rs(v.total-v.paid)}</b></div>`:""}
 <button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button>${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}</div>`}).join("")}
 
 function renderSchedule(){$("slist").innerHTML=FN.map(f=>{const n=S.guests.filter(g=>g.fn.includes(f.k)).reduce((a,g)=>a+ +g.n,0);
-const vs=f.v.map(k=>{const v=S.vendors.find(x=>x.cat===k),c=catOf(k);return`<span class="tag t${v?v.st:0}">${esc(L()?c[2]:c[1])}</span>`}).join(" ");
+const vs=f.v.map(k=>{const v=vFor(k),c=catOf(k);return`<span class="tag t${v?v.st:0}">${esc(L()?c[2]:c[1])}${v&&v.name&&v.cat!==k?" · "+esc(v.name):""}</span>`}).join(" ");
 return`<div class="sched"><div class="when">${f.d} ${L()?"Mar":"मार्च"}<small>${esc(pick(f.wd))} · ${esc(pick(f.time))}</small></div><div><h2 style="font-size:26px;margin:0 0 4px">${esc(L()?f.en:f.hi)}</h2>
 <div>${t("venue")}: <b>${esc(pick(f.venue))}</b> · ${t("dress")}: <b>${esc(pick(f.dress))}</b></div><div>${t("menu")}: ${esc(pick(f.menu))}</div>
 ${f.rest?"":`<div>${t("guestsFor")}: <b>${n}</b></div>`}${slotsHtml(f)}</div></div>`}).join("");renderRem()}
 function slotsHtml(f){const sl=S.slots.filter(x=>x.fn===f.k).sort((a,b)=>mins(a.time)-mins(b.time));if(!sl.length)return"";
-return`<div style="margin-top:8px"><b>${t("vTimes")}</b>${sl.map(x=>{const c=catOf(x.cat),v=S.vendors.find(y=>y.cat===x.cat)||{st:0};return`<div class="slot"><span class="tm">${esc(fmtT(x.time))}</span><div><b>${esc(L()?c[2]:c[1])}</b> <span class="tag t${v.st}" style="font-size:12px;padding:2px 8px">${esc(pick(VS[v.st]))}</span><br><small>📍 ${esc(x.place)}${x.note?" · "+esc(x.note):""}</small></div><button class="tag" data-sedit="${esc(x.id)}">✎</button></div>`}).join("")}</div>`}
+return`<div style="margin-top:8px"><b>${t("vTimes")}</b>${sl.map(x=>{const c=catOf(x.cat),v=vFor(x.cat)||{st:0};return`<div class="slot"><span class="tm">${esc(fmtT(x.time))}</span><div><b>${esc(L()?c[2]:c[1])}</b>${v.name?` <small>· ${esc(v.name)}</small>`:""} <span class="tag t${v.st}" style="font-size:12px;padding:2px 8px">${esc(pick(VS[v.st]))}</span><br><small>📍 ${esc(x.place)}${x.note?" · "+esc(x.note):""}</small></div><button class="tag" data-sedit="${esc(x.id)}">✎</button></div>`}).join("")}</div>`}
 
 function renderTasks(){const at=allTasks(),dn=at.filter(x=>S.done[x.id]).length;$("tprog").textContent=`${dn}/${at.length} ${t("done")}`;$("tbar").style.width=(at.length?dn/at.length*100:0)+"%";
 const groups=[...FN.map(f=>[f.k,`${L()?f.en:f.hi} · ${f.d} ${L()?"Mar":"मार्च"}`]),...MONTHS.map((m,i)=>["m"+i,L()?m[1]:m[0]]),["c",t("myTasks")]];
@@ -566,33 +567,43 @@ const open=new Set([...document.querySelectorAll("#tlist details[open]")].map(d=
 $("tlist").innerHTML=groups.map(([g,l])=>{const it=at.filter(x=>x.grp===g);if(!it.length)return"";const d=it.filter(x=>S.done[x.id]).length;
 return`<details class="card" data-g="${g}" ${open.has(g)?"open":""}><summary><span class="grow">${esc(l)}</span><span class="tag">${d}/${it.length}</span></summary>${it.map(x=>`<label class="task ${S.done[x.id]?"done":""}" style="font-weight:400;margin:0"><input type="checkbox" data-task="${esc(x.id)}" ${S.done[x.id]?"checked":""}><span class="grow">${esc(pick(x.txt))}</span>${whoChip("t",x.id,S.assign[x.id])}</label>`).join("")}</details>`}).join("")}
 
-function vendorFor(cat){return S.vendors.find(v=>v.cat===cat&&v.st>=2)||S.vendors.find(v=>v.cat===cat)}
+function vFor(cat){let b=null,bs=-1;S.vendors.forEach(v=>{const m=v.cat===cat,a=(v.also||[]).includes(cat);if(!m&&!a)return;const s=(v.st>=2?4:0)+(v.name?2:0)+(m?1:0);if(s>bs){bs=s;b=v}});return b}
+function vendorFor(cat){return vFor(cat)}
+function coverer(v){if(v.name||v.st>=2)return null;return S.vendors.find(x=>x!==v&&(x.also||[]).includes(v.cat))||null}
+function VL(){return S.vendors.filter(v=>!coverer(v))}
+const vCats=v=>[v.cat,...(v.also||[]).filter(k=>k!==v.cat)];
+const vLabel=v=>vCats(v).map(k=>{const c=catOf(k);return L()?c[2]:c[1]}).join(" + ");
+const vFns=v=>[...new Set(S.slots.filter(sl=>vFor(sl.cat)===v).map(sl=>sl.fn))].sort((a,b)=>FN.findIndex(f=>f.k===a)-FN.findIndex(f=>f.k===b));
+const nKey=n=>{const v=vFor(n.cat);return v?"v"+v.id:"c"+n.cat};
 function renderNeeds(){const cn=L()?2:1;
 const fv=$("nFn").value;$("nFn").innerHTML=`<option value="">${t("any")}</option>`+FN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");$("nFn").value=fv;
 const vv=$("nVen").value;$("nVen").innerHTML=CAT.map(c=>{const v=vendorFor(c[0]);return`<option value="${c[0]}">${esc(c[cn])}${v&&v.name?" · "+esc(v.name):""}</option>`}).join("");$("nVen").value=vv||"kirana";
 $("nItem").placeholder=t("itemPh");$("nQty").placeholder=t("qtyPh");
 $("tolist").innerHTML=[...new Set([...S.needs.map(n=>n.to),...FN.map(f=>pick(f.venue))])].map(x=>`<option value="${esc(x)}">`).join("");
-const cats=[...new Set(S.needs.map(n=>n.cat))];const NS=[t("pending"),t("sentV"),t("delivered")];
-$("nlist").innerHTML=cats.map(cat=>{const c=catOf(cat),v=vendorFor(cat),items=S.needs.filter(n=>n.cat===cat),pend=items.filter(n=>n.st===0);
+const grp={};S.needs.forEach(n=>{const k=nKey(n);(grp[k]=grp[k]||{k,cat:n.cat,items:[]}).items.push(n)});const NS=[t("pending"),t("sentV"),t("delivered")];
+$("nlist").innerHTML=Object.values(grp).map(g=>{const cat=g.cat,c=catOf(cat),v=vFor(cat),items=g.items,pend=items.filter(n=>n.st===0);
 const ph=String(v&&v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;
 const msg=encodeURIComponent((L()?`Namaste ${v&&v.name||""} ji,\nPlease send these items for the wedding:\n`:`नमस्ते ${v&&v.name||""} जी,\nशादी के लिए यह सामान भेजें:\n`)+pend.map((n,i)=>`${i+1}. ${n.item}${n.qty?" – "+n.qty:""}${n.fn?" ("+fname(n.fn)+")":""} → ${n.to||"-"}`).join("\n")+(L()?"\nThank you 🙏":"\nधन्यवाद 🙏"));
-return`<div class="card"><div class="row"><div class="grow"><b style="font-size:19px">${esc(c[cn])}</b><br><small>${esc(v&&v.name||"—")} · ${ph?esc(ph):`<span class="warn">${t("noNum")}</span>`}</small></div>
+return`<div class="card"><div class="row"><div class="grow"><b style="font-size:19px">${esc(v?vLabel(v):c[cn])}</b><br><small>${esc(v&&v.name||"—")} · ${ph?esc(ph):`<span class="warn">${t("noNum")}</span>`}</small></div>
 ${ph?"":`<button class="tag t0" data-vedit="${v?v.id:""}">${t("addNum")}</button>`}
-${pend.length?`<a class="btn wa" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener" data-nsend="${esc(cat)}">${t("sendAll")} (${pend.length})</a>`:""}</div>
+${pend.length?`<a class="btn wa" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener" data-nsend="${esc(g.k)}">${t("sendAll")} (${pend.length})</a>`:""}</div>
 ${items.map(n=>`<div class="item"><div class="who"><b>${esc(n.item)}${n.qty?` <small>· ${esc(n.qty)}</small>`:""}</b><small>${n.fn?esc(fname(n.fn))+" · ":""}${t("deliverTo")}: ${esc(n.to||"—")}</small></div><button class="tag t${[0,1,3][n.st]}" data-nst="${n.id}">${esc(NS[n.st])}</button><button class="tag" data-ndel="${n.id}" aria-label="${t("remove")}">✕</button></div>`).join("")}</div>`}).join("")}
 function dueOf(sl,k){const f=FN.find(x=>x.k===sl.fn);if(k==="confirm")return new Date(2027,2,f.d-7,10,0);if(k==="before")return new Date(2027,2,f.d-1,18,0);const m=mins(sl.time)-120;return new Date(2027,2,f.d,Math.floor(m/60),m%60)}
 const fmtD=d=>d.getDate()+" "+(L()?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]:["जन","फ़र","मार्च","अप्रै","मई","जून","जुला","अग","सित","अक्टू","नव","दिस"])[d.getMonth()];
 const fmtT=s=>{const m=mins(s),h=Math.floor(m/60);return L()?`${(h+11)%12+1}:${String(m%60).padStart(2,"0")} ${h<12?"AM":"PM"}`:`${h<12?"सुबह":h<16?"दोपहर":h<19?"शाम":"रात"} ${(h+11)%12+1}:${String(m%60).padStart(2,"0")}`};
-function remMsg(sl,k){const f=FN.find(x=>x.k===sl.fn),c=catOf(sl.cat),v=S.vendors.find(x=>x.cat===sl.cat)||{};
-return S.tpl[k][L()].replaceAll("{vendor}",v.name||(L()?c[2]:c[1])).replaceAll("{work}",sl.note||(L()?c[2]:c[1])).replaceAll("{function}",fname(f.k)).replaceAll("{date}",fmtD(new Date(2027,2,f.d))+" 2027").replaceAll("{time}",fmtT(sl.time)).replaceAll("{place}",sl.place||"—")}
-function waLink(sl,k){const v=S.vendors.find(x=>x.cat===sl.cat)||{},ph=String(v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(remMsg(sl,k))}`}
-function upcoming(){const out=[];S.slots.forEach(sl=>TK.forEach(k=>{if(!sl.sent[k])out.push({sl,k,d:dueOf(sl,k)})}));return out.sort((a,b)=>a.d-b.d)}
-function remRow(r){const c=catOf(r.sl.cat),late=r.d<new Date();return`<div class="item"><div class="who"><b>${esc(L()?c[2]:c[1])} · ${esc(fname(r.sl.fn))}</b><small>${esc(t("k_"+r.k))} · ${late?`<span class="warn">${t("overdue")}</span>`:`${t("dueOn")} ${fmtD(r.d)}`}</small></div>
-<a class="btn wa" href="${esc(waLink(r.sl,r.k))}" target="_blank" rel="noopener" data-rsend="${esc(r.sl.id)}|${r.k}">${t("send")}</a></div>`}
+const cl=k=>{const c=catOf(k);return L()?c[2]:c[1]};
+function remMsg(sls,k){sls=[].concat(sls);const sl=sls[0],f=FN.find(x=>x.k===sl.fn),v=vFor(sl.cat)||{},uq=a=>[...new Set(a.filter(Boolean))];
+const work=uq(sls.map(x=>x.note||cl(x.cat))).join(", "),tm=sls.length>1?uq(sls.map(x=>fmtT(x.time)+" ("+(x.note||cl(x.cat))+")")).join(", "):fmtT(sl.time);
+return S.tpl[k][L()].replaceAll("{vendor}",v.name||uq(sls.map(x=>cl(x.cat))).join(" + ")).replaceAll("{work}",work).replaceAll("{function}",fname(f.k)).replaceAll("{date}",fmtD(new Date(2027,2,f.d))+" 2027").replaceAll("{time}",tm).replaceAll("{place}",uq(sls.map(x=>x.place)).join(" / ")||"—")}
+function waLink(sls,k){const v=vFor([].concat(sls)[0].cat)||{},ph=String(v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(remMsg(sls,k))}`}
+function upcoming(){const g={};S.slots.forEach(sl=>TK.forEach(k=>{if(sl.sent[k])return;const v=vFor(sl.cat),key=(v?"v"+v.id:"c"+sl.cat)+"|"+sl.fn+"|"+k;(g[key]=g[key]||{sls:[],k}).sls.push(sl)}));
+return Object.values(g).map(r=>{r.sls.sort((a,b)=>mins(a.time)-mins(b.time));r.sl=r.sls[0];r.d=dueOf(r.sl,r.k);return r}).sort((a,b)=>a.d-b.d)}
+function remRow(r){const v=vFor(r.sl.cat),late=r.d<new Date(),lab=[...new Set(r.sls.map(x=>cl(x.cat)))].join(" + ");return`<div class="item"><div class="who"><b>${esc(lab)}${v&&v.name?" ("+esc(v.name)+")":""} · ${esc(fname(r.sl.fn))}</b><small>${esc(t("k_"+r.k))} · ${late?`<span class="warn">${t("overdue")}</span>`:`${t("dueOn")} ${fmtD(r.d)}`}</small></div>
+<a class="btn wa" href="${esc(waLink(r.sls,r.k))}" target="_blank" rel="noopener" data-rsend="${esc(r.sls.map(x=>x.id).join(","))}|${r.k}">${t("send")}</a></div>`}
 function renderRem(){const u=upcoming();$("rlist").innerHTML=u.slice(0,8).map(remRow).join("")||`<p>${t("allSent")}</p>`;
 $("tpls").innerHTML=TK.map(k=>`<label for="tp-${k}">${t("k_"+k)}</label><textarea id="tp-${k}" data-tpl="${k}">${esc(S.tpl[k][L()])}</textarea>`).join("")}
 const DEMO=false;let mtab="head",sgKind="item";
-function suggestFor(x){const cat=matchCat(x.txt);const v=cat&&S.vendors.find(y=>y.cat===cat&&y.inc&&mem(y.inc));
+function suggestFor(x){const cat=matchCat(x.txt);const v0=cat&&vFor(cat),v=v0&&v0.inc&&mem(v0.inc)?v0:null;
 if(v)return{m:v.inc,cat,why:`${t("whyV")} ${L()?catOf(cat)[2]:catOf(cat)[1]}`};
 const load=m=>Object.values(S.assign).filter(a=>a==m.id).length+S.vendors.filter(y=>y.inc==m.id).length;
 const cand=S.family.filter(m=>m.id!=S.head).sort((a,b)=>load(a)-load(b))[0]||S.family[0];return{m:cand?cand.id:0,cat,why:t("whyFew")}}
@@ -634,9 +645,9 @@ else if(d.gst){const g=S.guests.find(x=>x.id==d.gst);g.st=(g.st+1)%4;save();rend
 else if(d.wa){const g=S.guests.find(x=>x.id==d.wa);if(g.st===0){g.st=1;save();setTimeout(()=>{renderGuests();renderHome()},300)}}
 else if(d.gdel){const i=S.guests.findIndex(x=>x.id==d.gdel),g=S.guests[i];S.guests.splice(i,1);save();render();toast(t("deleted")+": "+g.name,()=>{S.guests.splice(i,0,g);save();render()})}
 else if(d.nst){const n=S.needs.find(x=>x.id==d.nst);n.st=(n.st+1)%3;save();renderNeeds();renderHome()}
-else if(d.nsend){S.needs.forEach(n=>{if(n.cat===d.nsend&&n.st===0)n.st=1});save();setTimeout(()=>{renderNeeds();renderHome()},300)}
+else if(d.nsend){S.needs.forEach(n=>{if(nKey(n)===d.nsend&&n.st===0)n.st=1});save();setTimeout(()=>{renderNeeds();renderHome()},300)}
 else if(d.ndel){const i=S.needs.findIndex(x=>x.id==d.ndel),n=S.needs[i];S.needs.splice(i,1);save();renderNeeds();toast(t("deleted")+": "+n.item,()=>{S.needs.splice(i,0,n);save();renderNeeds()})}
-else if(d.rsend){const[id,k]=d.rsend.split("|"),sl=S.slots.find(x=>x.id===id);sl.sent[k]=1;save();setTimeout(()=>{renderSchedule();renderHome()},300)}
+else if(d.rsend){const[ids,k]=d.rsend.split("|");ids.split(",").forEach(id=>{const sl=S.slots.find(x=>String(x.id)===id);if(sl)sl.sent[k]=1});save();setTimeout(()=>{renderSchedule();renderHome()},300)}
 else if(d.sedit){openS(S.slots.find(x=>x.id===d.sedit))}
 else if(d.allot){const[id,m]=d.allot.split("|");if(m==="?")pickMember(t("assign"),x=>allot(id,x));else allot(id,+m)}
 else if(d.sgno){const x=S.sugg.find(y=>y.id==d.sgno);x.st=2;save();render()}
@@ -652,6 +663,7 @@ else if(b.id==="meBtn"){pickMember(t("whoAmI"),m=>{if(m){S.me=m;save();renderMor
 else if(d.vf){vf=d.vf;renderVendors()}
 else if(d.vedit!==undefined)openV(S.vendors.find(x=>x.id==d.vedit)||null);
 else if(d.vst){vSt=+d.vst;drawVSt()}
+else if(d.valso){vAlso.has(d.valso)?vAlso.delete(d.valso):vAlso.add(d.valso);drawAlso()}
 else if(d.mic)listen(d.mic,b)});
 document.addEventListener("change",e=>{const id=e.target.dataset.task;if(id!==undefined){e.target.checked?S.done[id]=1:delete S.done[id];save();renderTasks();renderHome()}});
 $("gSearch").oninput=renderGuests;$("shSearch").oninput=renderMore;
@@ -672,12 +684,13 @@ $("gform").reset();$("gCount").value=1;render();toast(t("saved")+": "+name)};
 $("tform").onsubmit=e=>{e.preventDefault();const v=$("tNew").value.trim();if(!v)return;S.custom.push({id:"c"+Date.now(),txt:v});save();$("tNew").value="";
 const k=document.querySelector('#tlist details[data-g="c"]');renderTasks();document.querySelector('#tlist details[data-g="c"]').open=true;renderHome();toast(t("saved"))};
 
-let curV,vSt=0;
+let curV,vSt=0,vAlso=new Set();
+const drawAlso=()=>{const m=$("vCat").value;$("vAlso").innerHTML=CAT.filter(c=>c[0]!==m).map(c=>`<button type="button" class="chip" data-valso="${c[0]}" aria-pressed="${vAlso.has(c[0])}">${vAlso.has(c[0])?"✓ ":""}${esc(L()?c[2]:c[1])}</button>`).join("");$("vAlsoN").textContent=[...vAlso].filter(k=>k!==m).length||""}
 const drawVSt=()=>{$("vStat").innerHTML=VS.map((s,i)=>`<button type="button" class="chip" data-vst="${i}" aria-pressed="${i===vSt}">${esc(pick(s))}</button>`).join("");$("vDue").textContent=t("due")+": "+rs((+$("vTotal").value||0)-(+$("vPaid").value||0))};
 function openV(v){curV=v;$("vdT").textContent=v?t("editV"):t("addVendor");$("vCat").innerHTML=CAT.map(c=>`<option value="${c[0]}">${esc(L()?c[2]:c[1])}</option>`).join("");
-$("vCat").value=v?v.cat:"halwai";$("vName").value=v?v.name:"";$("vPhone").value=v?v.phone:"";$("vTotal").value=v&&v.total?v.total:"";$("vPaid").value=v&&v.paid?v.paid:"";vSt=v?v.st:0;$("vInc").innerHTML=`<option value="0">${t("nobody")}</option>`+S.family.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");$("vInc").value=v&&v.inc?v.inc:0;drawVSt();$("vdlg").showModal()}
-$("vTotal").oninput=$("vPaid").oninput=drawVSt;$("addV").onclick=()=>openV(null);
-$("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("vCat").value,name:$("vName").value.trim(),phone:$("vPhone").value.trim(),st:vSt,total:+$("vTotal").value||0,paid:+$("vPaid").value||0,inc:+$("vInc").value||0};
+$("vCat").value=v?v.cat:"halwai";$("vName").value=v?v.name:"";$("vPhone").value=v?v.phone:"";$("vTotal").value=v&&v.total?v.total:"";$("vPaid").value=v&&v.paid?v.paid:"";vSt=v?v.st:0;$("vInc").innerHTML=`<option value="0">${t("nobody")}</option>`+S.family.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");$("vInc").value=v&&v.inc?v.inc:0;vAlso=new Set(v&&v.also||[]);drawAlso();$("vAlsoD").open=vAlso.size>0;drawVSt();$("vdlg").showModal()}
+$("vTotal").oninput=$("vPaid").oninput=drawVSt;$("vCat").onchange=drawAlso;$("addV").onclick=()=>openV(null);
+$("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("vCat").value,name:$("vName").value.trim(),phone:$("vPhone").value.trim(),st:vSt,total:+$("vTotal").value||0,paid:+$("vPaid").value||0,inc:+$("vInc").value||0,also:[...vAlso].filter(k=>k!==$("vCat").value)};
 if(curV)Object.assign(curV,o);else S.vendors.push({id:Date.now(),...o});save();render();toast(t("saved"))};
 
 let rec;
