@@ -1,13 +1,29 @@
-// Wedding Manager API on Supabase: same actions as the old api.php (login, logout, pull, push).
+// Wedding Manager API (many weddings).
+// Each wedding has a Wedding ID (code), a head password (hashed) and a family password the head shares.
+// Head = role "a"; family members = role "m" with a member id (mid) once they say who they are.
+// The head can hide sections per member; hidden collections are filtered here, not just in the page.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
 const ORIGINS = ["https://wedding.opdmanager.in", "https://shaadi.opdmanager.in", "https://opdmanager.in", "https://pavanhada70-opdproject.github.io"];
-const TOKEN_DAYS = 120;
+const TOKEN_DAYS = 120, ITER = 100000, MAX_FAILS = 8, LOCK_MIN = 15;
+// Section (tab) -> data collections it needs. Hiding a section removes these for that member.
+const SECTION_COLLS: Record<string, string[]> = {
+  guests: ["guests"], needs: ["needs"], vendors: ["vendors"], schedule: ["slots"], shagun: ["shagun"], exp: ["exp"],
+};
+const enc = new TextEncoder();
 let cfg: { passcode: string; secret: string } | null = null;
 
+const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u)).replace(/[+/=]/g, (c) => ({ "+": "-", "/": "_", "=": "" }[c]!));
+const unb64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+function same(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
 async function config() {
   if (cfg) return cfg;
   const { data, error } = await db.from("wm_config").select("passcode, secret").eq("id", 1).single();
@@ -17,28 +33,69 @@ async function config() {
 }
 async function hmac(msg: string) {
   const { secret } = await config();
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg));
-  return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/[+/=]/g, (c) => ({ "+": "-", "/": "_", "=": "" }[c]!));
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64(new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(msg))));
 }
-function same(a: string, b: string) {
-  if (a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
+async function pbkdf2(pw: string, salt: Uint8Array, iter: number) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, key, 256)));
 }
-async function validToken(t: string | null) {
-  if (!t) return false;
-  const [exp, sig] = t.split(".");
-  if (!exp || !sig || Number(exp) < Date.now() / 1000) return false;
-  return same(sig, await hmac("ok." + exp));
+async function hashPw(pw: string) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  return `pbkdf2$${ITER}$${b64(salt)}$${await pbkdf2(pw, salt, ITER)}`;
+}
+async function checkAdmin(pw: string, w: { id: string; admin_hash: string }) {
+  if (w.admin_hash === "legacy") {
+    const { passcode } = await config();
+    if (!same(passcode, pw)) return false;
+    await db.from("wm_weddings").update({ admin_hash: await hashPw(pw) }).eq("id", w.id);
+    return true;
+  }
+  const [, it, s, h] = w.admin_hash.split("$");
+  return same(await pbkdf2(pw, unb64(s), Number(it)), h);
+}
+type Wed = { id: string; code: string; name: string; admin_hash: string; fam_pass: string | null; av: number; fv: number; perms: Record<string, string[]>; fails: number; lock_until: string | null };
+type Ses = { w: Wed; role: "a" | "m"; mid: string };
+
+async function token(w: Wed, role: "a" | "m", mid: string | number) {
+  const exp = Math.floor(Date.now() / 1000) + TOKEN_DAYS * 86400;
+  const ver = role === "a" ? w.av : w.fv;
+  const m = String(mid || 0).replace(/[^0-9a-zA-Z_-]/g, "").slice(0, 40) || "0";
+  const body = `${w.id}.${role}.${m}.${ver}.${exp}`;
+  return `${body}.${await hmac("wm2." + body)}`;
+}
+async function session(t: string | null): Promise<Ses | null> {
+  if (!t) return null;
+  const p = t.split(".");
+  if (p.length !== 6) return null;
+  const [wid, role, mid, ver, exp, sig] = p;
+  if (Number(exp) < Date.now() / 1000 || (role !== "a" && role !== "m")) return null;
+  if (!same(sig, await hmac("wm2." + p.slice(0, 5).join(".")))) return null;
+  const { data: w } = await db.from("wm_weddings").select("*").eq("id", wid).maybeSingle();
+  if (!w) return null;
+  if (String(role === "a" ? w.av : w.fv) !== ver) return null;
+  return { w, role, mid };
+}
+const hiddenFor = (s: Ses) => s.role === "a" ? [] : (s.w.perms?.[s.mid] ?? s.w.perms?.default ?? []);
+const hiddenColls = (s: Ses) => new Set(hiddenFor(s).flatMap((k) => SECTION_COLLS[k] ?? []));
+const info = (s: Ses) => ({ role: s.role, mid: s.mid, wid: s.w.id, code: s.w.code, name: s.w.name, hidden: hiddenFor(s) });
+const str = (v: unknown, n = 80) => String(v ?? "").trim().slice(0, n);
+const pause = () => new Promise((r) => setTimeout(r, 700));
+const codeOf = (v: unknown) => String(v ?? "").trim().toLowerCase().replace(/\s+/g, "-");
+
+async function headOf(wid: string) {
+  const { data } = await db.from("wm_items").select("data").eq("wid", wid).eq("coll", "settings").eq("id", "main").eq("del", 0).maybeSingle();
+  try { return data?.data ? String(JSON.parse(data.data).head ?? "") : ""; } catch { return ""; }
+}
+async function familyOf(wid: string) {
+  const { data } = await db.from("wm_items").select("id, data").eq("wid", wid).eq("coll", "family").eq("del", 0);
+  return (data ?? []).map((r) => { try { return JSON.parse(r.data); } catch { return null; } }).filter(Boolean);
 }
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin") ?? "";
-  const allow = ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(origin) ? origin : ORIGINS[0];
   const headers: Record<string, string> = {
-    "Access-Control-Allow-Origin": allow,
+    "Access-Control-Allow-Origin": ORIGINS.includes(origin) ? origin : ORIGINS[0],
     "Access-Control-Allow-Headers": "content-type, x-wm-token",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Vary": "Origin",
@@ -51,34 +108,130 @@ Deno.serve(async (req) => {
   try {
     const url = new URL(req.url);
     const action = url.searchParams.get("action") ?? "";
-    const body = req.method === "POST" ? await req.json().catch(() => null) : null;
+    const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+
+    if (action === "signup") {
+      const code = codeOf(body.code), pass = String(body.pass ?? ""), name = str(body.name), you = str(body.you);
+      if (!/^[a-z0-9][a-z0-9-]{2,29}$/.test(code)) return out({ error: "code" }, 400);
+      if (pass.length < 6 || pass.length > 100) return out({ error: "pass" }, 400);
+      if (!name || !you) return out({ error: "name" }, 400);
+      const { data: ex } = await db.from("wm_weddings").select("id").eq("code", code).maybeSingle();
+      if (ex) return out({ error: "taken" }, 409);
+      const { data: w, error } = await db.from("wm_weddings").insert({ code, name, admin_hash: await hashPw(pass) }).select("*").single();
+      if (error) { if (error.code === "23505") return out({ error: "taken" }, 409); throw error; }
+      const mid = Date.now();
+      const rows = [
+        { c: "family", id: String(mid), data: JSON.stringify({ id: mid, name: you, phone: str(body.phone, 15), rel: "self" }), del: 0 },
+        { c: "settings", id: "main", data: JSON.stringify({ head: mid, hl: { mode: "family", name } }), del: 0 },
+      ];
+      const { error: e2 } = await db.rpc("wm_push", { rows, who: you, w: w.id });
+      if (e2) throw e2;
+      const s: Ses = { w, role: "a", mid: String(mid) };
+      return out({ ok: 1, token: await token(w, "a", mid), ...info(s) });
+    }
 
     if (action === "login") {
-      const pass = String(body?.pass ?? "");
-      const { passcode } = await config();
-      if (!same(passcode, pass)) {
-        await new Promise((r) => setTimeout(r, 800));
-        return out({ error: "wrong passcode" }, 401);
+      const code = codeOf(body.code), pass = String(body.pass ?? "");
+      const { data: w } = await db.from("wm_weddings").select("*").eq("code", code).maybeSingle();
+      if (!w) { await pause(); return out({ error: "nocode" }, 404); }
+      if (w.lock_until && new Date(w.lock_until) > new Date()) {
+        return out({ error: "locked", minutes: Math.ceil((new Date(w.lock_until).getTime() - Date.now()) / 60000) }, 429);
       }
-      const exp = Math.floor(Date.now() / 1000) + TOKEN_DAYS * 86400;
-      return out({ ok: 1, token: exp + "." + (await hmac("ok." + exp)) });
+      let role: "a" | "m" | null = null;
+      if (await checkAdmin(pass, w)) role = "a";
+      else if (w.fam_pass && same(w.fam_pass, pass)) role = "m";
+      if (!role) {
+        const fails = w.fails + 1, lock = fails >= MAX_FAILS ? new Date(Date.now() + LOCK_MIN * 60000).toISOString() : null;
+        await db.from("wm_weddings").update({ fails: lock ? 0 : fails, lock_until: lock }).eq("id", w.id);
+        await pause();
+        return out(lock ? { error: "locked", minutes: LOCK_MIN } : { error: "wrong", left: MAX_FAILS - fails }, 401);
+      }
+      if (w.fails) await db.from("wm_weddings").update({ fails: 0, lock_until: null }).eq("id", w.id);
+      const mid = role === "a" ? await headOf(w.id) : "0";
+      const s: Ses = { w, role, mid: mid || "0" };
+      const fam = role === "m" ? (await familyOf(w.id)).map((m) => ({ id: m.id, name: m.name, rel: m.rel ?? "" })) : undefined;
+      return out({ ok: 1, token: await token(w, role, s.mid), ...info(s), family: fam });
     }
     if (action === "logout") return out({ ok: 1 });
-    if (!(await validToken(req.headers.get("x-wm-token")))) return out({ error: "login required" }, 401);
+
+    const s = await session(req.headers.get("x-wm-token"));
+    if (!s) return out({ error: "login required" }, 401);
+
+    if (action === "join") {
+      // A family member says who they are: an existing family entry, or a new one with name + relation.
+      const fam = await familyOf(s.w.id);
+      let mid = String(body.mid ?? "");
+      if (mid && !fam.some((m) => String(m.id) === mid)) return out({ error: "nomember" }, 404);
+      if (!mid) {
+        const name = str(body.name);
+        if (!name) return out({ error: "name" }, 400);
+        const id = Date.now();
+        const row = { c: "family", id: String(id), data: JSON.stringify({ id, name, phone: str(body.phone, 15), rel: str(body.rel, 40) }), del: 0 };
+        const { error } = await db.rpc("wm_push", { rows: [row], who: name, w: s.w.id });
+        if (error) throw error;
+        mid = String(id);
+      }
+      const n: Ses = { ...s, mid };
+      return out({ ok: 1, token: await token(s.w, s.role, mid), ...info(n) });
+    }
+    if (action === "me") return out({ ok: 1, ...info(s) });
 
     if (action === "pull") {
       const since = Number(url.searchParams.get("since") ?? 0) || 0;
-      const { data, error } = await db.rpc("wm_pull", { since });
+      const { data, error } = await db.rpc("wm_pull", { since, w: s.w.id });
       if (error) throw error;
-      return out(data);
+      const hide = hiddenColls(s);
+      if (hide.size) data.rows = data.rows.filter((r: { c: string }) => !hide.has(r.c));
+      return out({ ...data, me: info(s) });
     }
     if (action === "push" && req.method === "POST") {
-      const rows = Array.isArray(body?.rows) ? body.rows : [];
+      let rows = Array.isArray(body?.rows) ? body.rows : [];
       if (rows.length > 2000) return out({ error: "too many rows" }, 413);
+      if (s.role === "m") {
+        const hide = hiddenColls(s);
+        rows = rows.filter((r: { c: string }) => r && r.c !== "settings" && !hide.has(r.c));
+      }
       const who = String(body?.who ?? "").slice(0, 80);
-      const { data, error } = await db.rpc("wm_push", { rows, who });
+      const { data, error } = await db.rpc("wm_push", { rows, who, w: s.w.id });
       if (error) throw error;
       return out({ ok: 1, saved: data });
+    }
+
+    // Head-only actions
+    if (s.role !== "a") return out({ error: "head only" }, 403);
+    if (action === "share") return out({ ok: 1, code: s.w.code, name: s.w.name, famPass: s.w.fam_pass ?? "", perms: s.w.perms ?? {} });
+    if (action === "setfam") {
+      const p = String(body.pass ?? "");
+      if (p.length < 4 || p.length > 40) return out({ error: "pass" }, 400);
+      const { data: w } = await db.from("wm_weddings").select("admin_hash").eq("id", s.w.id).single();
+      if (w && w.admin_hash !== "legacy" && (await checkAdmin(p, { id: s.w.id, admin_hash: w.admin_hash }))) return out({ error: "sameAsHead" }, 400);
+      await db.from("wm_weddings").update({ fam_pass: p, fv: s.w.fv + 1 }).eq("id", s.w.id);
+      return out({ ok: 1, famPass: p });
+    }
+    if (action === "perms") {
+      const p = body.perms && typeof body.perms === "object" ? body.perms : {};
+      const clean: Record<string, string[]> = {};
+      for (const [k, v] of Object.entries(p).slice(0, 300)) {
+        if (Array.isArray(v)) clean[String(k).slice(0, 40)] = v.map(String).filter((x) => x in SECTION_COLLS);
+      }
+      await db.from("wm_weddings").update({ perms: clean }).eq("id", s.w.id);
+      return out({ ok: 1, perms: clean });
+    }
+    if (action === "adminpass") {
+      const { data: w } = await db.from("wm_weddings").select("*").eq("id", s.w.id).single();
+      if (!(await checkAdmin(String(body.old ?? ""), w))) { await pause(); return out({ error: "wrong" }, 401); }
+      const p = String(body.pass ?? "");
+      if (p.length < 6 || p.length > 100) return out({ error: "pass" }, 400);
+      if (w.fam_pass && same(w.fam_pass, p)) return out({ error: "sameAsFam" }, 400);
+      const av = w.av + 1;
+      await db.from("wm_weddings").update({ admin_hash: await hashPw(p), av }).eq("id", s.w.id);
+      return out({ ok: 1, token: await token({ ...w, av }, "a", s.mid) });
+    }
+    if (action === "rename") {
+      const name = str(body.name);
+      if (!name) return out({ error: "name" }, 400);
+      await db.from("wm_weddings").update({ name }).eq("id", s.w.id);
+      return out({ ok: 1, name });
     }
     return out({ error: "unknown action" }, 400);
   } catch (e) {

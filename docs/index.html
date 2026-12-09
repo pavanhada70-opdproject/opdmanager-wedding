@@ -131,6 +131,8 @@ textarea{min-height:120px}
 .askfab span{font-size:16px;font-weight:700}
 #login{background:radial-gradient(90% 60% at 100% 0%,#f2b63233,transparent 60%),linear-gradient(160deg,#b0124a 0%,#7c1d6f 55%,#2a1240 100%)!important}
 #login form,#login>div{border-radius:24px}
+.ltabs{display:flex;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin:4px 0 6px}.ltabs>*{flex:1;border:0;background:none;border-radius:10px;min-height:42px;font-weight:700;color:var(--mute);display:grid;place-items:center;text-decoration:none;font-size:14px;text-align:center;padding:0 4px}.ltabs [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.permrow{padding:10px 0;border-top:1px solid var(--line)}.permrow:first-child{border-top:0}
 </style>
 </head>
 <body>
@@ -154,6 +156,7 @@ textarea{min-height:120px}
   </div>
   <div class="wrap">
     <p class="note" data-t="sample"></p>
+    <p style="margin:0 0 12px"><button type="button" class="btn wa" id="invHome" hidden></button></p>
     <div class="grid" id="stats"></div>
     <div class="card"><h2 data-t="bookSoon">जल्दी बुक करें</h2><div id="soon"></div></div>
     <div class="card"><h2 data-t="upRem">आने वाले रिमाइंडर</h2><div id="homeRem"></div><p><a href="#schedule" class="btn alt" style="display:inline-block;text-decoration:none" data-t="remT">विक्रेता रिमाइंडर</a></p></div>
@@ -263,6 +266,8 @@ textarea{min-height:120px}
 <section class="view" id="v-more"><div class="wrap">
   <div class="chips" id="mtabs" style="margin:4px 0 10px"></div>
   <div id="m-head" class="msub">
+    <div class="card" id="acct"></div>
+    <div class="card" id="permCard" hidden><h2 style="font-size:20px" data-t="permT"></h2><p class="note" data-t="permHelp"></p><div id="permList"></div></div>
     <h2 data-t="headT">मुखिया के लिए सुझाव</h2>
     <div class="card row"><div class="grow"><small data-t="headIs">परिवार के मुखिया</small><br><b id="headName" style="font-size:20px"></b></div><button type="button" class="btn alt" id="headChange" data-t="change">बदलें</button></div>
     <div class="card row"><div class="grow"><small data-t="hlCard">मुख्य पेज की हेडलाइन</small><br><b id="hlNow" style="font-size:20px"></b></div><button type="button" class="btn alt" id="hlChange" data-t="change">बदलें</button></div>
@@ -314,16 +319,39 @@ textarea{min-height:120px}
 </div></section>
 <dialog id="mdlg"><form method="dialog"><h2 id="mdT" style="font-size:24px"></h2><div class="chips" id="mdChips" style="margin:12px 0"></div><button class="btn alt" value="cancel" data-t="cancel">रद्द करें</button></form></dialog>
 <nav class="tabs" id="tabs"></nav>
-<div id="login" style="position:fixed;inset:0;z-index:20;background:var(--deep);color:#fff;display:none;place-items:center;padding:20px">
- <form id="lform" style="width:min(420px,100%);background:var(--card);color:var(--ink);border-radius:20px;padding:22px">
+<div id="login" style="position:fixed;inset:0;z-index:20;background:var(--deep);color:#fff;display:none;place-items:center;padding:20px;overflow:auto">
+ <form id="lform" novalidate style="width:min(440px,100%);background:var(--card);color:var(--ink);border-radius:20px;padding:22px">
   <h2 data-t="app">शादी प्रबंधक</h2>
   <div class="lang" role="group" style="border-color:var(--red);margin:6px 0 12px;width:max-content"><button type="button" id="llhi" style="color:inherit">हिंदी</button><button type="button" id="llen" style="color:inherit">English</button></div>
-  <div id="lstep1"><label for="lpass" data-t="passcode">परिवार का कोड</label><input id="lpass" type="password" autocomplete="current-password"></div>
-  <div id="lstep2" hidden><label for="lname" data-t="yourName">आपका नाम</label><div class="field"><input id="lname"><button type="button" class="mic" data-mic="lname" aria-label="voice">🎤</button></div></div>
+  <div id="lstep1">
+   <div class="ltabs"><button type="button" data-lt="in"></button><button type="button" data-lt="up"></button><a href="/vendor/" id="lVendor"></a></div>
+   <label for="lcode" data-t="wid"></label><input id="lcode" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="hada">
+   <div id="lupBox" hidden>
+    <label for="lwname" data-t="wname"></label><input id="lwname" placeholder="Hada family">
+    <label for="lyou" data-t="yourName"></label><input id="lyou" autocomplete="name">
+   </div>
+   <label for="lpass" id="lpassL"></label><input id="lpass" type="password" autocomplete="current-password">
+   <p class="note" id="lhelp"></p>
+  </div>
+  <div id="lstep2" hidden>
+   <p style="margin:0 0 6px"><b data-t="whoAreYou"></b></p><div class="chips" id="ljoinList"></div>
+   <p class="note" data-t="orNew"></p>
+   <label for="lname" data-t="yourName"></label><div class="field"><input id="lname"><button type="button" class="mic" data-mic="lname" aria-label="voice">🎤</button></div>
+   <label for="lrel" data-t="relation"></label><select id="lrel"></select>
+  </div>
   <p class="warn" id="lerr" role="alert"></p>
-  <button class="btn" style="width:100%" data-t="enter">आगे बढ़ें</button>
+  <button class="btn" style="width:100%" id="lgo"></button>
  </form>
 </div>
+<dialog id="invDlg"><form method="dialog" id="invForm">
+ <h2 style="font-size:24px" data-t="invT"></h2>
+ <p class="note" data-t="invHelp"></p>
+ <div class="card" style="margin:10px 0"><small data-t="wid"></small><br><b id="invCode" style="font-size:22px"></b></div>
+ <label for="invPass" data-t="famPass"></label><div class="row"><input id="invPass" class="grow" autocomplete="off"><button type="button" class="btn alt" id="invSave" data-t="save"></button></div>
+ <p class="note" data-t="famPassHelp"></p>
+ <p class="warn" id="invErr"></p>
+ <div class="row" style="margin-top:10px"><a class="btn wa grow" id="invWa" target="_blank" rel="noopener" data-t="invSend"></a><button class="btn alt" value="close" data-t="close"></button></div>
+</form></dialog>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastU" hidden></button></div>
 
 <dialog id="vdlg"><form id="vform" method="dialog">
@@ -364,7 +392,20 @@ textarea{min-height:120px}
 <script>
 {
 const T={
-app:["शादी प्रबंधक","Wedding Manager"],passcode:["परिवार का कोड","Family passcode"],yourName:["आपका नाम","Your name"],enter:["आगे बढ़ें","Continue"],wrongPass:["कोड गलत है","Wrong passcode"],offline:["इंटरनेट नहीं है, बाद में सेव होगा","Offline, will save later"],sample:["यह सूची पूरे परिवार के साथ साझा है। हर बदलाव सबको दिखेगा।","This list is shared with the whole family. Every change shows for everyone."],
+app:["शादी प्रबंधक","Wedding Manager"],lt_in:["लॉग इन","Log in"],lt_up:["नई शादी","New wedding"],lt_v:["🛠 वेंडर हैं?","🛠 Vendor?"],wid:["वेडिंग ID","Wedding ID"],wname:["शादी / परिवार का नाम","Wedding / family name"],
+lpIn:["पासवर्ड","Password"],lpUp:["आपका पासवर्ड (कम से कम 6 अक्षर)","Your password (at least 6 characters)"],lhIn:["परिवार के सदस्य: मुखिया ने जो ID और पासवर्ड भेजा है, वह डालें।","Family members: enter the ID and password the head sent you."],
+lhUp:["आप इस शादी के मुखिया बनेंगे। ID छोटा और आसान रखें, जैसे hada-2027। बाद में परिवार के लिए अलग पासवर्ड बनाकर शेयर करेंगे।","You become the head of this wedding. Keep the ID short, like hada-2027. You'll set a separate family password to share."],
+goIn:["लॉग इन करें","Log in"],goUp:["शादी बनाएं","Create wedding"],goJoin:["आगे बढ़ें","Continue"],whoAreYou:["आप कौन हैं? अपना नाम चुनें","Who are you? Pick your name"],orNew:["नाम नहीं है? नीचे लिखें और रिश्ता चुनें।","Not listed? Type your name and pick your relation."],relation:["दूल्हे / परिवार से रिश्ता","Relation to the groom / family"],
+e_code:["वेडिंग ID में 3 से 30 अक्षर: a-z, 0-9 या -","Wedding ID: 3 to 30 characters, a-z, 0-9 or -"],e_taken:["यह ID पहले से ली गई है। दूसरी चुनें।","This ID is taken. Pick another."],e_nocode:["इस ID से कोई शादी नहीं मिली।","No wedding found with this ID."],e_name:["सारे खाने भरें","Fill in all fields"],e_pass:["पासवर्ड बहुत छोटा है","Password is too short"],
+e_wrong:["गलत पासवर्ड","Wrong password"],e_locked:["बहुत गलत कोशिशें। इतने मिनट बाद:","Too many wrong tries. Try again in minutes:"],left:["बाकी","left"],e_same:["परिवार का पासवर्ड आपके अपने पासवर्ड से अलग रखें","Keep the family password different from your own"],
+invBtn:["👨‍👩‍👧 परिवार को ऐप में जोड़ें","👨‍👩‍👧 Invite family to the app"],invT:["परिवार को जोड़ें","Invite your family"],invHelp:["यह ID और परिवार का पासवर्ड व्हाट्सऐप पर भेजें। हर सदस्य लॉग इन करके अपना नाम और रिश्ता बताएगा।","Send this ID and the family password on WhatsApp. Each member logs in and tells their name and relation."],
+famPass:["परिवार का पासवर्ड (सबके लिए एक)","Family password (one for everyone)"],famPassHelp:["यह आपके अपने पासवर्ड से अलग है। बदलने पर सबको नया पासवर्ड डालना होगा।","This is separate from your own password. Changing it logs everyone out until they use the new one."],invSend:["व्हाट्सऐप पर भेजें","Send on WhatsApp"],close:["बंद करें","Close"],
+invMsg:["🙏 {name} की शादी के ऐप में आपका स्वागत है।\nयहाँ खोलें: {link}\nवेडिंग ID: {code}\nपासवर्ड: {pass}\nलॉग इन करके अपना नाम और रिश्ता चुनें।","🙏 Join the {name} wedding app.\nOpen: {link}\nWedding ID: {code}\nPassword: {pass}\nLog in and pick your name and relation."],
+setFamFirst:["पहले परिवार का पासवर्ड बनाकर सेव करें","First set and save a family password"],
+permT:["कौन क्या देखे","Who sees what"],permHelp:["हर सदस्य के लिए चुनें कि कौन से हिस्से दिखें। हटाया गया हिस्सा उसके फ़ोन पर आएगा ही नहीं।","Choose which sections each member sees. A hidden section's data never reaches their phone."],permNew:["नए सदस्य (पहले से)","New members (default)"],
+sec_guests:["मेहमान","Guests"],sec_needs:["सामान","Needs"],sec_vendors:["वेंडर और पैसे","Vendors and money"],sec_schedule:["कार्यक्रम","Schedule"],sec_shagun:["शगुन","Shagun"],sec_exp:["खर्च","Expenses"],
+acctT:["मेरा खाता","My account"],logout:["लॉग आउट","Log out"],roleHead:["मुखिया","Head"],roleMem:["सदस्य","Member"],headPass:["अपना पासवर्ड बदलें","Change my password"],oldPass:["पुराना पासवर्ड","Current password"],newPass:["नया पासवर्ड","New password"],
+passcode:["परिवार का कोड","Family passcode"],yourName:["आपका नाम","Your name"],enter:["आगे बढ़ें","Continue"],wrongPass:["कोड गलत है","Wrong passcode"],offline:["इंटरनेट नहीं है, बाद में सेव होगा","Offline, will save later"],sample:["यह सूची पूरे परिवार के साथ साझा है। हर बदलाव सबको दिखेगा।","This list is shared with the whole family. Every change shows for everyone."],
 home:["होम","Home"],guests:["मेहमान","Guests"],vendors:["विक्रेता और बुकिंग","Vendors and bookings"],vshort:["विक्रेता","Vendors"],schedule:["कार्यक्रम सूची","Schedule"],sshort:["समय","Schedule"],tasks:["काम की सूची","Checklist"],tshort:["काम","Tasks"],
 daysTo:["दिन बाकी बारात में","days to the Barat"],hlT:["मुख्य पेज पर क्या दिखे?","What should the home page show?"],hlHelp:["यह पूरे परिवार के फ़ोन पर सबसे ऊपर दिखेगा। बाद में और → मुखिया में बदल सकते हैं।","This shows at the top for the whole family. You can change it later in More → Head."],hlFam:["परिवार का नाम","Family name"],hlCount:["बारात तक दिन गिनती","Countdown to the Barat"],hlName:["परिवार का नाम लिखें","Type the family name"],hlEx:["जैसे: हाडा परिवार","e.g. Hada family"],hlCard:["मुख्य पेज की हेडलाइन","Home page highlight"],heroS:["मंगलवार, 9 मार्च 2027 · माता पूजन 5 मार्च से रिसेप्शन 11 मार्च तक","Tuesday 9 March 2027 · Matapujan 5 March to Reception 11 March"],
 bookSoon:["जल्दी बुक करें","Book these soon"],thisWeek:["अगले काम","Next tasks"],
@@ -440,6 +481,10 @@ guests:[
 vendors:[["halwai","श्री गणेश हलवाई",2,180000,60000,""],["photo","सपना स्टूडियो",2,85000,25000,""],["dj","डीजे राहुल",2,40000,10000,""],["tent","शर्मा टेंट हाउस",2,120000,40000,""],["pandit","पंडित रमाकांत शर्मा",1,21000,0,""],["ghodi","",0,0,0,""],["band","",1,0,0,""],["venue","",1,0,0,""],["kirana","गुप्ता किराना स्टोर",2,0,0,""],["florist","माली फूल भंडार",1,0,0,""]],
 needs:[["चीनी","50 किलो","mh","kirana","घर"],["देसी घी","15 किलो","mh","kirana","घर"],["गेंदे की माला","40","hd","florist","घर का आंगन"],["कुर्सियां","100 और","rc","tent","मैरिज गार्डन"]]};
 let C;try{C=JSON.parse(localStorage.getItem("wm-real-1"))}catch(e){}
+let ses=null;try{ses=JSON.parse(localStorage.getItem("wm_ses")||"null")}catch(e){}
+const setSes=j=>{ses={role:j.role,mid:String(j.mid||"0"),wid:j.wid,code:j.code,name:j.name,hidden:j.hidden||[]};try{localStorage.setItem("wm_ses",JSON.stringify(ses))}catch(e){}};
+const isHead=()=>!!ses&&ses.role==="a",hid=k=>!!ses&&ses.role!=="a"&&(ses.hidden||[]).includes(k);
+if(C&&ses&&C.wid&&C.wid!==ses.wid)C=null;
 let S=C&&C.S;const fresh=!S;
 if(!S){S=JSON.parse(JSON.stringify(SEED));S.guests=S.guests.map((g,i)=>({id:i+1,name:g[0],place:g[1],n:g[2],phone:g[3],side:g[4],fn:g[5],st:g[6]}));S.vendors=S.vendors.map((v,i)=>({id:i+1,cat:v[0],name:v[1],st:v[2],total:v[3],paid:v[4],phone:v[5]}));S.needs=S.needs.map((n,i)=>({id:i+1,item:n[0],qty:n[1],fn:n[2],cat:n[3],to:n[4],st:0}))}
 S.needs=S.needs||[];
@@ -472,22 +517,22 @@ function snap(){const m={};COLLS.forEach(c=>(S[c]||[]).forEach(x=>m[c+"|"+x.id]=
 function fromMap(m){const o={done:{},assign:{}};COLLS.forEach(c=>o[c]=[]);for(const k in m){const i=k.indexOf("|"),c=k.slice(0,i),id=k.slice(i+1);let v;try{v=JSON.parse(m[k])}catch(e){continue}
 if(o[c]&&Array.isArray(o[c]))o[c].push(v);else if(c==="done"||c==="assign")o[c][id]=v;else if(c==="settings"&&v){if(v.msg)o.msg=v.msg;if(v.tpl)o.tpl=v.tpl;if(v.head!==undefined)o.head=v.head;if(v.hl)o.hl=v.hl}}
 COLLS.forEach(c=>o[c].sort((a,b)=>(ORD[c]||1)*(a.id>b.id?1:a.id<b.id?-1:0)));return o}
-const cache=()=>{try{localStorage.setItem("wm-real-1",JSON.stringify({S,last,rev}))}catch(e){}};
+const cache=()=>{try{localStorage.setItem("wm-real-1",JSON.stringify({S,last,rev,wid:ses&&ses.wid}))}catch(e){}};
 const setSync=ok=>{online=ok;$("sync").style.background=ok?"#3ccf6e":"#f5a400";$("sync").title=ok?"":t("offline")};
 const API_URL="https://ftlccyinrqrtweslmnai.supabase.co/functions/v1/wm";
 async function api(a,body,qs){let r;if(a==="logout"){try{localStorage.removeItem("wm_tok")}catch(e){}}const h={"Content-Type":"application/json"};const tk=localStorage.getItem("wm_tok");if(tk)h["x-wm-token"]=tk;try{r=await fetch(API_URL+"?action="+a+(qs||""),{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined})}catch(e){setSync(false);return null}
-if(r.status===401&&a!=="login"){try{localStorage.removeItem("wm_tok")}catch(e){}showLogin(1);return null}let j=null;try{j=await r.json()}catch(e){}if(a==="login"&&r.ok&&j&&j.token){try{localStorage.setItem("wm_tok",j.token)}catch(e){}}if(!r.ok){if(a!=="login")setSync(false);return a==="login"?{err:r.status}:null}setSync(true);return j}
+if(r.status===401&&a!=="login"){try{localStorage.removeItem("wm_tok")}catch(e){}showLogin(1);return null}let j=null;try{j=await r.json()}catch(e){}if(!r.ok){if(a!=="login")setSync(false);return a==="login"?{err:r.status}:null}setSync(true);return j}
 async function push(){if(pushing){again=true;return}pushing=true;const now=snap(),keys=[];for(const k in now)if(last[k]!==now[k])keys.push(k);for(const k in last)if(!(k in now))keys.push(k);
 if(keys.length){const rows=keys.map(k=>{const i=k.indexOf("|");return{c:k.slice(0,i),id:k.slice(i+1),data:k in now?now[k]:null,del:k in now?0:1}});
 const res=await api("push",{rows,who:memName(S.me)});if(res){keys.forEach(k=>{if(k in now)last[k]=now[k];else delete last[k]});cache()}}
 pushing=false;if(again){again=false;push()}}
 const busy=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)||document.querySelector("dialog[open]")};
-async function pull(first){const res=await api("pull",null,"&since="+(first?0:rev));if(!res)return false;
+async function pull(first){const res=await api("pull",null,"&since="+(first?0:rev));if(!res)return false;if(res.me){const hb=JSON.stringify(ses&&ses.hidden);setSes(res.me);if(hb!==JSON.stringify(ses.hidden))setTimeout(render,0)}
 const before=snap(),pend={};for(const k in before)if(last[k]!==before[k])pend[k]=before[k];for(const k in last)if(!(k in before))pend[k]=null;if(!Object.keys(last).length)for(const k in pend)delete pend[k];
 if(first)last={};res.rows.forEach(x=>{const k=x.c+"|"+x.id;if(+x.del)delete last[k];else last[k]=x.data;rev=Math.max(rev,+x.rev)});
 if(first&&!res.rows.length){cache();push();return true}
 const m=Object.assign({},last);for(const k in pend){if(pend[k]===null)delete m[k];else m[k]=pend[k]}
-const o=fromMap(m);COLLS.forEach(c=>S[c]=o[c]);S.done=o.done;S.assign=o.assign;if(o.msg)S.msg=o.msg;if(o.tpl)S.tpl=o.tpl;if(o.head!==undefined)S.head=o.head;
+const o=fromMap(m);COLLS.forEach(c=>S[c]=o[c]);S.done=o.done;S.assign=o.assign;if(o.msg)S.msg=o.msg;if(o.tpl)S.tpl=o.tpl;if(o.head!==undefined)S.head=o.head;if(o.hl)S.hl=o.hl;
 for(const c of CAT)if(!S.vendors.some(v=>v.cat===c[0]))S.vendors.push({id:"v-"+c[0],cat:c[0],name:"",st:0,total:0,paid:0,phone:""});
 cache();if(Object.keys(pend).length)push();if((res.rows.length||first)&&!busy())render();return true}
 const save=()=>{cache();push()};
@@ -508,9 +553,9 @@ $("toran").innerHTML=`<rect width="1000" height="6" fill="#ffffff22"/>`+s})();
 
 const IC={more:"M5 12h.01M12 12h.01M19 12h.01",needs:"M6 7h12l-1 13H7zM9 7a3 3 0 016 0",home:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",guests:"M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5zm12 0c0-2-1-4-2-5 1 0 2-1 4-1 3 0 6 2 6 6z",vendors:"M4 7h16v13H4zM8 7V4h8v3",schedule:"M5 5h14v15H5zM5 9h14M9 3v4m6-4v4",tasks:"M5 6l2 2 4-4M5 13l2 2 4-4M5 20l2 2 4-4M13 6h7M13 13h7M13 20h7"};
 const TABS=[["home","home"],["guests","guests"],["needs","nshort"],["vendors","vshort"],["schedule","sshort"],["tasks","tshort"],["more","more"]];
-function nav(){const cur=(location.hash||"#home").slice(1);const v=TABS.some(x=>x[0]===cur)?cur:"home";
+function nav(){const TB=TABS.filter(x=>!hid(x[0]));const cur=(location.hash||"#home").slice(1);const v=TB.some(x=>x[0]===cur)?cur:"home";
 for(const [k] of TABS)$("v-"+k).classList.toggle("on",k===v);
-$("tabs").innerHTML=TABS.map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${IC[k]}"/></svg>${t(l)}</a>`).join("");window.scrollTo(0,0)}
+$("tabs").innerHTML=TB.map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${IC[k]}"/></svg>${t(l)}</a>`).join("");window.scrollTo(0,0)}
 addEventListener("hashchange",nav);
 
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -518,10 +563,10 @@ const fdate=d=>new Date(2027,2,d);
 function allTasks(){const out=[];FN.forEach(f=>TASKS[f.k].forEach((x,i)=>out.push({id:f.k+"-"+i,txt:x,grp:f.k})));MONTHS.forEach((m,mi)=>m[2].forEach((x,i)=>out.push({id:"m"+mi+"-"+i,txt:x,grp:"m"+mi})));S.custom.forEach(c=>out.push({id:c.id,txt:[c.txt,c.txt],grp:"c"}));return out}
 const stat=(n,l)=>`<div class="stat"><div class="big">${n}</div><span>${l}</span></div>`;
 
-function renderHome(){const d=Math.max(0,Math.round((fdate(9)-today())/864e5));const fam=S.hl&&S.hl.mode==="family"&&S.hl.name;$("days").textContent=fam?S.hl.name:d;$("days").classList.toggle("fam",!!fam);$("heroT").textContent=fam?d+" "+t("daysTo"):t("daysTo");$("heroS").textContent=t("heroS");if($("hlNow"))$("hlNow").textContent=fam?S.hl.name:t("hlCount");
+function renderHome(){const d=Math.max(0,Math.round((fdate(9)-today())/864e5));const fam=S.hl&&S.hl.mode==="family"&&S.hl.name;$("days").textContent=fam?S.hl.name:d;$("days").classList.toggle("fam",!!fam);$("heroT").textContent=fam?d+" "+t("daysTo"):t("daysTo");$("heroS").textContent=t("heroS");if($("invHome")){$("invHome").hidden=!isHead();$("invHome").textContent=t("invBtn")}if($("hlNow"))$("hlNow").textContent=fam?S.hl.name:t("hlCount");
 $("strip").innerHTML=FN.map(f=>`<a href="#schedule" class="${fdate(f.d)<today()?"past":""}"><b>${f.d} ${L()?"Mar":"मार्च"}</b>${esc(L()?f.en:f.hi)}<br><small>${esc(pick(f.wd))}</small></a>`).join("");
 const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0),sent=G.filter(g=>g.st>0).length,bk=VL().filter(v=>v.st>=2).length,paid=S.vendors.reduce((a,v)=>a+ +v.paid,0),bal=S.vendors.reduce((a,v)=>a+Math.max(0,v.total-v.paid),0),at=allTasks(),dn=at.filter(x=>S.done[x.id]).length;
-$("stats").innerHTML=stat(tot,t("sGuests"))+stat(`${sent}/${G.length}`,t("sInv"))+stat(`${bk}/${VL().length}`,t("sVend"))+stat(rs(paid),t("sPaid"))+stat(rs(bal),t("sBal"))+stat(`${dn}/${at.length}`,t("sTask"))+stat(S.needs.filter(n=>n.st===0).length,t("pendingItems"))+stat(rs(S.exp.reduce((a,x)=>a+ +x.amt,0)),t("spent"))+`<a href="#more" style="text-decoration:none;color:inherit" data-mtab="head">${stat(S.sugg.filter(x=>x.st===0).length,t("sgWait"))}</a>`;
+$("stats").innerHTML=(hid("guests")?"":stat(tot,t("sGuests"))+stat(`${sent}/${G.length}`,t("sInv")))+(hid("vendors")?"":stat(`${bk}/${VL().length}`,t("sVend"))+stat(rs(paid),t("sPaid"))+stat(rs(bal),t("sBal")))+stat(`${dn}/${at.length}`,t("sTask"))+stat(S.needs.filter(n=>n.st===0).length,t("pendingItems"))+(hid("exp")?"":stat(rs(S.exp.reduce((a,x)=>a+ +x.amt,0)),t("spent")))+`<a href="#more" style="text-decoration:none;color:inherit" data-mtab="head">${stat(S.sugg.filter(x=>x.st===0).length,t("sgWait"))}</a>`;
 const soon=VL().filter(v=>v.st<2&&catOf(v.cat)[3]===1);
 $("soon").innerHTML=soon.map(v=>{const c=catOf(v.cat);return`<div class="item"><div class="who"><b>${esc(L()?c[2]:c[1])}</b><small>${t("bookBy")}: ${esc(c[4])}</small></div><span class="tag t${v.st}">${esc(pick(VS[v.st]))}</span></div>`}).join("")||"✓";
 $("homeRem").innerHTML=upcoming().slice(0,3).map(remRow).join("")||t("allSent");
@@ -619,7 +664,7 @@ function suggestFor(x){const cat=matchCat(x.txt);const v0=cat&&vFor(cat),v=v0&&v
 if(v)return{m:v.inc,cat,why:`${t("whyV")} ${L()?catOf(cat)[2]:catOf(cat)[1]}`};
 const load=m=>Object.values(S.assign).filter(a=>a==m.id).length+S.vendors.filter(y=>y.inc==m.id).length;
 const cand=S.family.filter(m=>m.id!=S.head).sort((a,b)=>load(a)-load(b))[0]||S.family[0];return{m:cand?cand.id:0,cat,why:t("whyFew")}}
-function renderHead(){$("headName").textContent=memName(S.head)||"—";const isHead=S.me==S.head;
+function renderHead(){$("headName").textContent=memName(S.head)||"—";const isHead=window.__isHead();$("headChange").hidden=true;renderAcct();
 const pend=S.sugg.filter(x=>x.st===0),done=S.sugg.filter(x=>x.st);
 $("sgInbox").innerHTML=`<div class="card"><h2 style="font-size:22px">${t("sgPending")} (${pend.length})</h2>${isHead?"":`<p class="note">${t("onlyHead")}${DEMO?` <button type="button" class="tag" id="tryHead">${t("tryHead")}</button>`:""}</p>`}`+
 (pend.map(x=>{const sg=suggestFor(x);return`<div class="item"><div class="who"><b>${x.kind==="item"?"🛒 ":"💡 "}${esc(x.txt)}</b><small>👤 ${esc(memName(x.by))} · ${fmtD(new Date(x.d+"T00:00"))}${sg.cat?` · ${t("vendorHint")}: ${esc(L()?catOf(sg.cat)[2]:catOf(sg.cat)[1])}`:""}</small>
@@ -627,7 +672,7 @@ ${isHead?`<div class="row" style="margin-top:8px">${sg.m?`<button class="btn" da
 $("sgDoneList").innerHTML=done.slice(0,30).map(x=>`<div class="item"><div class="who"><b>${esc(x.txt)}</b><small>👤 ${esc(memName(x.by))} · ${x.st===1?`${t("allotted")} <b>${esc(memName(x.to))}</b>`:t("rejected")}</small></div></div>`).join("")||"—"}
 function allot(id,m){const x=S.sugg.find(y=>y.id==id);if(!x||!m)return;const tid="c"+Date.now();S.custom.push({id:tid,txt:x.txt});S.assign[tid]=m;
 const cat=matchCat(x.txt);if(x.kind==="item"&&cat)S.needs.unshift({id:Date.now(),item:x.txt,qty:"",fn:"",cat,to:"",st:0});x.st=1;x.to=m;save();render();toast(t("allotted")+": "+memName(m))}
-function renderMore(){const subs=[["head","hshort"],["family","fshort"],["stay","stshort"],["shagun","shshort"],["exp","exshort"]];
+function renderMore(){const subs=[["head","hshort"],["family","fshort"],["stay","stshort"],["shagun","shshort"],["exp","exshort"]].filter(([k])=>!hid(k==="stay"?"guests":k));if(!subs.some(x=>x[0]===mtab))mtab="head";
 $("mtabs").innerHTML=subs.map(([k,l])=>`<button class="chip" data-mtab="${k}" aria-pressed="${mtab===k}">${t(l)}</button>`).join("");subs.forEach(([k])=>$("m-"+k).classList.toggle("on",k===mtab));
 $("meBtn").textContent="👤 "+(memName(S.me)||t("whoAmI"));
 $("famList").innerHTML=S.family.map(m=>{const nv=S.vendors.filter(v=>v.inc==m.id).length,nt=Object.values(S.assign).filter(x=>x==m.id).length,np=S.guests.filter(g=>g.pickBy==m.id).length;
@@ -671,7 +716,7 @@ else if(d.pm!==undefined){const id=+d.pm;$("mdlg").close();pickCb&&pickCb(id)}
 else if(d.who){e.preventDefault();const[k,id]=d.who.split("|");pickMember(t("assign"),m=>{if(k==="t"){m?S.assign[id]=m:delete S.assign[id];renderTasks()}else{S.guests.find(g=>g.id==id).pickBy=m}save();renderMore()})}
 else if(d.del){const[k,id]=d.del.split("|"),arr=S[k],i=arr.findIndex(x=>x.id==id),x=arr[i];arr.splice(i,1);save();renderMore();renderHome();toast(t("deleted"),()=>{arr.splice(i,0,x);save();renderMore();renderHome()})}
 else if(b.id==="gRoom"||b.id==="gPick"){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}
-else if(b.id==="meBtn"){pickMember(t("whoAmI"),m=>{if(m){S.me=m;save();renderMore()}})}
+else if(b.id==="meBtn"){mtab="head";location.hash="#more";renderMore()}
 else if(d.vf){vf=d.vf;renderVendors()}
 else if(d.vedit!==undefined)openV(S.vendors.find(x=>x.id==d.vedit)||null);
 else if(d.vst){vSt=+d.vst;drawVSt()}
@@ -724,14 +769,50 @@ const cur={r:null,stop(){try{this.r&&this.r.stop()}catch(e){}}};
 function listen(id,btn){if(cur.r){cur.stop();return}const f=$(id);
  recog(btn,f,s=>{f.value=(f.value?f.value+" ":"")+s;f.dispatchEvent(new Event("input"))})}
 
-let lstep=1;
-function showLogin(step){lstep=step;$("login").style.display="grid";$("lstep1").hidden=step!==1;$("lstep2").hidden=step!==2;$("lerr").textContent="";(step===1?$("lpass"):$("lname")).focus()}
-$("llhi").onclick=()=>{S.lang=0;cache();render()};$("llen").onclick=()=>{S.lang=1;cache();render()};
-async function afterLogin(){await pull(true);$("login").style.display="none";if(!mem(S.me)){if(!S.family.length)showLogin(2);else pickMember(t("whoAmI"),m=>{if(m){S.me=m;cache();renderMore()}else showLogin(2)})}}
-$("lform").onsubmit=async e=>{e.preventDefault();if(lstep===1){const r=await api("login",{pass:$("lpass").value});if(!r||r.err){$("lerr").textContent=r&&r.err===401?t("wrongPass"):t("offline");return}$("lpass").value="";afterLogin()}
-else{const n=$("lname").value.trim();if(!n)return;const id=Date.now();S.family.push({id,name:n,phone:""});S.me=id;if(!S.head)S.head=id;save();$("login").style.display="none";render()}};
+let lstep=1,ltab="in",joinPick=null;window.__isHead=isHead;
+const RELS=[["पिता","Father"],["माता","Mother"],["भाई","Brother"],["बहन","Sister"],["दादा / दादी","Grandparent"],["चाचा / चाची","Chacha / chachi"],["ताऊ / ताई","Tau / tai"],["मामा / मामी","Mama / mami"],["बुआ / फूफा","Bua / phupha"],["मौसी / मौसा","Mausi / mausa"],["भाभी","Bhabhi"],["जीजा","Jija"],["दोस्त","Friend"],["रिश्तेदार","Relative"]];
+const jc=(location.hash.match(/join=([a-z0-9-]+)/i)||[])[1];if(jc){$("lcode").value=jc.toLowerCase();history.replaceState(null,"",location.pathname)}
+function lPaint(){document.querySelectorAll("[data-lt]").forEach(b=>{b.textContent=t("lt_"+b.dataset.lt);b.setAttribute("aria-pressed",b.dataset.lt===ltab)});$("lVendor").textContent=t("lt_v");
+$("lupBox").hidden=ltab!=="up";$("lpassL").textContent=t(ltab==="up"?"lpUp":"lpIn");$("lpass").autocomplete=ltab==="up"?"new-password":"current-password";$("lhelp").textContent=t(ltab==="up"?"lhUp":"lhIn");
+$("lgo").textContent=t(lstep===2?"goJoin":ltab==="up"?"goUp":"goIn");
+$("lrel").innerHTML=RELS.map(r=>`<option value="${esc(r[0])}">${esc(r[L()])}</option>`).join("");
+$("ljoinList").innerHTML=S.family.filter(m=>m.id!=S.head&&m.rel!=="self").map(m=>`<button type="button" class="chip" data-jp="${m.id}" aria-pressed="${String(joinPick)===String(m.id)}">${esc(m.name)}${m.rel&&m.rel!=="self"?" · "+esc(m.rel):""}</button>`).join("")||"—"}
+function showLogin(step){lstep=step;$("login").style.display="grid";$("lstep1").hidden=step!==1;$("lstep2").hidden=step!==2;$("lerr").textContent="";lPaint();(step===1?($("lcode").value?$("lpass"):$("lcode")):$("lname")).focus()}
+$("lform").addEventListener("click",e=>{const b=e.target.closest("[data-lt],[data-jp]");if(!b)return;if(b.dataset.lt){ltab=b.dataset.lt;$("lerr").textContent="";lPaint()}else{joinPick=String(joinPick)===b.dataset.jp?null:b.dataset.jp;lPaint()}});
+$("llhi").onclick=()=>{S.lang=0;cache();render();lPaint()};$("llen").onclick=()=>{S.lang=1;cache();render();lPaint()};
+async function call(a,body){const h={"Content-Type":"application/json"},tk=localStorage.getItem("wm_tok");if(tk)h["x-wm-token"]=tk;try{const r=await fetch(API_URL+"?action="+a,{method:"POST",headers:h,body:JSON.stringify(body||{})});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}catch(e){return{ok:false,status:0,j:{error:"net"}}}}
+const lErr=j=>j.error==="locked"?t("e_locked")+" "+j.minutes:j.error==="wrong"?t("e_wrong")+(j.left?` (${j.left} ${t("left")})`:""):j.error==="sameAsHead"||j.error==="sameAsFam"?t("e_same"):T["e_"+j.error]?t("e_"+j.error):t("offline");
+function afterPull(){if(!ses)return showLogin(1);if(ses.mid&&ses.mid!=="0"){S.me=+ses.mid||ses.mid;cache()}if(ses.role==="m"&&(!ses.mid||ses.mid==="0"))showLogin(2);else $("login").style.display="none";render()}
+async function enter(j){localStorage.setItem("wm_tok",j.token);const cw=C&&C.wid;setSes(j);
+ if((cw&&cw!==j.wid)||(!cw&&C&&j.code!=="hada")){try{localStorage.removeItem("wm-real-1")}catch(e){}location.replace(location.pathname);return}
+ const ok=await pull(true);if(ok)afterPull()}
+$("lform").onsubmit=async e=>{e.preventDefault();$("lerr").textContent="";$("lgo").disabled=true;try{
+ if(lstep===1){const code=$("lcode").value.trim().toLowerCase().replace(/\s+/g,"-"),pass=$("lpass").value;
+  if(!/^[a-z0-9][a-z0-9-]{2,29}$/.test(code))return $("lerr").textContent=t("e_code");
+  const r=ltab==="up"?await call("signup",{code,pass,name:$("lwname").value.trim(),you:$("lyou").value.trim()}):await call("login",{code,pass});
+  if(!r.ok||!r.j.token)return $("lerr").textContent=lErr(r.j);$("lpass").value="";await enter(r.j)}
+ else{const body=joinPick?{mid:joinPick}:{name:$("lname").value.trim(),rel:$("lrel").value};if(!joinPick&&!body.name)return $("lerr").textContent=t("e_name");
+  const r=await call("join",body);if(!r.ok)return $("lerr").textContent=lErr(r.j);localStorage.setItem("wm_tok",r.j.token);setSes(r.j);joinPick=null;await pull(true);afterPull()}
+}finally{$("lgo").disabled=false}};
+function logout(){try{["wm_tok","wm_ses","wm-real-1"].forEach(k=>localStorage.removeItem(k))}catch(e){}location.replace(location.pathname)}
+/* account, invite and who-sees-what (head) */
+let share=null;const SECS=["guests","needs","vendors","schedule","shagun","exp"];
+function renderAcct(){const m=mem(S.me);$("acct").innerHTML=`<h2 style="font-size:20px">${t("acctT")}</h2><div class="row"><div class="grow"><b>${esc(m?m.name:"—")}</b>${m&&m.rel&&m.rel!=="self"?" · "+esc(m.rel):""}<br><small>${t("wid")}: <b>${esc(ses&&ses.code||"")}</b> · ${isHead()?"👑 "+t("roleHead"):t("roleMem")}</small></div><button type="button" class="btn alt" id="logoutBtn">${t("logout")}</button></div>
+${isHead()?`<p class="row" style="margin-top:10px"><button type="button" class="btn" id="invOpen">${t("invBtn")}</button></p><details style="margin-top:10px"><summary>${t("headPass")}</summary><label for="hpOld">${t("oldPass")}</label><input id="hpOld" type="password" autocomplete="current-password"><label for="hpNew">${t("newPass")}</label><input id="hpNew" type="password" autocomplete="new-password"><p class="row" style="margin-top:8px"><button type="button" class="btn alt" id="hpSave">${t("save")}</button></p><p class="warn" id="hpErr"></p></details>`:""}`;
+$("permCard").hidden=!isHead();if(isHead()){if(!share)loadShare();else drawPerms()}}
+async function loadShare(){const r=await call("share");if(r.ok){share=r.j;drawPerms()}}
+function drawPerms(){if(!share)return;const P=share.perms||{};const rows=[["default",t("permNew")],...S.family.filter(m=>String(m.id)!==String(S.me)).map(m=>[String(m.id),m.name+(m.rel&&m.rel!=="self"?" · "+m.rel:"")])];
+$("permList").innerHTML=rows.map(([k,l])=>{const h=P[k]??(k==="default"?[]:P.default??[]);return`<div class="permrow"><b>${esc(l)}</b><div class="chips" style="margin:6px 0 0">${SECS.map(sc=>`<button type="button" class="chip" data-perm="${esc(k)}|${sc}" aria-pressed="${!h.includes(sc)}">${h.includes(sc)?"🚫 ":"✓ "}${t("sec_"+sc)}</button>`).join("")}</div></div>`}).join("")}
+async function togglePerm(k,sc){const P=JSON.parse(JSON.stringify(share.perms||{}));const cur=P[k]??(k==="default"?[]:P.default??[]);P[k]=cur.includes(sc)?cur.filter(x=>x!==sc):[...cur,sc];share.perms=P;drawPerms();const r=await call("perms",{perms:P});if(r.ok){share.perms=r.j.perms;toast(t("saved"))}else toast(lErr(r.j))}
+function invLink(){const p=share&&share.famPass;if(!p){$("invWa").removeAttribute("href");return}const msg=t("invMsg").replaceAll("{name}",share.name||"").replaceAll("{link}","https://wedding.opdmanager.in/#join="+share.code).replaceAll("{code}",share.code).replaceAll("{pass}",p);$("invWa").href="https://wa.me/?text="+encodeURIComponent(msg)}
+async function openInv(){$("invErr").textContent="";if(!share)await loadShare();if(!share)return toast(t("offline"));$("invCode").textContent=share.code;$("invPass").value=share.famPass||"";invLink();$("invDlg").showModal()}
+$("invSave").onclick=async()=>{const p=$("invPass").value.trim();if(p.length<4)return $("invErr").textContent=t("e_pass");const r=await call("setfam",{pass:p});if(!r.ok)return $("invErr").textContent=lErr(r.j);share.famPass=r.j.famPass;invLink();toast(t("saved"))};
+$("invWa").onclick=e=>{if(!share||!share.famPass){e.preventDefault();$("invErr").textContent=t("setFamFirst")}};
+document.addEventListener("click",async e=>{const b=e.target.closest("button,a");if(!b)return;
+ if(b.id==="logoutBtn")logout();else if(b.id==="invOpen"||b.id==="invHome")openInv();else if(b.dataset.perm){const[k,sc]=b.dataset.perm.split("|");togglePerm(k,sc)}
+ else if(b.id==="hpSave"){const r=await call("adminpass",{old:$("hpOld").value,pass:$("hpNew").value});if(!r.ok)return $("hpErr").textContent=lErr(r.j);localStorage.setItem("wm_tok",r.j.token);$("hpOld").value=$("hpNew").value="";toast(t("saved"))}});
 render();
-pull(true).then(ok=>{if(ok&&!mem(S.me))afterLogin()});
+if(!localStorage.getItem("wm_tok")||!ses)showLogin(1);else pull(true).then(ok=>{if(ok)afterPull()});
 setInterval(()=>{if(!document.hidden){push();pull()}},12000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
 
@@ -744,7 +825,7 @@ $("hlDlg").addEventListener("click",e=>{const b=e.target.closest("[data-hlm]");i
 $("hlX").onclick=()=>{if(!S.hl){S.hl={mode:"count"};save()}$("hlDlg").close()};
 $("hlForm").onsubmit=e=>{e.preventDefault();const n=$("hlName").value.trim();if(hlMode==="family"&&!n){$("hlName").focus();return}S.hl={mode:hlMode,name:n};save();render();$("hlDlg").close()};
 $("hlChange").onclick=openHL;
-function maybeAskHL(){if(!S.hl&&mem(S.me)&&S.me==S.head&&!$("hlDlg").open&&$("login").style.display==="none")openHL()}
+function maybeAskHL(){if(!S.hl&&isHead()&&!$("hlDlg").open&&$("login").style.display==="none")openHL()}
 setTimeout(maybeAskHL,2500);setInterval(maybeAskHL,15000);
 /* Help assistant: speak or type what you need; keywords (Hindi, Hinglish, English) open the right screen. */
 (function(){
