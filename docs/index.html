@@ -371,6 +371,16 @@ textarea{min-height:120px}
 </form></dialog>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastU" hidden></button></div>
 
+<dialog id="vpDlg"><form method="dialog" style="padding:18px">
+  <div class="row"><h2 style="font-size:22px;flex:1" id="vpT"></h2><button class="tag" value="close" aria-label="close">✕</button></div>
+  <div class="pfsec"><h3 data-t="vpPhotosT"></h3><div id="vpGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0"></div>
+    <label class="btn alt" style="cursor:pointer;width:100%"><span id="vpAddL" data-t="vpAdd"></span><input type="file" id="vpFile" accept="image/*" hidden></label></div>
+  <div class="pfsec"><h3 data-t="vpListT"></h3><p class="note" data-t="vpListH"></p>
+    <label class="btn alt" style="cursor:pointer;width:100%;margin-top:6px"><span id="vpListL" data-t="upPhoto"></span><input type="file" id="vpListFile" accept="image/*" hidden></label>
+    <label for="vpText" data-t="upTextL"></label><textarea id="vpText" rows="3"></textarea>
+    <div class="row"><div class="grow"><label for="vpFn" data-t="forFn"></label><select id="vpFn"></select></div><div class="grow"><label for="vpTo" data-t="deliverTo"></label><input id="vpTo" list="tolist"></div></div>
+    <p class="row" style="margin-top:10px"><button type="button" class="btn" id="vpGo" data-t="upGo"></button></p></div>
+</form></dialog>
 <dialog id="upDlg"><form method="dialog" style="padding:18px">
   <h2 style="font-size:22px" data-t="upRevT"></h2><p class="note" data-t="upRevH"></p>
   <div id="upList"></div>
@@ -461,7 +471,8 @@ stay:["ठहरना और स्टेशन से लाना","Guest sta
 stayHelp:["मेहमान जोड़ते समय \"कमरा चाहिए\" और \"स्टेशन से लाना है\" चुनें, वे यहां आने की तारीख के क्रम में दिखेंगे।","When adding a guest, choose \"Needs a room\" or \"Needs pickup\" and they appear here by arrival date."],roomPeople:["कमरे में ठहरने वाले लोग","People needing rooms"],pickups:["पिकअप","Pickups"],pickBy:["कौन लाएगा","Pickup by"],room:["कमरा","Room"],
 shagun:["शगुन और उपहार रजिस्टर","Shagun and gift register"],shshort:["शगुन","Shagun"],giver:["किसने दिया*","Given by*"],amount:["रकम (₹)","Amount (₹)"],gift:["उपहार","Gift"],shTotal:["कुल शगुन","Total shagun"],entries:["एंट्री","Entries"],
 expense:["रोज़ का खर्च","Daily expenses"],exshort:["खर्च","Expenses"],exWhat:["किस पर खर्च*","Spent on*"],exCat:["किस तरह का","Type"],exTotal:["कुल खर्च","Total spent"],exToday:["आज का खर्च","Spent today"],byWho:["किसने किया","Paid by"],spent:["नकद खर्च","Cash spent"],
-needs:["सामान की ज़रूरत","Items needed"],phone2:["दूसरा नंबर","Alternate number"],
+needs:["सामान की ज़रूरत","Items needed"],phone2:["दूसरा नंबर","Alternate number"],vpBtn:["📷 फोटो / सूची","📷 Photo / list"],vpListT:["📋 इस वेंडर को सामान की सूची","📋 Items list for this vendor"],vpListH:["सूची की फोटो लें या लिखें। सारा सामान सीधे इसी वेंडर के नाम जुड़ेगा, फिर व्हाट्सऐप से भेजें।","Photo or type the list. All items go straight to this vendor, then send on WhatsApp."],
+vpPhotosT:["📎 फोटो (रसीद, कोटेशन, सूची)","📎 Photos (receipts, quotes, lists)"],vpAdd:["📷 फोटो खींचें / जोड़ें","📷 Take / add a photo"],vpNone:["अभी कोई फोटो नहीं","No photos yet"],uploading:["⏳ अपलोड हो रहा है…","⏳ Uploading…"],photoN:["फोटो","photos"],
 upT:["📋 सामान की सूची डालें","📋 Add a list of items"],upHelp:["हलवाई या किसी की दी हुई सूची की फोटो लें या यहाँ लिख दें। ऐप हर सामान को सही दुकान (टेंट, किराना, सब्ज़ी...) में बांट देगा।","Photo or type a list (e.g. from the halwai). The app sorts each item to the right shop: tent, kirana, vegetables and so on."],
 upPhoto:["📷 सूची की फोटो","📷 Photo of the list"],upTextL:["या यहाँ लिखें (हर लाइन में एक सामान)","Or type it here (one item per line)"],upFrom:["सूची किसने दी","List given by"],upGo:["सूची बांटें","Sort the list"],
 upWait:["⏳ सूची पढ़ रहे हैं…","⏳ Reading the list…"],upRevT:["सूची जांच लें","Check the list"],upRevH:["हर सामान की दुकान सही है? बदलनी हो तो चुनें। फिर जोड़ें।","Is each item's shop right? Change it if needed, then add."],upAdd:["सारा सामान जोड़ें","Add all items"],upNone:["सूची में कोई सामान नहीं मिला","No items found in the list"],
@@ -630,7 +641,7 @@ $("vFilter").innerHTML=[["all",t("all")],...VS.map((s,i)=>[String(i),pick(s)])].
 const list=V.filter(v=>vf==="all"||v.st==vf).sort((a,b)=>b.st>=2!==a.st>=2?(b.st>=2)-(a.st>=2):catOf(a.cat)[3]-catOf(b.cat)[3]);
 $("vlist").innerHTML=list.map(v=>{const c=catOf(v.cat),ph=String(v.phone||v.phone2||"").replace(/\D/g,""),ph2=v.phone&&v.phone2?String(v.phone2).replace(/\D/g,""):"";const fns=vFns(v);return`<div class="item"><div class="who"><b>${esc(vLabel(v))}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}${ph2?` / <a href="tel:${ph2}">${esc(ph2)}</a>`:""}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}${fns.length?`<br>📅 ${fns.map(fname).map(esc).join(", ")}`:""}</small></div>
 ${v.total?`<div class="num"><small>${t("due")}</small><br><b>${rs(v.total-v.paid)}</b></div>`:""}
-<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button>${v.st>=2&&fns.length?`<a class="btn wa" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bookLink(v))}" target="_blank" rel="noopener" data-vbook="${v.id}" title="${v.bk?t("bookSent")+" "+esc(v.bk):""}">${v.bk?"✓ ":""}${t("bookMsg")}</a>`:""}${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}</div>`}).join("")}
+<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button><button class="tag" data-vphoto="${v.id}">📷${(v.photos||[]).length?" "+(v.photos||[]).length:""}</button>${v.st>=2&&fns.length?`<a class="btn wa" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bookLink(v))}" target="_blank" rel="noopener" data-vbook="${v.id}" title="${v.bk?t("bookSent")+" "+esc(v.bk):""}">${v.bk?"✓ ":""}${t("bookMsg")}</a>`:""}${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}</div>`}).join("")}
 
 function renderSchedule(){$("slist").innerHTML=FN.map(f=>{const n=S.guests.filter(g=>g.fn.includes(f.k)).reduce((a,g)=>a+ +g.n,0);
 const vs=f.v.map(k=>{const v=vFor(k),c=catOf(k);return`<span class="tag t${v?v.st:0}">${esc(L()?c[2]:c[1])}${v&&v.name&&v.cat!==k?" · "+esc(v.name):""}</span>`}).join(" ");
@@ -679,7 +690,7 @@ const msg=encodeURIComponent((L()?`Namaste ${vn} ji,\nPlease send these items fo
 const omsg=encodeURIComponent((L()?`Items needed for the wedding (${c[cn]}):\n`:`शादी के लिए यह सामान चाहिए (${c[cn]}):\n`)+open.map(line).join("\n"));
 const rmsg=encodeURIComponent(t("remindMsg").replaceAll("{v}",vn).replace("{list}",wait.map(line).join("\n")));
 return`<div class="card"><div class="row"><div class="grow"><b style="font-size:19px">${esc(v?vLabel(v):c[cn])}</b> <span class="tag ${gotN===items.length?"t3":""}">${gotN}/${items.length} ${t("gotOf")}</span><br><small>${esc(vn||"—")} · ${ph?esc(ph):`<span class="warn">${t("noNum")}</span>`}</small></div>
-${ph?"":`<button class="tag t0" data-vedit="${v?v.id:""}">${t("addNum")}</button>`}</div>
+${ph?"":`<button class="tag t0" data-vedit="${v?v.id:""}">${t("addNum")}</button>`}${v?`<button class="tag" data-vphoto="${v.id}">📷</button>`:""}</div>
 <div class="row" style="margin:8px 0">${pend.length?`<a class="btn wa" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener" data-nsend="${esc(g.k)}">${t("sendAll")} (${pend.length})</a>`:""}
 ${wait.length?`<a class="btn alt" href="https://wa.me/${num}?text=${rmsg}" target="_blank" rel="noopener" data-nrem="${esc(g.k)}">${t("remindV")} (${wait.length})</a>`:""}
 ${open.length?`<a class="btn alt" href="https://wa.me/?text=${omsg}" target="_blank" rel="noopener" data-nsend="${esc(g.k)}">${t("sendOther")}</a>`:""}</div>
@@ -740,6 +751,7 @@ else if(d.gfn){gFn.has(d.gfn)?gFn.delete(d.gfn):gFn.add(d.gfn);renderGuests()}
 else if(d.gst){const g=S.guests.find(x=>x.id==d.gst);g.st=(g.st+1)%4;save();renderGuests();renderHome()}
 else if(d.wa){const g=S.guests.find(x=>x.id==d.wa);if(g.st===0){g.st=1;save();setTimeout(()=>{renderGuests();renderHome()},300)}}
 else if(d.gdel){const i=S.guests.findIndex(x=>x.id==d.gdel),g=S.guests[i];S.guests.splice(i,1);save();render();toast(t("deleted")+": "+g.name,()=>{S.guests.splice(i,0,g);save();render()})}
+else if(d.vphoto){openVP(S.vendors.find(x=>x.id==d.vphoto))}
 else if(d.ngot){const n=S.needs.find(x=>x.id==d.ngot);n.st=n.st===2?1:2;save();renderNeeds();renderHome()}
 else if(d.nrem){S.needs.forEach(n=>{if(nKey(n)===d.nrem&&n.st===1)n.rem=isoToday()});save();setTimeout(renderNeeds,300)}
 else if(d.nst){const n=S.needs.find(x=>x.id==d.nst);n.st=(n.st+1)%3;save();renderNeeds();renderHome()}
@@ -857,20 +869,34 @@ let upItems=[];
 async function shrinkImg(file){const url=URL.createObjectURL(file);const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
 const m=1800,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL("image/jpeg",0.82).split(",")[1]}
 const localParse=txt=>txt.split(/\n|,|;/).map(l=>l.replace(/^\s*[\d०-९]+[.)]\s*/,"").trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[\s:–-]+([\d०-९.\/]+\s*[^\d०-९\s]*\.?\s*[^\d०-९\s]*)$/);return{item:(m?m[1]:l).trim(),qty:m?m[2].trim():"",cat:guessCat(l)}});
-async function runUp(body,fallbackText){$("upGo").disabled=true;const lbl=$("upGo").textContent;$("upGo").textContent=t("upWait");$("upPhotoL").textContent=t("upWait");
+let upCtx=null;async function runUp(body,fallbackText,force){$("upGo").disabled=true;const lbl=$("upGo").textContent;$("upGo").textContent=t("upWait");$("upPhotoL").textContent=t("upWait");
 try{const r=await call("listscan",{...body,cats:CAT.map(c=>[c[0],c[2]])});
  if(r.ok)upItems=r.j.items||[];else if(fallbackText)upItems=localParse(fallbackText);else{toast(lErr(r.j));return}
+ if(force)upItems.forEach(x=>x.cat=force);
  if(!upItems.length){toast(t("upNone"));return}drawUp();$("upAdd").textContent=t("upAdd")+" ("+upItems.length+")";$("upDlg").showModal()}
 finally{$("upGo").disabled=false;$("upGo").textContent=lbl;$("upPhotoL").textContent=t("upPhoto")}}
 function drawUp(){const cn=L()?2:1;$("upList").innerHTML=upItems.map((x,i)=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line);gap:6px"><input data-ui="${i}|item" value="${esc(x.item)}" style="flex:2 1 120px"><input data-ui="${i}|qty" value="${esc(x.qty)}" style="flex:1 1 70px"><select data-ui="${i}|cat" style="flex:2 1 120px">${CAT.map(c=>`<option value="${c[0]}" ${c[0]===x.cat?"selected":""}>${esc(c[cn])}</option>`).join("")}</select><button type="button" class="tag" data-urm="${i}">✕</button></div>`).join("")}
 $("upList").addEventListener("input",e=>{const k=e.target.dataset.ui;if(!k)return;const[i,f]=k.split("|");upItems[+i][f]=e.target.value});
 $("upList").addEventListener("change",e=>{const k=e.target.dataset.ui;if(!k)return;const[i,f]=k.split("|");upItems[+i][f]=e.target.value});
 $("upList").addEventListener("click",e=>{const b=e.target.closest("[data-urm]");if(!b)return;upItems.splice(+b.dataset.urm,1);drawUp();$("upAdd").textContent=t("upAdd")+" ("+upItems.length+")"});
-$("upFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await runUp({image:await shrinkImg(f)})}catch(err){toast(t("offline"))}};
-$("upGo").onclick=()=>{const txt=$("upText").value.trim();if(!txt){$("upText").focus();return}runUp({text:txt},txt)};
-$("upAdd").onclick=()=>{const fn=$("upFn").value,to=$("upTo").value.trim(),src=$("upFrom").value.trim(),base=Date.now();
+$("upFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;upCtx=null;try{await runUp({image:await shrinkImg(f)})}catch(err){toast(t("offline"))}};
+$("upGo").onclick=()=>{const txt=$("upText").value.trim();if(!txt){$("upText").focus();return}upCtx=null;runUp({text:txt},txt)};
+$("upAdd").onclick=()=>{const fn=upCtx?upCtx.fn:$("upFn").value,to=upCtx?upCtx.to:$("upTo").value.trim(),src=upCtx?upCtx.src:$("upFrom").value.trim(),base=Date.now();
  upItems.filter(x=>String(x.item).trim()).forEach((x,i)=>S.needs.push({id:base+i,item:String(x.item).trim(),qty:String(x.qty||"").trim(),fn,cat:x.cat,to,st:0,src}));
- save();$("upDlg").close();$("upText").value="";renderNeeds();renderHome();toast(t("saved")+" ("+upItems.length+")")};
+ save();$("upDlg").close();if(upCtx){$("vpText").value="";$("vpDlg").close();location.hash="#needs"}else $("upText").value="";renderNeeds();renderHome();toast(t("saved")+" ("+upItems.length+")")};
+/* per-vendor: photos (private storage) + list straight to this vendor */
+let vpV=null,vpUrls={};
+function openVP(v){if(!v)return;vpV=v;$("vpT").textContent=vLabel(v)+(v.name?" · "+v.name:"");
+ $("vpFn").innerHTML=`<option value="">${t("any")}</option>`+FN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");drawVP();$("vpDlg").showModal();loadVP()}
+async function loadVP(){const ps=(vpV.photos||[]).map(x=>x.p).filter(p=>!vpUrls[p]);if(!ps.length)return;const r=await call("photourl",{paths:ps});if(r.ok){Object.assign(vpUrls,r.j.urls||{});drawVP()}}
+function drawVP(){const P=vpV.photos||[];$("vpGrid").innerHTML=P.length?P.map((x,i)=>`<div style="position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)">${vpUrls[x.p]?`<a href="${esc(vpUrls[x.p])}" target="_blank" rel="noopener"><img src="${esc(vpUrls[x.p])}" alt="" style="width:100%;height:100%;object-fit:cover"></a>`:`<span style="display:grid;place-items:center;height:100%">⏳</span>`}<button type="button" class="tag" data-vpdel="${i}" style="position:absolute;top:4px;right:4px;min-height:28px;padding:0 8px">✕</button><small style="position:absolute;left:6px;bottom:4px;color:#fff;text-shadow:0 1px 3px #000">${esc(x.d?fmtD(new Date(x.d+"T00:00")):"")}</small></div>`).join(""):`<p class="note">${t("vpNone")}</p>`}
+$("vpFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!vpV)return;$("vpAddL").textContent=t("uploading");
+ try{const image=await shrinkImg(f);const r=await call("photoup",{image});if(!r.ok){toast(lErr(r.j));return}vpV.photos=[...(vpV.photos||[]),{p:r.j.path,d:isoToday(),by:S.me}];save();drawVP();loadVP();renderVendors();toast(t("saved"))}
+ catch(err){toast(t("offline"))}finally{$("vpAddL").textContent=t("vpAdd")}};
+$("vpGrid").addEventListener("click",async e=>{const b=e.target.closest("[data-vpdel]");if(!b)return;e.preventDefault();const i=+b.dataset.vpdel,x=vpV.photos[i];vpV.photos.splice(i,1);save();drawVP();renderVendors();call("photodel",{path:x.p})});
+const vpCtx=()=>{upCtx={fn:$("vpFn").value,to:$("vpTo").value.trim(),src:""}};
+$("vpListFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!vpV)return;vpCtx();$("vpListL").textContent=t("upWait");try{await runUp({image:await shrinkImg(f)},"",vpV.cat)}catch(err){toast(t("offline"))}finally{$("vpListL").textContent=t("upPhoto")}};
+$("vpGo").onclick=()=>{const txt=$("vpText").value.trim();if(!txt){$("vpText").focus();return}vpCtx();runUp({text:txt},txt,vpV.cat)};
 /* profile drawer, share-the-app, gentle reminder every 3 days */
 function shareText(txt){if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener")}
 function openPf(){const m=mem(S.me)||{},w=S.wd||{},h=isHead(),dis=h?"":"disabled";

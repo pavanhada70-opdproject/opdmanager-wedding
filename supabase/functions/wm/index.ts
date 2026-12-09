@@ -112,6 +112,19 @@ async function gemini(parts: unknown[]): Promise<{ text?: string; error?: string
   return { error: "ai" };
 }
 
+// Private photo storage (receipts, quotes, lists) per wedding: bucket wm-photos, path <wedding id>/<uuid>.jpg
+const BUCKET = "wm-photos";
+let bucketOk = false;
+async function ensureBucket() {
+  if (bucketOk) return;
+  const { data } = await db.storage.getBucket(BUCKET);
+  if (!data) {
+    const { error } = await db.storage.createBucket(BUCKET, { public: false, fileSizeLimit: 4 * 1024 * 1024 });
+    if (error && !/exist/i.test(error.message)) throw error;
+  }
+  bucketOk = true;
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin") ?? "";
   const headers: Record<string, string> = {
@@ -239,6 +252,33 @@ Read Devanagari digits correctly. Keep item names in the script written. Do not 
         item: str(x.item, 80), qty: str(x.qty, 40), cat: keys.has(String(x.cat)) ? String(x.cat) : "kirana",
       })).filter((x) => x.item);
       return out({ ok: 1, items: arr });
+    }
+
+    if (action === "photoup" || action === "photourl" || action === "photodel") {
+      if (hiddenFor(s).includes("vendors")) return out({ error: "hidden" }, 403);
+      await ensureBucket();
+      const mine = (p: unknown) => typeof p === "string" && p.startsWith(s.w.id + "/") && !p.includes("..");
+      if (action === "photoup") {
+        const img = String(body.image ?? "");
+        if (!img || img.length > 5_500_000) return out({ error: "image" }, 400);
+        const bytes = Uint8Array.from(atob(img), (c) => c.charCodeAt(0));
+        const path = `${s.w.id}/${crypto.randomUUID()}.jpg`;
+        const { error } = await db.storage.from(BUCKET).upload(path, bytes, { contentType: "image/jpeg" });
+        if (error) throw error;
+        return out({ ok: 1, path });
+      }
+      if (action === "photourl") {
+        const paths = (Array.isArray(body.paths) ? body.paths : []).filter(mine).slice(0, 60);
+        if (!paths.length) return out({ ok: 1, urls: {} });
+        const { data, error } = await db.storage.from(BUCKET).createSignedUrls(paths, 3600);
+        if (error) throw error;
+        const urls: Record<string, string> = {};
+        (data ?? []).forEach((d) => { if (d.path && d.signedUrl) urls[d.path] = d.signedUrl; });
+        return out({ ok: 1, urls });
+      }
+      if (!mine(body.path)) return out({ error: "path" }, 400);
+      await db.storage.from(BUCKET).remove([String(body.path)]);
+      return out({ ok: 1 });
     }
 
     // Head-only actions
