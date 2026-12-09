@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vendor Bookings · वेंडर बुकिंग</title>
+<meta name="theme-color" content="#b0124a">
+<meta name="description" content="Free booking diary for wedding vendors: halwai, DJ, tent, photographer and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f7,#0f0d12);--card:light-dark(#fff,#1a1720);--card2:light-dark(#faf8fb,#221e29);--ink:light-dark(#1d1724,#f3eef6);--mute:light-dark(#6e6577,#a99fb3);--line:light-dark(#ebe5ee,#2f2937);
+--red:light-dark(#b0124a,#f0507f);--red2:light-dark(#7c1d6f,#b04ad0);--soft:light-dark(#f7eef3,#2a2130);--leaf:light-dark(#1d8a52,#4fd18b);--gold:#f2b632;--warn:light-dark(#b45309,#fbbf24);
+--shadow:0 1px 2px #1d172408,0 8px 24px #1d17240d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Hind,"Noto Sans Devanagari",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+h1,h2{margin:0;line-height:1.2}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-size:19px;flex:none}
+.top h1{font-size:18px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top h1 small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.lang{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--mute);padding:3px 11px;min-height:34px;font-weight:700;border-radius:999px;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.icon{background:var(--soft);border:1px solid var(--line);border-radius:12px;min-width:40px;min-height:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.hero{margin-top:14px;background:radial-gradient(120% 140% at 100% 0%,#f2b63240 0%,transparent 45%),linear-gradient(135deg,var(--red) 0%,var(--red2) 60%,#3b1456 100%);color:#fff;border-radius:24px;padding:20px;box-shadow:0 18px 40px -18px #7c1d6f88}
+.hero h2{font-size:clamp(22px,6vw,30px)}
+.hero p{margin:6px 0 0;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--red)}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:13px;font-weight:600}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;min-height:46px}
+textarea{min-height:80px}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--red) 35%,transparent);border-color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 140px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 16px;min-height:46px;font-weight:700;text-decoration:none}
+.btn.pri{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:0}
+.btn.wa{background:#1f9d55;color:#fff;border:0}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px;border-radius:12px}
+.btn.full{width:100%}
+.tabs{display:flex;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:6px}
+.tabs button{flex:1;border:0;background:none;border-radius:10px;min-height:42px;font-weight:700;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0}
+.err{color:var(--red);font-weight:700;margin-top:10px;min-height:1.4em}
+.bk{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.bk:first-child{border-top:0}
+.day{align-self:start;background:var(--soft);border-radius:14px;text-align:center;padding:6px 2px;font-weight:800;line-height:1.1;font-size:13px}
+.day b{display:block;font-size:24px;color:var(--red)}
+.day span{color:var(--mute);font-weight:600}
+.bk h3{margin:0;font-size:18px}
+.bk .m{color:var(--mute);font-size:14.5px}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;background:var(--soft);color:var(--ink);vertical-align:middle}
+.t1{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:var(--leaf)}.t0{background:color-mix(in srgb,var(--gold) 25%,transparent);color:var(--warn)}.t2{background:var(--soft);color:var(--mute)}.t3{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.month{font-weight:800;color:var(--mute);margin:18px 4px 0;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
+.fab{position:fixed;right:max(16px,calc(50vw - 364px));bottom:20px;z-index:6;box-shadow:0 12px 30px -8px #7c1d6f99;border-radius:999px;padding:12px 22px;min-height:54px;font-size:17px}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#120a1899;backdrop-filter:blur(3px)}
+dialog form{padding:18px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:999px;font-weight:700;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.empty{text-align:center;color:var(--mute);padding:26px 8px}
+.feat{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.feat li{display:flex;gap:10px;align-items:flex-start}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="logo">📒</div><h1 id="hT"></h1><div class="lang"><button id="lhi">हिं</button><button id="len">EN</button></div><button class="icon" id="menuBtn" hidden aria-label="menu">⚙️</button></div></header>
+
+<main class="wrap">
+<!-- AUTH -->
+<section id="auth">
+  <div class="hero"><h2 data-t="welcome"></h2><p data-t="welcomeS"></p></div>
+  <div class="card" id="impNote" hidden></div>
+  <div class="card">
+    <div class="tabs"><button data-tab="in"></button><button data-tab="up"></button><button data-tab="rs"></button></div>
+    <form id="fAuth" autocomplete="on" novalidate>
+      <div data-show="up"><label for="aName" data-t="yourName"></label><input id="aName" autocomplete="name"></div>
+      <div data-show="up"><label for="aBiz" data-t="biz"></label><input id="aBiz" autocomplete="organization"></div>
+      <div data-show="up" class="row"><div class="grow"><label for="aCat" data-t="cat"></label><select id="aCat"></select></div><div class="grow"><label for="aCity" data-t="city"></label><input id="aCity"></div></div>
+      <label for="aPhone" data-t="mobile"></label><input id="aPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98XXXXXXXX">
+      <div data-show="rs"><label for="aPin" data-t="pinAsk"></label><input id="aPin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+      <label for="aPass" id="aPassL"></label><input id="aPass" type="password" autocomplete="current-password" minlength="6">
+      <div data-show="up"><label for="aPin" data-t="pinSet"></label><input id="aPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p class="note" data-t="pinHelp"></p></div>
+      <p class="err" id="aErr"></p>
+      <button class="btn pri full" id="aGo"></button>
+    </form>
+  </div>
+  <div class="card"><h2 style="font-size:19px" data-t="whatT"></h2><ul class="feat" id="feat"></ul></div>
+</section>
+
+<!-- APP -->
+<section id="app" hidden>
+  <div class="hero"><h2 id="hiName"></h2><p id="hiSub"></p></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <div class="row"><input id="q" class="grow" type="search"><button class="btn sm" id="icsAll"></button></div>
+    <div class="chips" id="filt"></div>
+    <div id="list"></div>
+  </div>
+</section>
+</main>
+<button class="btn pri fab" id="addBtn" hidden></button>
+<div class="toast" id="toast"></div>
+
+<dialog id="dB"><form id="fB" method="dialog">
+  <h2 id="dBT" style="font-size:22px"></h2>
+  <label for="bClient" data-t="client"></label><input id="bClient" required>
+  <label for="bCPhone" data-t="cphone"></label><input id="bCPhone" type="tel" inputmode="numeric">
+  <label for="bEv" data-t="ev"></label><input id="bEv" list="evList"><datalist id="evList"></datalist>
+  <div class="row"><div class="grow"><label for="bDate" data-t="date"></label><input id="bDate" type="date" required></div><div class="grow"><label for="bTime" data-t="time"></label><input id="bTime" type="time"></div></div>
+  <label for="bPlace" data-t="place"></label><input id="bPlace">
+  <label for="bWork" data-t="work"></label><input id="bWork">
+  <div class="row"><div class="grow"><label for="bTotal" data-t="total"></label><input id="bTotal" type="number" min="0" inputmode="numeric"></div><div class="grow"><label for="bAdv" data-t="adv"></label><input id="bAdv" type="number" min="0" inputmode="numeric"></div></div>
+  <label data-t="status"></label><div class="chips" id="bSt"></div>
+  <label for="bNote" data-t="notes"></label><textarea id="bNote"></textarea>
+  <p class="err" id="bErr"></p>
+  <div class="row" style="margin-top:8px"><button class="btn pri grow" value="save" id="bSave"></button><button class="btn" value="cancel" formnovalidate id="bCancel"></button><button class="btn" type="button" id="bDel" style="color:var(--red)"></button></div>
+</form></dialog>
+
+<dialog id="dM"><form id="fM" method="dialog">
+  <h2 style="font-size:22px" data-t="profile"></h2>
+  <label for="pName" data-t="yourName"></label><input id="pName">
+  <label for="pBiz" data-t="biz"></label><input id="pBiz">
+  <div class="row"><div class="grow"><label for="pCat" data-t="cat"></label><select id="pCat"></select></div><div class="grow"><label for="pCity" data-t="city"></label><input id="pCity"></div></div>
+  <button class="btn pri full" style="margin-top:12px" type="button" id="pSave"></button>
+  <h2 style="font-size:18px;margin-top:20px" data-t="chPass"></h2>
+  <label for="pOld" data-t="oldPass"></label><input id="pOld" type="password" autocomplete="current-password">
+  <label for="pNew" data-t="newPass"></label><input id="pNew" type="password" autocomplete="new-password">
+  <button class="btn full" style="margin-top:12px" type="button" id="pPass"></button>
+  <p class="err" id="pErr"></p>
+  <div class="row" style="margin-top:16px"><button class="btn grow" value="close" id="pClose"></button><button class="btn" type="button" id="logout" style="color:var(--red)"></button></div>
+</form></dialog>
+
+<script>
+{
+const API="https://ftlccyinrqrtweslmnai.supabase.co/functions/v1/vn";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const T={
+app:["वेंडर बुकिंग डायरी","Vendor booking diary"],welcome:["अपनी सारी बुकिंग एक जगह","All your bookings in one place"],
+welcomeS:["हलवाई, डीजे, टेंट, फोटोग्राफर और सभी शादी वेंडरों के लिए मुफ़्त। मोबाइल नंबर से खाता बनाएं।","Free for halwai, DJ, tent, photographers and every wedding vendor. Sign up with your mobile number."],
+tin:["लॉग इन","Log in"],tup:["नया खाता","New account"],trs:["पासवर्ड भूले","Forgot password"],
+yourName:["आपका नाम*","Your name*"],biz:["दुकान / बिज़नेस का नाम*","Shop / business name*"],cat:["काम","Work type"],city:["शहर","City"],
+mobile:["मोबाइल नंबर*","Mobile number*"],pass:["पासवर्ड*","Password*"],newPass:["नया पासवर्ड (कम से कम 6 अक्षर)","New password (at least 6 characters)"],oldPass:["पुराना पासवर्ड","Current password"],
+pinSet:["4 अंक का सीक्रेट PIN*","4-digit secret PIN*"],pinHelp:["पासवर्ड भूलने पर इसी PIN से नया पासवर्ड बना सकेंगे। इसे याद रखें।","If you forget your password, this PIN lets you set a new one. Remember it."],pinAsk:["आपका 4 अंक का PIN","Your 4-digit PIN"],
+goIn:["लॉग इन करें","Log in"],goUp:["खाता बनाएं","Create account"],goRs:["नया पासवर्ड सेव करें","Save new password"],
+e_phone:["सही 10 अंक का मोबाइल नंबर डालें","Enter a valid 10-digit mobile number"],e_pass:["पासवर्ड कम से कम 6 अक्षर का हो","Password must be at least 6 characters"],e_pin:["PIN ठीक 4 अंक का हो","PIN must be exactly 4 digits"],
+e_name:["नाम और बिज़नेस का नाम भरें","Fill in your name and business name"],e_exists:["इस नंबर से खाता पहले से है। लॉग इन करें।","An account already exists for this number. Please log in."],
+e_nouser:["इस नंबर से कोई खाता नहीं है। नया खाता बनाएं।","No account for this number. Create a new account."],e_wrong:["गलत पासवर्ड या PIN।","Wrong password or PIN."],left:["बाकी कोशिशें","tries left"],
+e_locked:["बहुत गलत कोशिशें। इतने मिनट बाद कोशिश करें:","Too many wrong tries. Try again in minutes:"],e_net:["इंटरनेट या सर्वर की दिक्कत। फिर कोशिश करें।","Network or server problem. Please try again."],
+whatT:["इसमें क्या मिलेगा?","What you get"],
+f1:["📅 तारीख के हिसाब से सारी बुकिंग, ताकि कोई तारीख दो बार न बिके","📅 Every booking by date, so no date gets double-booked"],f2:["💰 कुल रकम, एडवांस और बाकी पैसे का हिसाब","💰 Total, advance and balance for each booking"],f3:["⏰ फ़ोन के कैलेंडर में रिमाइंडर","⏰ Reminders in your phone calendar"],f4:["💬 ग्राहक को एक टैप में कॉल या व्हाट्सऐप","💬 Call or WhatsApp the client in one tap"],f5:["🔒 आपका डेटा सिर्फ़ आपका। कोई और नहीं देख सकता।","🔒 Your data is only yours. Nobody else can see it."],
+hi:["नमस्ते","Namaste"],add:["+ नई बुकिंग","+ New booking"],newB:["नई बुकिंग","New booking"],editB:["बुकिंग बदलें","Edit booking"],
+client:["ग्राहक / परिवार का नाम*","Client / family name*"],cphone:["ग्राहक का फ़ोन","Client phone"],ev:["कार्यक्रम","Event"],date:["तारीख*","Date*"],time:["पहुंचने का समय","Arrival time"],place:["जगह","Place"],work:["काम / सेवा","Work / service"],
+total:["कुल रकम (₹)","Total amount (₹)"],adv:["एडवांस मिला (₹)","Advance received (₹)"],status:["स्थिति","Status"],notes:["नोट","Notes"],
+save:["सेव करें","Save"],cancel:["रद्द","Cancel"],del:["हटाएं","Delete"],close:["बंद करें","Close"],logout:["लॉग आउट","Log out"],
+s0:["बात चल रही","Enquiry"],s1:["पक्की","Confirmed"],s2:["हो गई","Done"],s3:["कैंसल","Cancelled"],
+k_up:["आने वाली बुकिंग","Upcoming bookings"],k_m:["इस महीने","This month"],k_tot:["कुल रकम","Total value"],k_rec:["मिल चुका","Received"],k_due:["बाकी","Balance due"],
+fUp:["आने वाली","Upcoming"],fPast:["पुरानी","Past"],fAll:["सभी","All"],search:["नाम, जगह खोजें","Search name, place"],
+icsAll:["⏰ सब फ़ोन कैलेंडर में","⏰ All to phone calendar"],cal:["⏰ कैलेंडर","⏰ Calendar"],call:["📞","📞"],due:["बाकी","Due"],
+empty:["अभी कोई बुकिंग नहीं। नीचे “+ नई बुकिंग” दबाएं।","No bookings yet. Tap “+ New booking” below."],
+clash:["⚠️ इस तारीख को पहले से बुकिंग है:","⚠️ You already have a booking on this date:"],saved:["सेव हो गया","Saved"],deleted:["हटा दिया","Deleted"],
+profile:["मेरी प्रोफ़ाइल","My profile"],chPass:["पासवर्ड बदलें","Change password"],
+impT:["शादी की बुकिंग जोड़ें","Add the wedding booking"],impS:["लॉग इन करने या खाता बनाने के बाद यह बुकिंग अपने आप आपकी डायरी में आ जाएगी:","After you log in or sign up, this booking is added to your diary automatically:"],
+impQ:["क्या यह बुकिंग अपनी डायरी में जोड़ें?","Add this booking to your diary?"],impYes:["हाँ, जोड़ें","Yes, add"],impNo:["नहीं","No"],impDone:["बुकिंग जुड़ गई","Booking added"],
+sureDel:["पक्का हटाना है? दोबारा दबाएं।","Sure? Tap delete again."]};
+const CATS=[["halwai","हलवाई / केटरर","Halwai / caterer"],["dj","डीजे / साउंड","DJ / sound"],["tent","टेंट हाउस","Tent house"],["photo","फोटोग्राफर / वीडियो","Photographer / video"],["decor","डेकोरेटर / फूल","Decorator / flowers"],["light","लाइट और जनरेटर","Light and generator"],["band","बैंड / ढोल","Band / dhol"],["ghodi","घोड़ी / बग्गी","Ghodi / baggi"],["venue","मैरिज गार्डन / हॉल","Marriage garden / hall"],["mehndi","मेहंदी","Mehndi"],["makeup","मेकअप","Makeup"],["pandit","पंडित जी","Pandit"],["transport","गाड़ी / बस","Transport"],["other","अन्य","Other"]];
+const EVS=[["शादी","Wedding"],["बारात","Barat"],["रिसेप्शन","Reception"],["मेहंदी","Mehndi"],["हल्दी","Haldi"],["माता पूजन","Matapujan"],["सगाई","Engagement"],["जन्मदिन","Birthday"],["पार्टी","Party"],["पूजा / कथा","Puja / katha"]];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONH=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+const WD=[["रवि","Sun"],["सोम","Mon"],["मंगल","Tue"],["बुध","Wed"],["गुरु","Thu"],["शुक्र","Fri"],["शनि","Sat"]];
+let lang=+(localStorage.vn_lang||0),tok=localStorage.vn_tok||"",me=null,rows=[],tab="in",filt="up",curB=null,bSt=1,delArm=0,imp=null;
+const t=k=>T[k]?T[k][lang]:k;
+try{const m=location.hash.match(/import=([A-Za-z0-9_-]+)/);if(m){const bin=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"));imp=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));if(!Array.isArray(imp.e))imp=null;else lang=imp.l?1:0}}catch(e){imp=null}
+const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)};
+const rs=n=>"₹"+(+n||0).toLocaleString("en-IN");
+async function api(action,body){const r=await fetch(API+"?action="+action,{method:"POST",headers:{"content-type":"application/json",...(tok?{"x-vn-token":tok}:{})},body:JSON.stringify(body||{})});let d={};try{d=await r.json()}catch(e){}if(r.status===401&&d.error==="login"){logout();throw Object.assign(new Error("login"),{d})}if(!r.ok)throw Object.assign(new Error(d.error||"net"),{d});return d}
+const errMsg=e=>{const d=e.d||{};if(d.error==="locked")return t("e_locked")+" "+d.minutes;if(d.error==="wrong")return t("e_wrong")+(d.left?` (${d.left} ${t("left")})`:"");return T["e_"+d.error]?t("e_"+d.error):t("e_net")};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtT=s=>{if(!s)return"";const[h,m]=s.split(":").map(Number);return lang?`${(h+11)%12+1}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`:`${h<12?"सुबह":h<16?"दोपहर":h<19?"शाम":"रात"} ${(h+11)%12+1}:${String(m).padStart(2,"0")}`};
+const catName=k=>{const c=CATS.find(x=>x[0]===k);return c?c[lang+1]:""};
+const impDesc=()=>imp?`<b>${esc(imp.f)}</b><br>`+imp.e.map(e=>`📅 ${+e[2].slice(8)} ${(lang?MON:MONH)[+e[2].slice(5,7)-1]} · ${esc(lang?e[1]:e[0])} · ${esc(fmtT(e[3]))} · 📍 ${esc(e[4]||"")}`).join("<br>"):"";
+
+function paintStatic(){document.documentElement.lang=lang?"en":"hi";$("lhi").setAttribute("aria-pressed",!lang);$("len").setAttribute("aria-pressed",!!lang);
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+document.querySelectorAll("[data-tab]").forEach(b=>{b.textContent=t("t"+b.dataset.tab);b.setAttribute("aria-pressed",b.dataset.tab===tab)});
+document.querySelectorAll("[data-show]").forEach(e=>e.hidden=e.dataset.show!==tab);
+$("aPassL").textContent=tab==="in"?t("pass"):t("newPass");$("aPass").autocomplete=tab==="in"?"current-password":"new-password";
+$("aGo").textContent=t(tab==="in"?"goIn":tab==="up"?"goUp":"goRs");
+const co=CATS.map(c=>`<option value="${c[0]}">${esc(c[lang+1])}</option>`).join("");[$("aCat"),$("pCat")].forEach(s=>{const v=s.value;s.innerHTML=co;if(v)s.value=v});
+$("feat").innerHTML=["f1","f2","f3","f4","f5"].map(k=>`<li>${esc(t(k))}</li>`).join("");
+$("impNote").hidden=!imp;if(imp)$("impNote").innerHTML=`<h2 style="font-size:18px">${t("impT")}</h2><p class="note">${t("impS")}</p><p style="margin:8px 0 0">${impDesc()}</p>`;
+$("hT").innerHTML=me?`${esc(me.biz)}<small>${t("app")}</small>`:esc(t("app"));
+$("addBtn").textContent=t("add");$("q").placeholder=t("search");$("icsAll").textContent=t("icsAll");
+$("bSave").textContent=t("save");$("bCancel").textContent=t("cancel");$("bDel").textContent=t("del");$("pSave").textContent=t("save");$("pPass").textContent=t("chPass");$("pClose").textContent=t("close");$("logout").textContent=t("logout");
+$("evList").innerHTML=EVS.map(e=>`<option value="${esc(e[lang])}">`).join("");document.title=t("app")}
+
+function show(){const inApp=!!(tok&&me);$("auth").hidden=inApp;$("app").hidden=!inApp;$("addBtn").hidden=!inApp;$("menuBtn").hidden=!inApp;paintStatic();if(inApp)render()}
+const B=r=>r.data;
+function render(){const td=today(),list=rows.filter(r=>B(r).st!==3);const up=list.filter(r=>B(r).date>=td);const mon=td.slice(0,7);
+const tot=list.reduce((a,r)=>a+(+B(r).total||0),0),rec=list.reduce((a,r)=>a+(+B(r).adv||0),0);
+$("hiName").textContent=`${t("hi")} ${me.name} ji 🙏`;$("hiSub").textContent=[catName(me.cat),me.city].filter(Boolean).join(" · ")||me.biz;
+const k=(v,l)=>`<div class="kpi"><b>${v}</b><span>${esc(l)}</span></div>`;
+$("kpis").innerHTML=k(up.length,t("k_up"))+k(list.filter(r=>B(r).date.slice(0,7)===mon).length,t("k_m"))+k(rs(tot),t("k_tot"))+k(rs(rec),t("k_rec"))+k(rs(tot-rec),t("k_due"));
+$("filt").innerHTML=[["up","fUp"],["past","fPast"],["all","fAll"]].map(([f,l])=>`<button class="chip" data-f="${f}" aria-pressed="${filt===f}">${t(l)}</button>`).join("");
+const q=$("q").value.trim().toLowerCase();
+let L=rows.filter(r=>{const b=B(r);if(filt==="up"&&b.date<td)return false;if(filt==="past"&&b.date>=td)return false;return!q||[b.client,b.place,b.ev,b.work,b.cphone].join(" ").toLowerCase().includes(q)});
+L.sort((a,b)=>(B(a).date+(B(a).time||"")).localeCompare(B(b).date+(B(b).time||""))*(filt==="past"?-1:1));
+const cnt={};rows.forEach(r=>{if(B(r).st!==3)cnt[B(r).date]=(cnt[B(r).date]||0)+1});
+let lastM="";$("list").innerHTML=L.map(r=>{const b=B(r),[y,m,d]=b.date.split("-").map(Number),wd=new Date(y,m-1,d).getDay();const mh=(lang?MON:MONH)[m-1]+" "+y;const head=mh!==lastM?`<div class="month">${esc(mh)}</div>`:"";lastM=mh;
+const ph=String(b.cphone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph,due=(+b.total||0)-(+b.adv||0);
+return head+`<div class="bk"><div class="day"><b>${d}</b>${esc((lang?MON:MONH)[m-1].slice(0,lang?3:5))}<br><span>${esc(WD[wd][lang])}</span></div><div>
+<h3>${esc(b.client)} <span class="tag t${b.st??1}">${t("s"+(b.st??1))}</span>${cnt[b.date]>1&&b.st!==3?` <span class="tag t3">×${cnt[b.date]}</span>`:""}</h3>
+<div class="m">${[b.ev,b.time?"⏰ "+fmtT(b.time):"",b.place?"📍 "+b.place:""].filter(Boolean).map(esc).join(" · ")}</div>
+${b.work?`<div class="m">🛠 ${esc(b.work)}</div>`:""}${b.total?`<div class="m">💰 ${rs(b.total)} · ${t("adv").replace(/ \(₹\)/,"")}: ${rs(b.adv)} · <b style="color:${due>0?"var(--red)":"var(--leaf)"}">${t("due")}: ${rs(due)}</b></div>`:""}
+${b.note?`<div class="m">📝 ${esc(b.note)}</div>`:""}
+<div class="row" style="margin-top:8px"><button class="btn sm" data-edit="${r.id}">✎</button>${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm wa" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm" data-ics="${r.id}">${t("cal")}</button></div></div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`}
+
+async function load(){try{const d=await api("list");rows=d.rows||[];render()}catch(e){if(e.message!=="login")toast(t("e_net"))}}
+function logout(){tok="";me=null;rows=[];localStorage.removeItem("vn_tok");localStorage.removeItem("vn_me");show()}
+async function afterLogin(d){tok=d.token;me=d.me;localStorage.vn_tok=tok;localStorage.vn_me=JSON.stringify(me);show();await load();if(imp)askImport()}
+function askImport(){if(!imp)return;const cats=(imp.s||"");const items=imp.e.map(e=>({data:{client:imp.f,cphone:imp.p||"",cname:imp.c||"",ev:lang?e[1]:e[0],date:e[2],time:e[3],place:e[4]||"",work:e[5]||cats,total:0,adv:0,st:1,note:imp.c?(lang?"Contact: ":"संपर्क: ")+imp.c:"",src:"wedding"}}));
+const dup=items.filter(it=>rows.some(r=>B(r).date===it.data.date&&B(r).client===it.data.client));
+const box=document.createElement("div");box.className="card";box.innerHTML=`<h2 style="font-size:18px">${t("impQ")}</h2><p style="margin:8px 0">${impDesc()}</p><div class="row"><button class="btn pri" id="impY">${t("impYes")}</button><button class="btn" id="impN">${t("impNo")}</button></div>`;
+$("app").insertBefore(box,$("app").children[1]);
+const done=()=>{box.remove();imp=null;history.replaceState(null,"",location.pathname)};
+$("impN").onclick=done;$("impY").onclick=async()=>{const add=items.filter(it=>!dup.includes(it));try{if(add.length)await api("save",{items:add});done();toast(t("impDone"));load()}catch(e){toast(errMsg(e))}}}
+
+$("fAuth").onsubmit=async e=>{e.preventDefault();$("aErr").textContent="";const phone=$("aPhone").value.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,""),pass=$("aPass").value;
+if(!/^[6-9]\d{9}$/.test(phone))return $("aErr").textContent=t("e_phone");if(pass.length<6)return $("aErr").textContent=t("e_pass");
+let body={phone,pass},act="login";
+if(tab==="up"){act="signup";body={...body,pin:$("aPin").value,name:$("aName").value.trim(),biz:$("aBiz").value.trim(),cat:$("aCat").value,city:$("aCity").value.trim()};if(!body.name||!body.biz)return $("aErr").textContent=t("e_name");if(!/^\d{4}$/.test(body.pin))return $("aErr").textContent=t("e_pin")}
+if(tab==="rs"){act="reset";body.pin=$("aPin2").value;if(!/^\d{4}$/.test(body.pin))return $("aErr").textContent=t("e_pin")}
+$("aGo").disabled=true;try{await afterLogin(await api(act,body))}catch(err){$("aErr").textContent=errMsg(err)}finally{$("aGo").disabled=false}};
+
+function openB(r){curB=r;delArm=0;const b=r?B(r):{date:"",st:1};$("dBT").textContent=r?t("editB"):t("newB");
+[["bClient","client"],["bCPhone","cphone"],["bEv","ev"],["bDate","date"],["bTime","time"],["bPlace","place"],["bWork","work"],["bTotal","total"],["bAdv","adv"],["bNote","note"]].forEach(([i,k])=>$(i).value=b[k]??"");
+if(!r&&me.cat)$("bWork").value=catName(me.cat);bSt=b.st??1;drawSt();$("bDel").hidden=!r;$("bErr").textContent="";clash();$("dB").showModal()}
+const drawSt=()=>{$("bSt").innerHTML=[0,1,2,3].map(i=>`<button type="button" class="chip" data-st="${i}" aria-pressed="${i===bSt}">${t("s"+i)}</button>`).join("")};
+function clash(){const d=$("bDate").value,o=rows.filter(r=>r!==curB&&B(r).date===d&&B(r).st!==3);$("bErr").innerHTML=d&&o.length?esc(t("clash"))+" "+o.map(r=>esc(B(r).client)).join(", "):""}
+$("bDate").oninput=clash;
+$("dB").addEventListener("close",async()=>{if($("dB").returnValue!=="save")return;const data={client:$("bClient").value.trim(),cphone:$("bCPhone").value.trim(),ev:$("bEv").value.trim(),date:$("bDate").value,time:$("bTime").value,place:$("bPlace").value.trim(),work:$("bWork").value.trim(),total:+$("bTotal").value||0,adv:+$("bAdv").value||0,st:bSt,note:$("bNote").value.trim()};
+if(curB&&B(curB).src)data.src=B(curB).src;if(curB&&B(curB).cname)data.cname=B(curB).cname;
+if(!data.client||!data.date){toast(t("client")+" / "+t("date"));return}
+try{const d=await api("save",{id:curB?curB.id:undefined,data});if(curB)curB.data=data;else rows.push({id:d.ids[0],data});render();toast(t("saved"))}catch(e){toast(errMsg(e))}});
+$("fB").addEventListener("submit",e=>{if(e.submitter&&e.submitter.value==="save"&&(!$("bClient").value.trim()||!$("bDate").value)){e.preventDefault();$("bErr").textContent=t("client")+" / "+t("date")}});
+$("bDel").onclick=async()=>{if(!delArm){delArm=1;$("bErr").textContent=t("sureDel");return}const r=curB;$("dB").close("cancel");try{await api("del",{id:r.id});rows=rows.filter(x=>x!==r);render();toast(t("deleted"))}catch(e){toast(errMsg(e))}};
+
+// calendar (.ics) export
+const icsEsc=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+const fold=l=>{const c=[...l],o=[c.splice(0,24).join("")];while(c.length)o.push(" "+c.splice(0,24).join(""));return o.join("\r\n")};
+const z=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+function ics(list){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//opdmanager//vendor//EN","METHOD:PUBLISH"],now=z(new Date());
+list.forEach(r=>{const b=B(r),[y,m,d]=b.date.split("-").map(Number),[h,mi]=(b.time||"09:00").split(":").map(Number),st=new Date(Date.UTC(y,m-1,d,h,mi)-330*60000);
+L.push("BEGIN:VEVENT","UID:"+r.id+"@vendor.opdmanager.in","DTSTAMP:"+now,"DTSTART:"+z(st),"DTEND:"+z(new Date(st.getTime()+3*3600000)),"SUMMARY:"+icsEsc(`${b.client}${b.ev?" · "+b.ev:""}`),"LOCATION:"+icsEsc(b.place||""),"DESCRIPTION:"+icsEsc([b.work,b.cphone,b.note].filter(Boolean).join("\n")),
+"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(b.client),"TRIGGER:-P1D","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(b.client),"TRIGGER:-PT3H","END:VALARM","END:VEVENT")});
+L.push("END:VCALENDAR");const blob=new Blob([L.map(fold).join("\r\n")],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bookings.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+$("icsAll").onclick=()=>{const td=today(),l=rows.filter(r=>B(r).date>=td&&B(r).st!==3);if(l.length)ics(l);else toast(t("empty"))};
+
+// profile
+$("menuBtn").onclick=()=>{$("pName").value=me.name;$("pBiz").value=me.biz;$("pCat").value=me.cat||"other";$("pCity").value=me.city||"";$("pOld").value=$("pNew").value="";$("pErr").textContent="";$("dM").showModal()};
+$("pSave").onclick=async()=>{try{const d=await api("profile",{name:$("pName").value,biz:$("pBiz").value,cat:$("pCat").value,city:$("pCity").value});me=d.me;localStorage.vn_me=JSON.stringify(me);$("dM").close();show();toast(t("saved"))}catch(e){$("pErr").textContent=errMsg(e)}};
+$("pPass").onclick=async()=>{if($("pNew").value.length<6)return $("pErr").textContent=t("e_pass");try{const d=await api("password",{old:$("pOld").value,pass:$("pNew").value});tok=d.token;localStorage.vn_tok=tok;$("dM").close();toast(t("saved"))}catch(e){$("pErr").textContent=errMsg(e)}};
+$("logout").onclick=()=>{$("dM").close();logout()};
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.tab){tab=d.tab;$("aErr").textContent="";paintStatic()}else if(d.f){filt=d.f;render()}else if(d.edit)openB(rows.find(r=>r.id===d.edit))
+else if(d.ics){ics([rows.find(r=>r.id===d.ics)])}else if(d.st!==undefined){bSt=+d.st;drawSt()}});
+$("addBtn").onclick=()=>openB(null);$("q").oninput=render;
+const setLang=l=>{lang=l;localStorage.vn_lang=l;show()};$("lhi").onclick=()=>setLang(0);$("len").onclick=()=>setLang(1);
+if(imp)tab="up";
+try{me=JSON.parse(localStorage.vn_me||"null")}catch(e){me=null}
+show();if(tok&&me){load().then(()=>{if(imp)askImport()});api("me").then(d=>{me=d.me;localStorage.vn_me=JSON.stringify(me);paintStatic();render()}).catch(()=>{})}
+}
+</script>
+</body>
+</html>

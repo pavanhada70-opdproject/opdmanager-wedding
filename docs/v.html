@@ -66,7 +66,7 @@ ics:["⏰ सारे रिमाइंडर फ़ोन में जोड
 okMsg:["नमस्ते, मुझे बुकिंग की जानकारी मिल गई है। 🙏","Namaste, I have received the booking details. 🙏"],
 r1w:["1 हफ्ता पहले","1 week before"],r1d:["1 दिन पहले","1 day before"],r3h:["3 घंटे पहले","3 hours before"],r1h:["1 घंटा पहले","1 hour before"],
 bad:["यह लिंक अधूरा है। कृपया परिवार से नया लिंक मांगें।","This link is incomplete. Please ask the family for a new link."],
-mar:["मार्च","Mar"],wedding:["शादी","Wedding"],tip:["iPhone पर: बटन दबाएं, फिर “Add All” चुनें। Android पर: फ़ाइल खोलें और कैलेंडर चुनें, या हर कार्यक्रम के Google कैलेंडर बटन से जोड़ें।","iPhone: tap the button, then choose “Add All”. Android: open the file and pick your calendar, or use each event's Google Calendar button."]};
+mar:["मार्च","Mar"],diaryT:["अपनी बुकिंग डायरी में सेव करें","Save to your booking diary"],diaryH:["मुफ़्त वेंडर ऐप: अपनी सारी शादियों की बुकिंग, पैसे का हिसाब और रिमाइंडर एक जगह। मोबाइल नंबर से खाता बनाएं।","Free vendor app: all your wedding bookings, payments and reminders in one place. Sign up with your mobile number."],diaryB:["📒 मेरी डायरी में जोड़ें","📒 Add to my diary"],wedding:["शादी","Wedding"],tip:["iPhone पर: बटन दबाएं, फिर “Add All” चुनें। Android पर: फ़ाइल खोलें और कैलेंडर चुनें, या हर कार्यक्रम के Google कैलेंडर बटन से जोड़ें।","iPhone: tap the button, then choose “Add All”. Android: open the file and pick your calendar, or use each event's Google Calendar button."]};
 let D=null,lang=0;
 try{const h=location.hash.replace(/^#d=/,"").replace(/-/g,"+").replace(/_/g,"/");const bin=atob(h);D=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));lang=D.l?1:0}catch(e){D=null}
 const t=k=>T[k][lang],pk=a=>Array.isArray(a)?a[lang]||a[0]:a;
@@ -99,6 +99,7 @@ $("app").innerHTML=`<section class="hero"><small>${t("hello")} ${esc(D.v||"")} $
 <div class="row"><a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">${t("gcal")}</a>${e[4]?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e[4])}" target="_blank" rel="noopener">🗺️ Map</a>`:""}</div></div></div>`}).join("")}</section>
 <section class="card"><h2>${t("remT")}</h2><p class="note">${t("remH")}</p><div class="chips">${RM.map(([k,m])=>`<button class="chip" data-m="${m}" aria-pressed="${sel.has(m)}">${sel.has(m)?"✓ ":""}${t(k)}</button>`).join("")}</div>
 <button class="btn pri" id="icsBtn" style="width:100%">${t("ics")}</button><p class="note">${t("tip")}</p></section>
+<section class="card"><h2>${t("diaryT")}</h2><p class="note">${t("diaryH")}</p><a class="btn pri" style="width:100%;margin-top:10px" href="/vendor/#import=${esc(location.hash.replace(/^#d=/,""))}">${t("diaryB")}</a></section>
 ${D.c||ph?`<section class="card"><h2>${t("contact")}</h2><div>${esc(D.c||"")}${ph?" · "+esc(ph):""}</div><div class="row">${ph?`<a class="btn" href="tel:${ph}">${t("call")}</a><a class="btn wa" href="https://wa.me/${num}?text=${encodeURIComponent(t("okMsg"))}" target="_blank" rel="noopener">${t("wa")}</a>`:""}</div></section>`:""}`;
 document.title=(lang?"Booking · ":"बुकिंग · ")+D.f;
 $("icsBtn").onclick=()=>{const b=new Blob([ics()],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="wedding-booking.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}}
