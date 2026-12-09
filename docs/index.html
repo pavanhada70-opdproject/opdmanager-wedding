@@ -217,6 +217,14 @@ textarea{min-height:120px}
 <section class="view" id="v-needs"><div class="wrap">
   <h2 data-t="needs">सामान की ज़रूरत</h2>
   <p class="note" data-t="needsHelp">जो सामान चाहिए, बोलकर या लिखकर जोड़ें। ऐप सही विक्रेता चुन लेगा। फिर एक बटन से उस विक्रेता को व्हाट्सऐप पर पूरी सूची चली जाएगी।</p>
+  <div class="card" id="upCard">
+    <h2 style="font-size:20px" data-t="upT"></h2><p class="note" data-t="upHelp"></p>
+    <label class="btn alt" style="cursor:pointer;width:100%;margin-top:8px" id="upPhotoBtn"><span id="upPhotoL" data-t="upPhoto"></span><input type="file" id="upFile" accept="image/*" hidden></label>
+    <label for="upText" data-t="upTextL"></label><textarea id="upText" rows="4" placeholder="चीनी 50 किलो&#10;कढ़ाई 4&#10;कुर्सियां 100"></textarea>
+    <div class="row"><div class="grow"><label for="upFn" data-t="forFn"></label><select id="upFn"></select></div><div class="grow"><label for="upTo" data-t="deliverTo"></label><input id="upTo" list="tolist"></div></div>
+    <label for="upFrom" data-t="upFrom"></label><input id="upFrom" placeholder="हलवाई / Halwai">
+    <p class="row" style="margin-top:12px"><button type="button" class="btn" id="upGo" data-t="upGo"></button></p>
+  </div>
   <form class="card" id="nform">
     <label for="nItem" data-t="item">क्या चाहिए*</label>
     <div class="field"><input id="nItem" required data-tp="itemPh"><button type="button" class="mic" data-mic="nItem" aria-label="voice">🎤</button></div>
@@ -363,12 +371,17 @@ textarea{min-height:120px}
 </form></dialog>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastU" hidden></button></div>
 
+<dialog id="upDlg"><form method="dialog" style="padding:18px">
+  <h2 style="font-size:22px" data-t="upRevT"></h2><p class="note" data-t="upRevH"></p>
+  <div id="upList"></div>
+  <p class="row" style="margin-top:12px"><button type="button" class="btn grow" id="upAdd"></button><button class="btn alt" value="cancel" data-t="cancel"></button></p>
+</form></dialog>
 <dialog id="vdlg"><form id="vform" method="dialog">
   <h2 id="vdT" style="font-size:26px"></h2>
   <label for="vCat" data-t="category">श्रेणी*</label><select id="vCat"></select>
   <label for="vName" data-t="vname">विक्रेता का नाम*</label>
   <div class="field"><input id="vName"><button type="button" class="mic" data-mic="vName" aria-label="voice">🎤</button></div>
-  <label for="vPhone" data-t="phone">फ़ोन</label><input id="vPhone" type="tel" inputmode="tel">
+  <div class="row"><div class="grow"><label for="vPhone" data-t="phone">फ़ोन</label><input id="vPhone" type="tel" inputmode="tel"></div><div class="grow"><label for="vPhone2" data-t="phone2">दूसरा नंबर</label><input id="vPhone2" type="tel" inputmode="tel"></div></div>
   <details id="vAlsoD" style="margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:8px 12px"><summary style="font-weight:700;cursor:pointer"><span data-t="alsoP">यह और क्या-क्या देता है?</span> <span id="vAlsoN" class="tag"></span></summary><p class="note" data-t="alsoHelp" style="margin:6px 0"></p><div class="chips" id="vAlso"></div></details>
   <label for="vInc" data-t="incharge">ज़िम्मेदार</label><select id="vInc"></select>
   <label data-t="status">स्थिति</label><div class="chips" id="vStat"></div>
@@ -448,7 +461,13 @@ stay:["ठहरना और स्टेशन से लाना","Guest sta
 stayHelp:["मेहमान जोड़ते समय \"कमरा चाहिए\" और \"स्टेशन से लाना है\" चुनें, वे यहां आने की तारीख के क्रम में दिखेंगे।","When adding a guest, choose \"Needs a room\" or \"Needs pickup\" and they appear here by arrival date."],roomPeople:["कमरे में ठहरने वाले लोग","People needing rooms"],pickups:["पिकअप","Pickups"],pickBy:["कौन लाएगा","Pickup by"],room:["कमरा","Room"],
 shagun:["शगुन और उपहार रजिस्टर","Shagun and gift register"],shshort:["शगुन","Shagun"],giver:["किसने दिया*","Given by*"],amount:["रकम (₹)","Amount (₹)"],gift:["उपहार","Gift"],shTotal:["कुल शगुन","Total shagun"],entries:["एंट्री","Entries"],
 expense:["रोज़ का खर्च","Daily expenses"],exshort:["खर्च","Expenses"],exWhat:["किस पर खर्च*","Spent on*"],exCat:["किस तरह का","Type"],exTotal:["कुल खर्च","Total spent"],exToday:["आज का खर्च","Spent today"],byWho:["किसने किया","Paid by"],spent:["नकद खर्च","Cash spent"],
-needs:["सामान की ज़रूरत","Items needed"],nshort:["सामान","Needs"],needsHelp:["जो सामान चाहिए, बोलकर या लिखकर जोड़ें। ऐप सही विक्रेता चुन लेगा। फिर एक बटन से उस विक्रेता को व्हाट्सऐप पर पूरी सूची चली जाएगी।","Speak or type what you need. The app picks the right vendor, and one button sends that vendor the whole list on WhatsApp."],
+needs:["सामान की ज़रूरत","Items needed"],phone2:["दूसरा नंबर","Alternate number"],
+upT:["📋 सामान की सूची डालें","📋 Add a list of items"],upHelp:["हलवाई या किसी की दी हुई सूची की फोटो लें या यहाँ लिख दें। ऐप हर सामान को सही दुकान (टेंट, किराना, सब्ज़ी...) में बांट देगा।","Photo or type a list (e.g. from the halwai). The app sorts each item to the right shop: tent, kirana, vegetables and so on."],
+upPhoto:["📷 सूची की फोटो","📷 Photo of the list"],upTextL:["या यहाँ लिखें (हर लाइन में एक सामान)","Or type it here (one item per line)"],upFrom:["सूची किसने दी","List given by"],upGo:["सूची बांटें","Sort the list"],
+upWait:["⏳ सूची पढ़ रहे हैं…","⏳ Reading the list…"],upRevT:["सूची जांच लें","Check the list"],upRevH:["हर सामान की दुकान सही है? बदलनी हो तो चुनें। फिर जोड़ें।","Is each item's shop right? Change it if needed, then add."],upAdd:["सारा सामान जोड़ें","Add all items"],upNone:["सूची में कोई सामान नहीं मिला","No items found in the list"],
+got:["मिल गया","Received"],notGot:["मिला?","Received?"],gotOf:["मिल गया","received"],sendOther:["📤 किसी और को भेजें","📤 Send to someone else"],remindV:["⏰ याद दिलाएं","⏰ Remind"],
+remindMsg:["नमस्ते {v} जी 🙏\nयाद दिला रहे हैं, यह सामान अभी तक नहीं पहुंचा है:\n{list}\nकृपया जल्दी भिजवा दें। धन्यवाद 🙏","Namaste {v} ji 🙏\nReminder: these items have not arrived yet:\n{list}\nPlease send them soon. Thank you 🙏"],
+fromL:["सूची","List"],remindedOn:["याद दिलाया","Reminded"],nshort:["सामान","Needs"],needsHelp:["जो सामान चाहिए, बोलकर या लिखकर जोड़ें। ऐप सही विक्रेता चुन लेगा। फिर एक बटन से उस विक्रेता को व्हाट्सऐप पर पूरी सूची चली जाएगी।","Speak or type what you need. The app picks the right vendor, and one button sends that vendor the whole list on WhatsApp."],
 item:["क्या चाहिए*","What is needed*"],itemPh:["जैसे: चीनी, गेंदे के फूल, कुर्सियां","e.g. sugar, marigold, chairs"],qty:["कितना","How much"],qtyPh:["जैसे: 20 किलो","e.g. 20 kg"],forFn:["किस कार्यक्रम के लिए","For which function"],any:["कोई भी","Any"],sendTo:["किस विक्रेता को भेजें","Send to which vendor"],deliverTo:["कहाँ पहुंचाना है","Deliver to"],
 pending:["भेजना है","To send"],sentV:["भेजा","Sent"],delivered:["पहुंच गया","Delivered"],sendAll:["व्हाट्सऐप पर भेजें","Send on WhatsApp"],addNum:["नंबर जोड़ें","Add number"],noNum:["नंबर नहीं है","No number saved"],nums:["नंबर सेव","Numbers saved"],pendingItems:["भेजना बाकी","Items to send"],
 
@@ -609,7 +628,7 @@ function renderVendors(){const V=VL(),paid=V.reduce((a,v)=>a+ +v.paid,0),tot=V.r
 $("vstats").innerHTML=stat(`${V.filter(v=>v.st>=2).length}/${V.length}`,t("sVend"))+stat(rs(tot),L()?"Total agreed":"कुल तय रकम")+stat(rs(paid),t("sPaid"))+stat(rs(tot-paid),t("sBal"))+stat(`${V.filter(v=>v.st>=1&&String(v.phone||"").replace(/\D/g,"")).length}/${V.filter(v=>v.st>=1).length}`,t("nums"));
 $("vFilter").innerHTML=[["all",t("all")],...VS.map((s,i)=>[String(i),pick(s)])].map(([k,l])=>`<button class="chip" data-vf="${k}" aria-pressed="${vf===k}">${esc(l)}</button>`).join("");
 const list=V.filter(v=>vf==="all"||v.st==vf).sort((a,b)=>b.st>=2!==a.st>=2?(b.st>=2)-(a.st>=2):catOf(a.cat)[3]-catOf(b.cat)[3]);
-$("vlist").innerHTML=list.map(v=>{const c=catOf(v.cat),ph=String(v.phone||"").replace(/\D/g,"");const fns=vFns(v);return`<div class="item"><div class="who"><b>${esc(vLabel(v))}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}${fns.length?`<br>📅 ${fns.map(fname).map(esc).join(", ")}`:""}</small></div>
+$("vlist").innerHTML=list.map(v=>{const c=catOf(v.cat),ph=String(v.phone||v.phone2||"").replace(/\D/g,""),ph2=v.phone&&v.phone2?String(v.phone2).replace(/\D/g,""):"";const fns=vFns(v);return`<div class="item"><div class="who"><b>${esc(vLabel(v))}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}${ph2?` / <a href="tel:${ph2}">${esc(ph2)}</a>`:""}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}${fns.length?`<br>📅 ${fns.map(fname).map(esc).join(", ")}`:""}</small></div>
 ${v.total?`<div class="num"><small>${t("due")}</small><br><b>${rs(v.total-v.paid)}</b></div>`:""}
 <button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button>${v.st>=2&&fns.length?`<a class="btn wa" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bookLink(v))}" target="_blank" rel="noopener" data-vbook="${v.id}" title="${v.bk?t("bookSent")+" "+esc(v.bk):""}">${v.bk?"✓ ":""}${t("bookMsg")}</a>`:""}${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}</div>`}).join("")}
 
@@ -645,20 +664,26 @@ return"https://wedding.opdmanager.in/v.html#d="+btoa(bin).replace(/\+/g,"-").rep
 function bookLink(v){const fns=vFns(v),me=S.family.find(m=>m.id==S.me)||{};
 const dates=fns.map(k=>{const f=FN.find(x=>x.k===k);return f.d+" "+(L()?"March":"मार्च")+" ("+fname(k)+")"}).join(", ")||"—";
 const msg=(S.tpl.book||BOOK)[L()].replaceAll("{vendor}",v.name||vLabel(v)).replaceAll("{family}",famName()).replaceAll("{work}",vLabel(v)).replaceAll("{dates}",dates).replaceAll("{link}",vPage(v)).replaceAll("{sender}",me.name||"");
-const ph=String(v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(msg)}`}
+const ph=String(v.phone||v.phone2||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(msg)}`}
 function renderNeeds(){const cn=L()?2:1;
 const fv=$("nFn").value;$("nFn").innerHTML=`<option value="">${t("any")}</option>`+FN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");$("nFn").value=fv;
 const vv=$("nVen").value;$("nVen").innerHTML=CAT.map(c=>{const v=vendorFor(c[0]);return`<option value="${c[0]}">${esc(c[cn])}${v&&v.name?" · "+esc(v.name):""}</option>`}).join("");$("nVen").value=vv||"kirana";
 $("nItem").placeholder=t("itemPh");$("nQty").placeholder=t("qtyPh");
 $("tolist").innerHTML=[...new Set([...S.needs.map(n=>n.to),...FN.map(f=>pick(f.venue))])].map(x=>`<option value="${esc(x)}">`).join("");
 const grp={};S.needs.forEach(n=>{const k=nKey(n);(grp[k]=grp[k]||{k,cat:n.cat,items:[]}).items.push(n)});const NS=[t("pending"),t("sentV"),t("delivered")];
-$("nlist").innerHTML=Object.values(grp).map(g=>{const cat=g.cat,c=catOf(cat),v=vFor(cat),items=g.items,pend=items.filter(n=>n.st===0);
-const ph=String(v&&v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;
-const msg=encodeURIComponent((L()?`Namaste ${v&&v.name||""} ji,\nPlease send these items for the wedding:\n`:`नमस्ते ${v&&v.name||""} जी,\nशादी के लिए यह सामान भेजें:\n`)+pend.map((n,i)=>`${i+1}. ${n.item}${n.qty?" – "+n.qty:""}${n.fn?" ("+fname(n.fn)+")":""} → ${n.to||"-"}`).join("\n")+(L()?"\nThank you 🙏":"\nधन्यवाद 🙏"));
-return`<div class="card"><div class="row"><div class="grow"><b style="font-size:19px">${esc(v?vLabel(v):c[cn])}</b><br><small>${esc(v&&v.name||"—")} · ${ph?esc(ph):`<span class="warn">${t("noNum")}</span>`}</small></div>
-${ph?"":`<button class="tag t0" data-vedit="${v?v.id:""}">${t("addNum")}</button>`}
-${pend.length?`<a class="btn wa" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener" data-nsend="${esc(g.k)}">${t("sendAll")} (${pend.length})</a>`:""}</div>
-${items.map(n=>`<div class="item"><div class="who"><b>${esc(n.item)}${n.qty?` <small>· ${esc(n.qty)}</small>`:""}</b><small>${n.fn?esc(fname(n.fn))+" · ":""}${t("deliverTo")}: ${esc(n.to||"—")}</small></div><button class="tag t${[0,1,3][n.st]}" data-nst="${n.id}">${esc(NS[n.st])}</button><button class="tag" data-ndel="${n.id}" aria-label="${t("remove")}">✕</button></div>`).join("")}</div>`}).join("")}
+const upf=$("upFn").value;$("upFn").innerHTML=`<option value="">${t("any")}</option>`+FN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");$("upFn").value=upf;
+const line=(n,i)=>`${i+1}. ${n.item}${n.qty?" – "+n.qty:""}${n.fn?" ("+fname(n.fn)+")":""} → ${n.to||"-"}`;
+$("nlist").innerHTML=Object.values(grp).map(g=>{const cat=g.cat,c=catOf(cat),v=vFor(cat),items=[...g.items].sort((a,b)=>(a.st===2)-(b.st===2)),pend=items.filter(n=>n.st===0),open=items.filter(n=>n.st!==2),wait=items.filter(n=>n.st===1),gotN=items.length-open.length;
+const ph=String(v&&(v.phone||v.phone2)||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph,vn=v&&v.name||"";
+const msg=encodeURIComponent((L()?`Namaste ${vn} ji,\nPlease send these items for the wedding:\n`:`नमस्ते ${vn} जी,\nशादी के लिए यह सामान भेजें:\n`)+pend.map(line).join("\n")+(L()?"\nThank you 🙏":"\nधन्यवाद 🙏"));
+const omsg=encodeURIComponent((L()?`Items needed for the wedding (${c[cn]}):\n`:`शादी के लिए यह सामान चाहिए (${c[cn]}):\n`)+open.map(line).join("\n"));
+const rmsg=encodeURIComponent(t("remindMsg").replaceAll("{v}",vn).replace("{list}",wait.map(line).join("\n")));
+return`<div class="card"><div class="row"><div class="grow"><b style="font-size:19px">${esc(v?vLabel(v):c[cn])}</b> <span class="tag ${gotN===items.length?"t3":""}">${gotN}/${items.length} ${t("gotOf")}</span><br><small>${esc(vn||"—")} · ${ph?esc(ph):`<span class="warn">${t("noNum")}</span>`}</small></div>
+${ph?"":`<button class="tag t0" data-vedit="${v?v.id:""}">${t("addNum")}</button>`}</div>
+<div class="row" style="margin:8px 0">${pend.length?`<a class="btn wa" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener" data-nsend="${esc(g.k)}">${t("sendAll")} (${pend.length})</a>`:""}
+${wait.length?`<a class="btn alt" href="https://wa.me/${num}?text=${rmsg}" target="_blank" rel="noopener" data-nrem="${esc(g.k)}">${t("remindV")} (${wait.length})</a>`:""}
+${open.length?`<a class="btn alt" href="https://wa.me/?text=${omsg}" target="_blank" rel="noopener" data-nsend="${esc(g.k)}">${t("sendOther")}</a>`:""}</div>
+${items.map(n=>`<div class="item" style="${n.st===2?"opacity:.55":""}"><button class="tag ${n.st===2?"t3":""}" data-ngot="${n.id}" style="min-width:5.5em">${n.st===2?"✅ "+t("got"):"☐ "+t("notGot")}</button><div class="who"><b style="${n.st===2?"text-decoration:line-through":""}">${esc(n.item)}${n.qty?` <small>· ${esc(n.qty)}</small>`:""}</b><small>${n.fn?esc(fname(n.fn))+" · ":""}${t("deliverTo")}: ${esc(n.to||"—")}${n.src?" · "+t("fromL")+": "+esc(n.src):""}${n.st===1?" · "+esc(NS[1]):""}${n.rem?" · ⏰ "+t("remindedOn")+" "+esc(n.rem):""}</small></div><button class="tag" data-ndel="${n.id}" aria-label="${t("remove")}">✕</button></div>`).join("")}</div>`}).join("")}
 function dueOf(sl,k){const f=FN.find(x=>x.k===sl.fn);if(k==="confirm")return new Date(2027,2,f.d-7,10,0);if(k==="before")return new Date(2027,2,f.d-1,18,0);const m=mins(sl.time)-120;return new Date(2027,2,f.d,Math.floor(m/60),m%60)}
 const fmtD=d=>d.getDate()+" "+(L()?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]:["जन","फ़र","मार्च","अप्रै","मई","जून","जुला","अग","सित","अक्टू","नव","दिस"])[d.getMonth()];
 const fmtT=s=>{const m=mins(s),h=Math.floor(m/60);return L()?`${(h+11)%12+1}:${String(m%60).padStart(2,"0")} ${h<12?"AM":"PM"}`:`${h<12?"सुबह":h<16?"दोपहर":h<19?"शाम":"रात"} ${(h+11)%12+1}:${String(m%60).padStart(2,"0")}`};
@@ -666,7 +691,7 @@ const cl=k=>{const c=catOf(k);return L()?c[2]:c[1]};
 function remMsg(sls,k){sls=[].concat(sls);const sl=sls[0],f=FN.find(x=>x.k===sl.fn),v=vFor(sl.cat)||{},uq=a=>[...new Set(a.filter(Boolean))];
 const work=uq(sls.map(x=>x.note||cl(x.cat))).join(", "),tm=sls.length>1?uq(sls.map(x=>fmtT(x.time)+" ("+(x.note||cl(x.cat))+")")).join(", "):fmtT(sl.time);
 return S.tpl[k][L()].replaceAll("{vendor}",v.name||uq(sls.map(x=>cl(x.cat))).join(" + ")).replaceAll("{work}",work).replaceAll("{function}",fname(f.k)).replaceAll("{date}",fmtD(new Date(2027,2,f.d))+" 2027").replaceAll("{time}",tm).replaceAll("{place}",uq(sls.map(x=>x.place)).join(" / ")||"—")}
-function waLink(sls,k){const v=vFor([].concat(sls)[0].cat)||{},ph=String(v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(remMsg(sls,k))}`}
+function waLink(sls,k){const v=vFor([].concat(sls)[0].cat)||{},ph=String(v.phone||v.phone2||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(remMsg(sls,k))}`}
 function upcoming(){const g={};S.slots.forEach(sl=>TK.forEach(k=>{if(sl.sent[k])return;const v=vFor(sl.cat),key=(v?"v"+v.id:"c"+sl.cat)+"|"+sl.fn+"|"+k;(g[key]=g[key]||{sls:[],k}).sls.push(sl)}));
 return Object.values(g).map(r=>{r.sls.sort((a,b)=>mins(a.time)-mins(b.time));r.sl=r.sls[0];r.d=dueOf(r.sl,r.k);return r}).sort((a,b)=>a.d-b.d)}
 function remRow(r){const v=vFor(r.sl.cat),late=r.d<new Date(),lab=[...new Set(r.sls.map(x=>cl(x.cat)))].join(" + ");return`<div class="item"><div class="who"><b>${esc(lab)}${v&&v.name?" ("+esc(v.name)+")":""} · ${esc(fname(r.sl.fn))}</b><small>${esc(t("k_"+r.k))} · ${late?`<span class="warn">${t("overdue")}</span>`:`${t("dueOn")} ${fmtD(r.d)}`}</small></div>
@@ -715,6 +740,8 @@ else if(d.gfn){gFn.has(d.gfn)?gFn.delete(d.gfn):gFn.add(d.gfn);renderGuests()}
 else if(d.gst){const g=S.guests.find(x=>x.id==d.gst);g.st=(g.st+1)%4;save();renderGuests();renderHome()}
 else if(d.wa){const g=S.guests.find(x=>x.id==d.wa);if(g.st===0){g.st=1;save();setTimeout(()=>{renderGuests();renderHome()},300)}}
 else if(d.gdel){const i=S.guests.findIndex(x=>x.id==d.gdel),g=S.guests[i];S.guests.splice(i,1);save();render();toast(t("deleted")+": "+g.name,()=>{S.guests.splice(i,0,g);save();render()})}
+else if(d.ngot){const n=S.needs.find(x=>x.id==d.ngot);n.st=n.st===2?1:2;save();renderNeeds();renderHome()}
+else if(d.nrem){S.needs.forEach(n=>{if(nKey(n)===d.nrem&&n.st===1)n.rem=isoToday()});save();setTimeout(renderNeeds,300)}
 else if(d.nst){const n=S.needs.find(x=>x.id==d.nst);n.st=(n.st+1)%3;save();renderNeeds();renderHome()}
 else if(d.nsend){S.needs.forEach(n=>{if(nKey(n)===d.nsend&&n.st===0)n.st=1});save();setTimeout(()=>{renderNeeds();renderHome()},300)}
 else if(d.ndel){const i=S.needs.findIndex(x=>x.id==d.ndel),n=S.needs[i];S.needs.splice(i,1);save();renderNeeds();toast(t("deleted")+": "+n.item,()=>{S.needs.splice(i,0,n);save();renderNeeds()})}
@@ -760,9 +787,9 @@ let curV,vSt=0,vAlso=new Set();
 const drawAlso=()=>{const m=$("vCat").value;$("vAlso").innerHTML=CAT.filter(c=>c[0]!==m).map(c=>`<button type="button" class="chip" data-valso="${c[0]}" aria-pressed="${vAlso.has(c[0])}">${vAlso.has(c[0])?"✓ ":""}${esc(L()?c[2]:c[1])}</button>`).join("");$("vAlsoN").textContent=[...vAlso].filter(k=>k!==m).length||""}
 const drawVSt=()=>{$("vStat").innerHTML=VS.map((s,i)=>`<button type="button" class="chip" data-vst="${i}" aria-pressed="${i===vSt}">${esc(pick(s))}</button>`).join("");$("vDue").textContent=t("due")+": "+rs((+$("vTotal").value||0)-(+$("vPaid").value||0))};
 function openV(v){curV=v;$("vdT").textContent=v?t("editV"):t("addVendor");$("vCat").innerHTML=CAT.map(c=>`<option value="${c[0]}">${esc(L()?c[2]:c[1])}</option>`).join("");
-$("vCat").value=v?v.cat:"halwai";$("vName").value=v?v.name:"";$("vPhone").value=v?v.phone:"";$("vTotal").value=v&&v.total?v.total:"";$("vPaid").value=v&&v.paid?v.paid:"";vSt=v?v.st:0;$("vInc").innerHTML=`<option value="0">${t("nobody")}</option>`+S.family.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");$("vInc").value=v&&v.inc?v.inc:0;vAlso=new Set(v&&v.also||[]);drawAlso();$("vAlsoD").open=vAlso.size>0;drawVSt();$("vdlg").showModal()}
+$("vCat").value=v?v.cat:"halwai";$("vName").value=v?v.name:"";$("vPhone").value=v?v.phone:"";$("vPhone2").value=v&&v.phone2||"";$("vTotal").value=v&&v.total?v.total:"";$("vPaid").value=v&&v.paid?v.paid:"";vSt=v?v.st:0;$("vInc").innerHTML=`<option value="0">${t("nobody")}</option>`+S.family.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");$("vInc").value=v&&v.inc?v.inc:0;vAlso=new Set(v&&v.also||[]);drawAlso();$("vAlsoD").open=vAlso.size>0;drawVSt();$("vdlg").showModal()}
 $("vTotal").oninput=$("vPaid").oninput=drawVSt;$("vCat").onchange=drawAlso;$("addV").onclick=()=>openV(null);
-$("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("vCat").value,name:$("vName").value.trim(),phone:$("vPhone").value.trim(),st:vSt,total:+$("vTotal").value||0,paid:+$("vPaid").value||0,inc:+$("vInc").value||0,also:[...vAlso].filter(k=>k!==$("vCat").value)};
+$("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("vCat").value,name:$("vName").value.trim(),phone:$("vPhone").value.trim(),phone2:$("vPhone2").value.trim(),st:vSt,total:+$("vTotal").value||0,paid:+$("vPaid").value||0,inc:+$("vInc").value||0,also:[...vAlso].filter(k=>k!==$("vCat").value)};
 if(curV)Object.assign(curV,o);else S.vendors.push({id:Date.now(),...o});save();render();toast(t("saved"))};
 
 let rec;
@@ -825,6 +852,25 @@ $("invWa").onclick=e=>{if(!share||!share.famPass){e.preventDefault();$("invErr")
 document.addEventListener("click",async e=>{const b=e.target.closest("button,a");if(!b)return;
  if(b.id==="logoutBtn")logout();else if(b.id==="invOpen"||b.id==="invHome")openInv();else if(b.dataset.perm){const[k,sc]=b.dataset.perm.split("|");togglePerm(k,sc)}
  else if(b.id==="hpSave"){const r=await call("adminpass",{old:$("hpOld").value,pass:$("hpNew").value});if(!r.ok)return $("hpErr").textContent=lErr(r.j);localStorage.setItem("wm_tok",r.j.token);$("hpOld").value=$("hpNew").value="";toast(t("saved"))}});
+/* needed-items list upload (halwai's list etc.): photo or text -> sorted by shop -> review -> needs */
+let upItems=[];
+async function shrinkImg(file){const url=URL.createObjectURL(file);const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+const m=1800,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL("image/jpeg",0.82).split(",")[1]}
+const localParse=txt=>txt.split(/\n|,|;/).map(l=>l.replace(/^\s*[\d०-९]+[.)]\s*/,"").trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[\s:–-]+([\d०-९.\/]+\s*[^\d०-९\s]*\.?\s*[^\d०-९\s]*)$/);return{item:(m?m[1]:l).trim(),qty:m?m[2].trim():"",cat:guessCat(l)}});
+async function runUp(body,fallbackText){$("upGo").disabled=true;const lbl=$("upGo").textContent;$("upGo").textContent=t("upWait");$("upPhotoL").textContent=t("upWait");
+try{const r=await call("listscan",{...body,cats:CAT.map(c=>[c[0],c[2]])});
+ if(r.ok)upItems=r.j.items||[];else if(fallbackText)upItems=localParse(fallbackText);else{toast(lErr(r.j));return}
+ if(!upItems.length){toast(t("upNone"));return}drawUp();$("upAdd").textContent=t("upAdd")+" ("+upItems.length+")";$("upDlg").showModal()}
+finally{$("upGo").disabled=false;$("upGo").textContent=lbl;$("upPhotoL").textContent=t("upPhoto")}}
+function drawUp(){const cn=L()?2:1;$("upList").innerHTML=upItems.map((x,i)=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line);gap:6px"><input data-ui="${i}|item" value="${esc(x.item)}" style="flex:2 1 120px"><input data-ui="${i}|qty" value="${esc(x.qty)}" style="flex:1 1 70px"><select data-ui="${i}|cat" style="flex:2 1 120px">${CAT.map(c=>`<option value="${c[0]}" ${c[0]===x.cat?"selected":""}>${esc(c[cn])}</option>`).join("")}</select><button type="button" class="tag" data-urm="${i}">✕</button></div>`).join("")}
+$("upList").addEventListener("input",e=>{const k=e.target.dataset.ui;if(!k)return;const[i,f]=k.split("|");upItems[+i][f]=e.target.value});
+$("upList").addEventListener("change",e=>{const k=e.target.dataset.ui;if(!k)return;const[i,f]=k.split("|");upItems[+i][f]=e.target.value});
+$("upList").addEventListener("click",e=>{const b=e.target.closest("[data-urm]");if(!b)return;upItems.splice(+b.dataset.urm,1);drawUp();$("upAdd").textContent=t("upAdd")+" ("+upItems.length+")"});
+$("upFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await runUp({image:await shrinkImg(f)})}catch(err){toast(t("offline"))}};
+$("upGo").onclick=()=>{const txt=$("upText").value.trim();if(!txt){$("upText").focus();return}runUp({text:txt},txt)};
+$("upAdd").onclick=()=>{const fn=$("upFn").value,to=$("upTo").value.trim(),src=$("upFrom").value.trim(),base=Date.now();
+ upItems.filter(x=>String(x.item).trim()).forEach((x,i)=>S.needs.push({id:base+i,item:String(x.item).trim(),qty:String(x.qty||"").trim(),fn,cat:x.cat,to,st:0,src}));
+ save();$("upDlg").close();$("upText").value="";renderNeeds();renderHome();toast(t("saved")+" ("+upItems.length+")")};
 /* profile drawer, share-the-app, gentle reminder every 3 days */
 function shareText(txt){if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener")}
 function openPf(){const m=mem(S.me)||{},w=S.wd||{},h=isHead(),dis=h?"":"disabled";

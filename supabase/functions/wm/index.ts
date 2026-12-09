@@ -92,6 +92,26 @@ async function familyOf(wid: string) {
   return (data ?? []).map((r) => { try { return JSON.parse(r.data); } catch { return null; } }).filter(Boolean);
 }
 
+// Gemini helper (key in Supabase secret GEMINI_API_KEY). Returns model text, or an error code.
+async function gemini(parts: unknown[]): Promise<{ text?: string; error?: string }> {
+  const key = Deno.env.get("GEMINI_API_KEY");
+  if (!key) return { error: "nokey" };
+  const models = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash"];
+  for (const m of models) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.1 } }),
+    });
+    if ([400, 403, 404, 429].includes(r.status) && m !== models[models.length - 1]) { console.error("gemini skip", m, r.status, (await r.text()).slice(0, 200)); continue; }
+    if (r.status === 429) return { error: "busy" };
+    if (!r.ok) { console.error("gemini", m, r.status, (await r.text()).slice(0, 300)); return { error: "ai" }; }
+    const j = await r.json();
+    return { text: j?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "" };
+  }
+  return { error: "ai" };
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin") ?? "";
   const headers: Record<string, string> = {
@@ -195,6 +215,30 @@ Deno.serve(async (req) => {
       const { data, error } = await db.rpc("wm_push", { rows, who, w: s.w.id });
       if (error) throw error;
       return out({ ok: 1, saved: data });
+    }
+
+    if (action === "listscan") {
+      // Read a needed-items list (photo or typed text), e.g. from the halwai, and sort each item to a vendor category.
+      const cats = (Array.isArray(body.cats) ? body.cats : []).slice(0, 60).map((c: unknown[]) => [String(c?.[0] ?? "").slice(0, 20), String(c?.[1] ?? "").slice(0, 60)]);
+      const keys = new Set(cats.map((c: string[]) => c[0]));
+      const img = String(body.image ?? ""), txt = str(body.text, 8000);
+      if ((!img && !txt) || img.length > 7_000_000) return out({ error: "image" }, 400);
+      const prompt = `This is a list of items needed for an Indian wedding (often written by the halwai/caterer for the tent house and the kirana shop), in Hindi and/or English, maybe handwritten.
+Extract every item. Return ONLY a JSON array of objects {"item": item name as written, "qty": quantity with unit as written or "", "cat": vendor key}.
+"cat" must be one of these keys: ${cats.map((c: string[]) => c[0] + " = " + c[1]).join("; ")}.
+Pick the shop that would supply the item: groceries, spices, oil, ghee, sugar, flour, dal, rice, dry fruits -> kirana; vegetables and fruits -> sabzi; milk, curd, paneer, mawa -> dairy; cooking setup like bhatti, big utensils (kadhai, bhagona), gas burners, tables, chairs, tent, durrie, lights for kitchen -> tent; flowers -> florist; disposable plates, glasses -> kirana unless another key fits better.
+Read Devanagari digits correctly. Keep item names in the script written. Do not invent items.`;
+      const parts: unknown[] = [{ text: prompt }];
+      if (img) parts.push({ inline_data: { mime_type: "image/jpeg", data: img } });
+      else parts.push({ text: "LIST:\n" + txt });
+      const g = await gemini(parts);
+      if (g.error) return out({ error: g.error }, g.error === "busy" ? 429 : g.error === "nokey" ? 503 : 502);
+      let items: unknown;
+      try { items = JSON.parse(String(g.text).replace(/^```(json)?|```$/g, "").trim()); } catch { return out({ ok: 1, items: [] }); }
+      const arr = (Array.isArray(items) ? items : []).slice(0, 200).map((x: Record<string, unknown>) => ({
+        item: str(x.item, 80), qty: str(x.qty, 40), cat: keys.has(String(x.cat)) ? String(x.cat) : "kirana",
+      })).filter((x) => x.item);
+      return out({ ok: 1, items: arr });
     }
 
     // Head-only actions
