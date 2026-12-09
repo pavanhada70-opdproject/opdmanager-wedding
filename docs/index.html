@@ -640,7 +640,6 @@ render();
 pull(true).then(ok=>{if(ok&&!mem(S.me))afterLogin()});
 setInterval(()=>{if(!document.hidden){push();pull()}},12000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
-}
 /* Help assistant: speak or type what you need; keywords (Hindi, Hinglish, English) open the right screen. */
 (function(){
 const A=[
@@ -699,6 +698,7 @@ $("askDlg").addEventListener("close",()=>{if(arec)try{arec.stop()}catch(e){}});
 texts();const _render=render;render=function(){_render.apply(this,arguments);texts()};
 window.__askMatch=match;
 })();
+}
 </script>
 <button id="askBtn" class="askfab" type="button" aria-label="मदद / Help">🙋<span id="askLbl">मदद</span></button>
 <dialog id="askDlg"><form id="askForm" method="dialog">
