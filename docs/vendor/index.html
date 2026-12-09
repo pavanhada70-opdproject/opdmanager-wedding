@@ -144,6 +144,7 @@ dialog form{padding:18px}
   <button class="btn full" style="margin-top:12px" type="button" id="pPass"></button>
   <p class="err" id="pErr"></p>
   <div class="row" style="margin-top:16px"><button class="btn grow" value="close" id="pClose"></button><button class="btn" type="button" id="logout" style="color:var(--red)"></button></div>
+  <details style="margin-top:18px"><summary class="note" style="cursor:pointer" data-t="delAcc"></summary><p class="note" data-t="delAccH"></p><label for="pDelPass" data-t="pass"></label><input id="pDelPass" type="password" autocomplete="current-password"><button class="btn full" type="button" id="pDel" style="margin-top:10px;color:var(--red)"></button></details>
 </form></dialog>
 
 <script>
@@ -178,7 +179,7 @@ clash:["⚠️ इस तारीख को पहले से बुकिं
 profile:["मेरी प्रोफ़ाइल","My profile"],chPass:["पासवर्ड बदलें","Change password"],
 impT:["शादी की बुकिंग जोड़ें","Add the wedding booking"],impS:["लॉग इन करने या खाता बनाने के बाद यह बुकिंग अपने आप आपकी डायरी में आ जाएगी:","After you log in or sign up, this booking is added to your diary automatically:"],
 impQ:["क्या यह बुकिंग अपनी डायरी में जोड़ें?","Add this booking to your diary?"],impYes:["हाँ, जोड़ें","Yes, add"],impNo:["नहीं","No"],impDone:["बुकिंग जुड़ गई","Booking added"],
-sureDel:["पक्का हटाना है? दोबारा दबाएं।","Sure? Tap delete again."]};
+delAcc:["खाता हमेशा के लिए हटाएं","Delete my account"],delAccH:["आपका खाता और सारी बुकिंग हमेशा के लिए मिट जाएंगी। यह वापस नहीं होगा।","Your account and all bookings will be erased for good. This cannot be undone."],sureDel:["पक्का हटाना है? दोबारा दबाएं।","Sure? Tap delete again."]};
 const CATS=[["halwai","हलवाई / केटरर","Halwai / caterer"],["dj","डीजे / साउंड","DJ / sound"],["tent","टेंट हाउस","Tent house"],["photo","फोटोग्राफर / वीडियो","Photographer / video"],["decor","डेकोरेटर / फूल","Decorator / flowers"],["light","लाइट और जनरेटर","Light and generator"],["band","बैंड / ढोल","Band / dhol"],["ghodi","घोड़ी / बग्गी","Ghodi / baggi"],["venue","मैरिज गार्डन / हॉल","Marriage garden / hall"],["mehndi","मेहंदी","Mehndi"],["makeup","मेकअप","Makeup"],["pandit","पंडित जी","Pandit"],["transport","गाड़ी / बस","Transport"],["other","अन्य","Other"]];
 const EVS=[["शादी","Wedding"],["बारात","Barat"],["रिसेप्शन","Reception"],["मेहंदी","Mehndi"],["हल्दी","Haldi"],["माता पूजन","Matapujan"],["सगाई","Engagement"],["जन्मदिन","Birthday"],["पार्टी","Party"],["पूजा / कथा","Puja / katha"]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONH=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
@@ -206,7 +207,7 @@ $("feat").innerHTML=["f1","f2","f3","f4","f5"].map(k=>`<li>${esc(t(k))}</li>`).j
 $("impNote").hidden=!imp;if(imp)$("impNote").innerHTML=`<h2 style="font-size:18px">${t("impT")}</h2><p class="note">${t("impS")}</p><p style="margin:8px 0 0">${impDesc()}</p>`;
 $("hT").innerHTML=me?`${esc(me.biz)}<small>${t("app")}</small>`:esc(t("app"));
 $("addBtn").textContent=t("add");$("q").placeholder=t("search");$("icsAll").textContent=t("icsAll");
-$("bSave").textContent=t("save");$("bCancel").textContent=t("cancel");$("bDel").textContent=t("del");$("pSave").textContent=t("save");$("pPass").textContent=t("chPass");$("pClose").textContent=t("close");$("logout").textContent=t("logout");
+$("bSave").textContent=t("save");$("bCancel").textContent=t("cancel");$("bDel").textContent=t("del");$("pSave").textContent=t("save");$("pPass").textContent=t("chPass");$("pClose").textContent=t("close");$("logout").textContent=t("logout");$("pDel").textContent=t("delAcc");
 $("evList").innerHTML=EVS.map(e=>`<option value="${esc(e[lang])}">`).join("");document.title=t("app")}
 
 function show(){const inApp=!!(tok&&me);$("auth").hidden=inApp;$("app").hidden=!inApp;$("addBtn").hidden=!inApp;$("menuBtn").hidden=!inApp;paintStatic();if(inApp)render()}
@@ -276,6 +277,7 @@ $("menuBtn").onclick=()=>{$("pName").value=me.name;$("pBiz").value=me.biz;$("pCa
 $("pSave").onclick=async()=>{try{const d=await api("profile",{name:$("pName").value,biz:$("pBiz").value,cat:$("pCat").value,city:$("pCity").value});me=d.me;localStorage.vn_me=JSON.stringify(me);$("dM").close();show();toast(t("saved"))}catch(e){$("pErr").textContent=errMsg(e)}};
 $("pPass").onclick=async()=>{if($("pNew").value.length<6)return $("pErr").textContent=t("e_pass");try{const d=await api("password",{old:$("pOld").value,pass:$("pNew").value});tok=d.token;localStorage.vn_tok=tok;$("dM").close();toast(t("saved"))}catch(e){$("pErr").textContent=errMsg(e)}};
 $("logout").onclick=()=>{$("dM").close();logout()};
+$("pDel").onclick=async()=>{if(!$("pDelPass").value)return $("pErr").textContent=t("e_wrong");try{await api("delete",{pass:$("pDelPass").value});$("dM").close();logout()}catch(e){$("pErr").textContent=errMsg(e)}};
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
 if(d.tab){tab=d.tab;$("aErr").textContent="";paintStatic()}else if(d.f){filt=d.f;render()}else if(d.edit)openB(rows.find(r=>r.id===d.edit))

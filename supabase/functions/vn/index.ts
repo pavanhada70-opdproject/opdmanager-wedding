@@ -1,5 +1,5 @@
 // Vendor booking app API: open sign-up with mobile number + password + 4-digit reset PIN.
-// Actions: signup, login, reset, me, profile, password, list, save, del.
+// Actions: signup, login, reset, me, profile, password, delete (account), list, save, del.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
@@ -143,6 +143,12 @@ Deno.serve(async (req) => {
       const pv = u.pv + 1;
       await db.from("vn_users").update({ pass_hash: await hashPw(pass), pv }).eq("id", me.id);
       return out({ ok: 1, token: await token({ id: me.id, pv }) });
+    }
+    if (action === "delete") {
+      const { data: u } = await db.from("vn_users").select("pass_hash").eq("id", me.id).single();
+      if (!u || !(await checkPw(String(body.pass ?? ""), u.pass_hash))) { await pause(); return out({ error: "wrong" }, 401); }
+      await db.from("vn_users").delete().eq("id", me.id);
+      return out({ ok: 1 });
     }
     if (action === "list") {
       const { data, error } = await db.from("vn_bookings").select("id, data, updated_at").eq("uid", me.id).limit(MAX_BOOKINGS);
