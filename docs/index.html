@@ -89,6 +89,9 @@ dialog::backdrop{background:#0008}
 .view{display:none}.view.on{display:block}
 textarea{min-height:120px}
 @media(max-width:600px){.hero .in{grid-template-columns:1fr}.sched{grid-template-columns:1fr}.top h1{font-size:20px}}
+.askfab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:20px;min-height:52px;padding:0 18px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px #0005}
+.askfab span{font-size:17px;font-weight:600}
+.mic.on{background:var(--red);color:#fff}
 </style>
 </head>
 <body>
@@ -189,7 +192,7 @@ textarea{min-height:120px}
 
 <section class="view" id="v-schedule"><div class="wrap">
   <h2 data-t="schedule">कार्यक्रम सूची</h2>
-  <p class="note" data-t="restNote">8 मार्च को तैयारी का दिन माना है। अगर उस दिन कोई रस्म है तो बताएं।</p>
+  <p class="note" data-t="restNote">8 मार्च आराम का दिन है, उस दिन कोई कार्यक्रम नहीं।</p>
   <div class="card"><h2 style="font-size:24px" data-t="remT">विक्रेता रिमाइंडर</h2>
     <p class="note" data-t="remHelp">हर विक्रेता को कब, कहाँ पहुंचना है, यह नीचे हर कार्यक्रम में है। यहां वे संदेश हैं जो भेजने का समय आ गया है या आने वाला है। बटन दबाएं, संदेश व्हाट्सऐप में तैयार मिलेगा।</p>
     <div id="rlist"></div></div>
@@ -312,7 +315,7 @@ inviteMsg:["न्योता संदेश और कार्ड","Invite m
 cardSlot:["निमंत्रण कार्ड / वीडियो","Invitation card / video"],cardHelp:["आप जो कार्ड या वीडियो देंगे, वह यहां लगेगा। असली ऐप में \"भेजें\" दबाने पर फ़ोन का शेयर मेन्यू कार्ड के साथ खुलेगा।","Your card or video goes here. In the real app, Send opens the phone's share menu with the card attached."],
 send:["व्हाट्सऐप भेजें","Send on WhatsApp"],people:["लोग","people"],noPhone:["नंबर नहीं, संपर्क चुनें","No number, pick contact"],
 addVendor:["नया विक्रेता जोड़ें","Add a vendor"],category:["श्रेणी*","Category*"],vname:["विक्रेता का नाम*","Vendor name*"],status:["स्थिति","Status"],total:["कुल रकम (₹)","Total (₹)"],paid:["एडवांस दिया (₹)","Advance paid (₹)"],due:["बाकी","Due"],bookBy:["बुक करें","Book by"],call:["कॉल","Call"],editV:["विक्रेता बदलें","Edit vendor"],
-restNote:["8 मार्च को तैयारी का दिन माना है। अगर उस दिन कोई रस्म है तो बताएं।","8 March is treated as a preparation day. Tell us if a ritual is planned that day."],
+restNote:["8 मार्च आराम का दिन है, उस दिन कोई कार्यक्रम नहीं।","8 March is a rest day, no function that day."],
 venue:["स्थान","Venue"],dress:["पोशाक","Dress"],menu:["मेन्यू","Menu"],guestsFor:["अनुमानित मेहमान","Expected guests"],vendorsFor:["विक्रेता","Vendors"],
 newTask:["नया काम","New task"],add:["जोड़ें","Add"],done:["पूरे","done"],myTasks:["मेरे जोड़े काम","Tasks I added"],
 saved:["सेव हो गया","Saved"],deleted:["हटा दिया","Removed"],undo:["वापस लाएं","Undo"],listening:["बोलिए…","Speak now…"],
@@ -638,6 +641,76 @@ pull(true).then(ok=>{if(ok&&!mem(S.me))afterLogin()});
 setInterval(()=>{if(!document.hidden){push();pull()}},12000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
 }
+/* Help assistant: speak or type what you need; keywords (Hindi, Hinglish, English) open the right screen. */
+(function(){
+const A=[
+ {k:"addGuest",go:"guests",open:"addG",focus:"gName",hi:"नया मेहमान जोड़ें",en:"Add a guest",w:["मेहमान","अतिथि","गेस्ट","guest","mehman","mehmaan","mahman"],add:1},
+ {k:"guests",go:"guests",fill:"gSearch",hi:"मेहमान सूची / खोजें",en:"Guest list / search",w:["मेहमान","अतिथि","गेस्ट","guest","mehman","mehmaan","सूची","list","लिस्ट","खोज","ढूंढ","ढूँढ","search","find","गांव","गाँव","शहर","village"]},
+ {k:"invite",go:"guests",open:"msg",hi:"न्योता / कार्ड भेजें",en:"Send invites / card",w:["न्योता","न्यौता","निमंत्रण","इनविटेशन","इनवाइट","invite","invitation","nyota","card","कार्ड","whatsapp","व्हाट्सएप","व्हाट्सऐप","बुलावा","pila","पीला चावल"]},
+ {k:"needs",go:"needs",fill:"nItem",strip:["चाहिए","मंगाना","मंगाओ","मँगाना","मंगवाना","need","needs","chahiye","order","सामान","saman","samaan","ज़रूरत","जरूरत","लाना","item","है","हैं","मुझे","i","we","a"],hi:"सामान मंगाना है",en:"Need an item",w:["चाहिए","सामान","ज़रूरत","जरूरत","मंगा","मँगा","लाना","need","needs","item","order","chahiye","saman","samaan","kirana","किराना","दुकान","shop","किलो","kg","पैकेट"]},
+ {k:"addVendor",go:"vendors",fn:()=>openV(null),hi:"नया वेंडर जोड़ें",en:"Add a vendor",w:["वेंडर","विक्रेता","vendor","दुकानदार"],add:1},
+ {k:"vendors",go:"vendors",hi:"वेंडर / बुकिंग / भुगतान",en:"Vendors / booking / payment",w:["वेंडर","विक्रेता","vendor","हलवाई","halwai","फोटो","फ़ोटो","photographer","photo","डीजे","dj","टेंट","tent","बैंड","band","घोड़ी","ghodi","लाइट","light","डेकोरेशन","decoration","बुकिंग","booking","भुगतान","पेमेंट","payment","बकाया","due","नंबर","number","फोन","phone","कैटरिंग","catering","पंडित","pandit","मेकअप","makeup","मेहंदी वाली","बग्गी"]},
+ {k:"remind",go:"schedule",scroll:"rlist",hi:"वेंडर रिमाइंडर",en:"Vendor reminders",w:["रिमाइंडर","reminder","याद","yaad","पहुंच","पहुँच","arrive","समय पर","time"]},
+ {k:"schedule",go:"schedule",hi:"कार्यक्रम सूची",en:"Schedule",w:["कार्यक्रम","प्रोग्राम","program","schedule","शेड्यूल","तारीख","date","हल्दी","haldi","मेहंदी","mehndi","mehendi","बारात","barat","baraat","रिसेप्शन","reception","माता पूजन","मातापूजन","matapujan","फंक्शन","function","रस्म"]},
+ {k:"addTask",go:"tasks",fill:"tNew",strip:["नया","नई","काम","task","टास्क","जोड़ो","जोड़ें","जोड़ना","जोड़","add","new","naya","kaam","jodo","है"],hi:"नया काम जोड़ें",en:"Add a task",w:["काम","task","ड्यूटी","duty","kaam","टास्क","जिम्मेदारी"],add:1},
+ {k:"tasks",go:"tasks",hi:"काम की सूची",en:"Task list",w:["काम","task","tasks","ड्यूटी","duty","kaam","टास्क","चेकलिस्ट","checklist","बाकी","pending","जिम्मेदारी"]},
+ {k:"shagun",go:"more",mt:"shagun",focus:"shName",hi:"शगुन रजिस्टर",en:"Shagun register",w:["शगुन","shagun","shagan","गिफ्ट","gift","लिफाफा","lifafa","व्यवहार","नेग","neg","उपहार"]},
+ {k:"exp",go:"more",mt:"exp",focus:"exWhat",hi:"खर्च लिखें",en:"Log an expense",w:["खर्च","खर्चा","kharch","kharcha","expense","expenses","बिल","bill","पैसे","rupaye","रुपये","हिसाब","hisab","hisaab"]},
+ {k:"stay",go:"more",mt:"stay",hi:"मेहमान ठहरना / पिकअप",en:"Guest stay / pickup",w:["ठहर","रुक","रुकेंगे","रुकना","रुकने","ठहरना","ठहरेंगे","ठहरने","कमरा","कमरे","room","stay","pickup","पिकअप","स्टेशन","station","बस","लेने","होटल","hotel","धर्मशाला"]},
+ {k:"family",go:"more",mt:"family",hi:"परिवार के सदस्य",en:"Family members",w:["परिवार","family","सदस्य","member","members","घरवाले","रिश्तेदार"]},
+ {k:"head",go:"more",mt:"head",focus:"sgTxt",hi:"मुखिया को सुझाव",en:"Suggest to head",w:["सुझाव","suggestion","suggest","idea","आइडिया","मुखिया","mukhiya","head","बताना","राय"]},
+ {k:"home",go:"home",hi:"होम / कितने दिन बाकी",en:"Home / countdown",w:["होम","home","कितने दिन","countdown","शुरू","मुख्य","डैशबोर्ड","dashboard"]},
+ {k:"en",fn:()=>setLang(1),hi:"English में करें",en:"Switch to English",w:["english","इंग्लिश","अंग्रेजी","अंग्रेज़ी"]},
+ {k:"hi",fn:()=>setLang(0),hi:"हिंदी में करें",en:"Switch to Hindi",w:["hindi","हिंदी","हिन्दी"]}
+];
+const ADD=["जोड़","जोडना","जोड़ना","नया","नई","नए","डाल","लिख","add","new","naya","nayi","jod","jodna","dal","daal","create","बनाओ","बनाना"];
+const DROP=["मुझे","मेरे","को","का","की","के","है","हैं","करना","करनी","करो","देखना","दिखाओ","खोलो","में","से","पर","एक","और","भी","please","i","want","to","the","a","show","open","me","my","mujhe","hai","karna","dekhna","kholo","ka","ki","ke"];
+const norm=s=>(" "+String(s||"").toLowerCase().replace(/[।,.!?]/g," ").replace(/\s+/g," ")+" ");
+function match(q){const s=norm(q);if(!s.trim())return null;let best=null,bs=0;const add=ADD.some(w=>s.includes(w));
+ for(const a of A){let sc=0;for(const w of a.w)if(s.includes(w.toLowerCase()))sc+=w.length>3?2:1;if(!sc)continue;if(a.add)sc+=add?3:-2;if(sc>bs){bs=sc;best=a}}
+ if(!best)return null;const ws=best.strip||best.w.concat(ADD,DROP);let rest=s.trim().split(" ").filter(x=>x&&!ws.some(w=>{w=w.toLowerCase();return x===w||(!best.strip&&w.length>3&&x.startsWith(w))})).join(" ");
+ return {a:best,rest:rest.trim()}}
+function run(a,rest){$("askDlg").close();
+ if(a.go&&location.hash!=="#"+a.go)location.hash=a.go;
+ setTimeout(()=>{if(a.mt){mtab=a.mt;renderMore()}
+  if(a.fn)a.fn();
+  if(a.open){const d=$(a.open);const det=d&&(d.tagName==="DETAILS"?d:d.closest("details"));if(det)det.open=true;if(d)d.scrollIntoView({behavior:"smooth",block:"center"})}
+  if(a.scroll){const d=$(a.scroll);if(d)d.scrollIntoView({behavior:"smooth",block:"start"})}
+  const f=a.fill&&$(a.fill);if(f){if(rest){f.value=rest;f.dispatchEvent(new Event("input"))}f.scrollIntoView({block:"center"});f.focus()}
+  else if(a.focus&&$(a.focus)){const g=$(a.focus);g.scrollIntoView({block:"center"});g.focus()}
+  toast((L()?"Opened: ":"खुल गया: ")+(L()?a.en:a.hi))},120)}
+function chips(list){$("askChips").innerHTML=list.map(a=>`<button type="button" class="chip" data-ask="${a.k}">${esc(L()?a.en:a.hi)}</button>`).join("")}
+function base(){return A.filter(a=>!["en","hi","remind","home"].includes(a.k))}
+function texts(){$("askT").textContent=L()?"What do you need?":"क्या करना है?";$("askHelp").textContent=L()?'Speak or type, e.g. "add a new guest", "halwai number", "write shagun".':'बोलें या लिखें, जैसे "नया मेहमान जोड़ना है", "हलवाई का नंबर", "शगुन लिखना है"।';$("askGo").textContent=L()?"Go":"आगे";$("askX").textContent=L()?"Close":"बंद करें";$("askIn").placeholder=L()?"Type here or tap 🎤":"यहां लिखें या 🎤 दबाएं";$("askLbl").textContent=L()?"Help":"मदद"}
+function go(){const q=$("askIn").value;const m=match(q);if(m){run(m.a,m.rest);return}
+ $("askMsg").textContent=q.trim()?(L()?"Didn't catch that. Pick one:":"समझ नहीं आया। इनमें से चुनें:"):(L()?"Pick one:":"इनमें से चुनें:");chips(base())}
+let arec=null;
+function hear(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(t("noSpeech"));return}
+ if(arec){try{arec.stop()}catch(e){}return}
+ try{arec=new SR();arec.lang=L()?"en-IN":"hi-IN";arec.interimResults=false;$("askMic").classList.add("on");$("askMsg").textContent=L()?"Listening…":"सुन रहा हूँ…";
+  arec.onresult=e=>{$("askIn").value=e.results[0][0].transcript;go()};
+  arec.onerror=e=>{$("askMsg").textContent="";if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture")toast(t("noMic"))};
+  arec.onend=()=>{$("askMic").classList.remove("on");arec=null};arec.start()}catch(e){$("askMic").classList.remove("on");arec=null;toast(t("noMic"))}}
+$("askBtn").onclick=()=>{texts();$("askIn").value="";$("askMsg").textContent="";chips(base());$("askDlg").showModal();hear()};
+$("askMic").onclick=hear;$("askX").onclick=()=>{if(arec)try{arec.stop()}catch(e){}$("askDlg").close()};
+$("askForm").onsubmit=e=>{e.preventDefault();go()};
+$("askChips").onclick=e=>{const b=e.target.closest("[data-ask]");if(!b)return;const a=A.find(x=>x.k===b.dataset.ask);if(a)run(a,"")};
+$("askDlg").addEventListener("close",()=>{if(arec)try{arec.stop()}catch(e){}});
+texts();const _render=render;render=function(){_render.apply(this,arguments);texts()};
+window.__askMatch=match;
+})();
 </script>
+<button id="askBtn" class="askfab" type="button" aria-label="मदद / Help">🙋<span id="askLbl">मदद</span></button>
+<dialog id="askDlg"><form id="askForm" method="dialog">
+  <h2 id="askT" style="font-size:24px">क्या करना है?</h2>
+  <p class="note" id="askHelp">बोलें या लिखें, जैसे "नया मेहमान जोड़ना है", "हलवाई का नंबर", "शगुन लिखना है"।</p>
+  <div style="display:flex;gap:8px;align-items:center;margin:10px 0">
+    <input id="askIn" autocomplete="off" style="flex:1">
+    <button type="button" class="mic" id="askMic" aria-label="voice">🎤</button>
+  </div>
+  <p id="askMsg" class="note" style="min-height:1.4em"></p>
+  <div class="chips" id="askChips" style="margin:8px 0 12px"></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="askGo" type="submit" value="go">आगे</button><button class="btn alt" type="button" id="askX">बंद करें</button></div>
+</form></dialog>
 </body>
 </html>
