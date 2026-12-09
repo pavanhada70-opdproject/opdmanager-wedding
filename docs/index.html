@@ -407,6 +407,14 @@ textarea{min-height:120px}
     <div class="row"><div class="grow"><label for="vpFn" data-t="forFn"></label><select id="vpFn"></select></div><div class="grow"><label for="vpTo" data-t="deliverTo"></label><input id="vpTo" list="tolist"></div></div>
     <p class="row" style="margin-top:10px"><button type="button" class="btn" id="vpGo" data-t="upGo"></button></p></div>
 </form></dialog>
+<dialog id="vrDlg"><form method="dialog" style="padding:18px">
+  <div class="row"><h2 style="font-size:22px;flex:1" id="vrT"></h2><button class="tag" value="close" aria-label="close">✕</button></div>
+  <label data-t="vrQ"></label><div class="chips" id="vrFns"></div>
+  <label data-t="vrKind"></label><div class="chips" id="vrKinds"></div>
+  <label for="vrMsg" data-t="vrPrev"></label><textarea id="vrMsg" rows="12" style="font-size:15px"></textarea>
+  <p class="note" id="vrNote"></p>
+  <div class="row" style="margin-top:8px"><a class="btn wa grow" id="vrGo" target="_blank" rel="noopener" data-t="vrSend"></a><button class="btn alt" value="close" data-t="close"></button></div>
+</form></dialog>
 <dialog id="upDlg"><form method="dialog" style="padding:18px">
   <h2 style="font-size:22px" data-t="upRevT"></h2><p class="note" data-t="upRevH"></p>
   <div id="upList"></div>
@@ -500,7 +508,7 @@ stayHelp:["मेहमान जोड़ते समय \"कमरा चा
 shagun:["शगुन और उपहार रजिस्टर","Shagun and gift register"],shshort:["शगुन","Shagun"],giver:["किसने दिया*","Given by*"],amount:["रकम (₹)","Amount (₹)"],gift:["उपहार","Gift"],shTotal:["कुल शगुन","Total shagun"],entries:["एंट्री","Entries"],
 expense:["रोज़ का खर्च","Daily expenses"],exshort:["खर्च","Expenses"],exWhat:["किस पर खर्च*","Spent on*"],exCat:["किस तरह का","Type"],exTotal:["कुल खर्च","Total spent"],exToday:["आज का खर्च","Spent today"],byWho:["किसने किया","Paid by"],spent:["नकद खर्च","Cash spent"],
 needs:["सामान की ज़रूरत","Items needed"],phone2:["दूसरा नंबर","Alternate number"],vpBtn:["📷 फोटो / सूची","📷 Photo / list"],vpListT:["📋 इस वेंडर को सामान की सूची","📋 Items list for this vendor"],vpListH:["सूची की फोटो लें या लिखें। सारा सामान सीधे इसी वेंडर के नाम जुड़ेगा, फिर व्हाट्सऐप से भेजें।","Photo or type the list. All items go straight to this vendor, then send on WhatsApp."],
-vpPhotosT:["📎 फोटो (रसीद, कोटेशन, सूची)","📎 Photos (receipts, quotes, lists)"],vpAdd:["📷 फोटो खींचें / जोड़ें","📷 Take / add a photo"],vpNone:["अभी कोई फोटो नहीं","No photos yet"],uploading:["⏳ अपलोड हो रहा है…","⏳ Uploading…"],vNoteL:["बुकिंग की जानकारी / टिप्पणी (क्या-क्या शामिल है, शर्तें)","Booking details / notes (what is included, terms)"],vBookedH:["✅ बुक हो चुके","✅ Booked"],vOpenH:["⏳ अभी बुक नहीं","⏳ Not booked yet"],vDet:["पूरी जानकारी","Details"],vServ:["काम","Services"],vAmt:["रकम","Amount"],vAdv:["एडवांस","Advance"],vBal:["बाकी","Balance"],vPh:["फ़ोन","Phone"],vInc2:["ज़िम्मेदार","In charge"],vNoteH:["टिप्पणी","Notes"],vpSave:["💾 फोटो सेव करें","💾 Save photo"],vpNoteL:["यह क्या है? (रसीद, कोटेशन, सूची…)","What is it? (receipt, quote, list…)"],vpSavedAt:["✅ सेव हो गई। नीचे फोटो में दिख रही है","✅ Saved. It is shown under Photos"],vpN:["फोटो","Photos"],photoN:["फोटो","photos"],
+vpPhotosT:["📎 फोटो (रसीद, कोटेशन, सूची)","📎 Photos (receipts, quotes, lists)"],vpAdd:["📷 फोटो खींचें / जोड़ें","📷 Take / add a photo"],vpNone:["अभी कोई फोटो नहीं","No photos yet"],uploading:["⏳ अपलोड हो रहा है…","⏳ Uploading…"],vrBtn:["रिमाइंडर","Reminder"],vrQ:["किस कार्यक्रम का रिमाइंडर भेजना है?","Which event is this reminder for?"],vrAll:["सभी कार्यक्रम","All events"],vrKind:["कब का रिमाइंडर?","What kind of reminder?"],vrPrev:["संदेश (बदल सकते हैं)","Message (you can edit)"],vrSend:["व्हाट्सऐप पर भेजें","Send on WhatsApp"],vrLast:["आखिरी रिमाइंडर","Last reminder"],vNoteL:["बुकिंग की जानकारी / टिप्पणी (क्या-क्या शामिल है, शर्तें)","Booking details / notes (what is included, terms)"],vBookedH:["✅ बुक हो चुके","✅ Booked"],vOpenH:["⏳ अभी बुक नहीं","⏳ Not booked yet"],vDet:["पूरी जानकारी","Details"],vServ:["काम","Services"],vAmt:["रकम","Amount"],vAdv:["एडवांस","Advance"],vBal:["बाकी","Balance"],vPh:["फ़ोन","Phone"],vInc2:["ज़िम्मेदार","In charge"],vNoteH:["टिप्पणी","Notes"],vpSave:["💾 फोटो सेव करें","💾 Save photo"],vpNoteL:["यह क्या है? (रसीद, कोटेशन, सूची…)","What is it? (receipt, quote, list…)"],vpSavedAt:["✅ सेव हो गई। नीचे फोटो में दिख रही है","✅ Saved. It is shown under Photos"],vpN:["फोटो","Photos"],photoN:["फोटो","photos"],
 upT:["📋 सामान की सूची डालें","📋 Add a list of items"],upHelp:["हलवाई या किसी की दी हुई सूची की फोटो लें या यहाँ लिख दें। ऐप हर सामान को सही दुकान (टेंट, किराना, सब्ज़ी...) में बांट देगा।","Photo or type a list (e.g. from the halwai). The app sorts each item to the right shop: tent, kirana, vegetables and so on."],
 upPhoto:["📷 सूची की फोटो","📷 Photo of the list"],upTextL:["या यहाँ लिखें (हर लाइन में एक सामान)","Or type it here (one item per line)"],upFrom:["सूची किसने दी","List given by"],upGo:["सूची बांटें","Sort the list"],
 upWait:["⏳ सूची पढ़ रहे हैं…","⏳ Reading the list…"],upRevT:["सूची जांच लें","Check the list"],upRevH:["हर सामान की दुकान सही है? बदलनी हो तो चुनें। फिर जोड़ें।","Is each item's shop right? Change it if needed, then add."],upAdd:["सारा सामान जोड़ें","Add all items"],upNone:["सूची में कोई सामान नहीं मिला","No items found in the list"],
@@ -674,7 +682,7 @@ $("vFilter").innerHTML=[["all",t("all")],...VS.map((s,i)=>[String(i),pick(s)])].
 const list=V.filter(v=>vf==="all"||v.st==vf).sort((a,b)=>b.st>=2!==a.st>=2?(b.st>=2)-(a.st>=2):catOf(a.cat)[3]-catOf(b.cat)[3]);
 const vRow=v=>{const c=catOf(v.cat),ph=String(v.phone||v.phone2||"").replace(/\D/g,""),ph2=v.phone&&v.phone2?String(v.phone2).replace(/\D/g,""):"";const fns=vFns(v);return`<div class="item"><div class="who"><b>${esc(vLabel(v))}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}${ph2?` / <a href="tel:${ph2}">${esc(ph2)}</a>`:""}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}${fns.length?`<br>📅 ${fns.map(fname).map(esc).join(", ")}`:""}</small></div>
 ${v.total?`<div class="num"><small>${t("due")}</small><br><b>${rs(v.total-v.paid)}</b></div>`:""}
-<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button><button class="tag" data-vphoto="${v.id}">📷 ${t("vpN")}${(v.photos||[]).length?" ("+(v.photos||[]).length+")":""}</button>${v.st>=2&&fns.length?`<a class="btn wa" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bookLink(v))}" target="_blank" rel="noopener" data-vbook="${v.id}" title="${v.bk?t("bookSent")+" "+esc(v.bk):""}">${v.bk?"✓ ":""}${t("bookMsg")}</a>`:""}${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}${v.st>=2?vDetails(v):""}</div>`};
+<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button>${v.st>=2&&fns.length?`<button class="tag" data-vrem="${v.id}" style="background:#fff3d6;color:#7a4b00">⏰ ${t("vrBtn")}</button>`:""}<button class="tag" data-vphoto="${v.id}">📷 ${t("vpN")}${(v.photos||[]).length?" ("+(v.photos||[]).length+")":""}</button>${v.st>=2&&fns.length?`<a class="btn wa" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bookLink(v))}" target="_blank" rel="noopener" data-vbook="${v.id}" title="${v.bk?t("bookSent")+" "+esc(v.bk):""}">${v.bk?"✓ ":""}${t("bookMsg")}</a>`:""}${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}${v.st>=2?vDetails(v):""}</div>`};
 const bk=list.filter(v=>v.st>=2),op=list.filter(v=>v.st<2),hd=(x,n)=>`<h3 style="margin:14px 0 2px;font-size:18px">${x} (${n})</h3>`;
 $("vlist").innerHTML=(bk.length?hd(t("vBookedH"),bk.length)+bk.map(vRow).join(""):"")+(op.length?hd(t("vOpenH"),op.length)+op.map(vRow).join(""):"")}
 function vDetails(v){const sl=S.slots.filter(x=>vFor(x.cat)===v).sort((a,b)=>FN.findIndex(f=>f.k===a.fn)-FN.findIndex(f=>f.k===b.fn)||String(a.time).localeCompare(String(b.time)));
@@ -723,6 +731,31 @@ function wHead(o){o=o||{};const w=S.wd||{},L1=[`💐 *${wTitle()}* 💐`];
  L1.push("━━━━━━━━━━━━━━");if(o.top)L1.push(o.top);
  const fns=[...new Set(o.fns||[])].sort((a,b)=>FN.findIndex(f=>f.k===a)-FN.findIndex(f=>f.k===b));if(fns.length){fns.forEach(k=>L1.push(fnLine(k,o.sls)));L1.push("━━━━━━━━━━━━━━")}
  return L1.join("\n")+"\n"}
+let vrV=null,vrF="all",vrK="gen";
+const VRK=[["gen",["📢 सामान्य","📢 General"]],["week",["📆 एक हफ्ता पहले","📆 A week before"]],["before",["🌙 एक दिन पहले","🌙 Day before"]],["day",["🚩 आज ही","🚩 Same day"]]];
+const mapL=pl=>"https://maps.google.com/?q="+encodeURIComponent([pl,S.wd&&S.wd.city].filter(Boolean).join(", "));
+function vrText(){const v=vrV,all=S.slots.filter(x=>vFor(x.cat)===v),fns=vrF==="all"?vFns(v):[vrF],sls=all.filter(x=>fns.includes(x.fn)),me=S.family.find(m=>m.id==S.me)||{},E=L();
+ const top={gen:E?"⏰ *Event reminder*":"⏰ *कार्यक्रम रिमाइंडर*",week:E?"📆 *One week to go!*":"📆 *बस एक हफ्ता बाकी!*",before:E?"🌙 *Reminder: tomorrow*":"🌙 *याद दिलाना: कल है*",day:E?"🚩 *Today is the day!*":"🚩 *आज कार्यक्रम है!*"}[vrK];
+ const L1=[wHead({top,fns,sls}),E?`Namaste *${v.name||vLabel(v)}* ji 🙏`:`नमस्ते *${v.name||vLabel(v)}* जी 🙏`,""];
+ fns.forEach(k=>{const f=FN.find(x=>x.k===k),my=sls.filter(x=>x.fn===k),pl=[...new Set(my.map(x=>x.place).filter(Boolean))];
+  L1.push(`🎉 *${fname(k)}* · ${f.d} ${E?"Mar":"मार्च"}`);
+  my.forEach(x=>L1.push(`   🛠 ${x.note||cl(x.cat)} · ⏰ ${E?"arrive by":"पहुंचें"} *${fmtT(x.time)}*`));
+  pl.forEach(p=>L1.push(`   📍 ${p}\n   🗺 ${mapL(p)}`));
+  const it=S.needs.filter(n=>n.st!==2&&vFor(n.cat)===v&&(n.fn===k||(!n.fn&&k===fns[0])));if(it.length){L1.push(E?"   📦 *Items to bring:*":"   📦 *लाने का सामान:*");it.forEach(n=>L1.push(`      • ${n.item}${n.qty?" – "+n.qty:""}`))}
+  L1.push("")});
+ L1.push((E?"📲 Full details and phone reminders:\n":"📲 पूरी जानकारी और फ़ोन में रिमाइंडर:\n")+vPage(v));
+ L1.push((E?"📒 Manage all your bookings free: ":"📒 अपनी सारी बुकिंग मुफ़्त में संभालें: ")+"https://wedding.opdmanager.in/vendor/");
+ L1.push("",E?"Please reply ✅ to confirm. Thank you 🙏":"कृपया ✅ लिखकर पक्का करें। धन्यवाद 🙏");if(me.name)L1.push(`— ${me.name}${me.phone?" ("+me.phone+")":""}`);
+ return L1.join("\n")}
+function drawVR(){const v=vrV;$("vrFns").innerHTML=[["all",t("vrAll")],...vFns(v).map(k=>{const f=FN.find(x=>x.k===k);return[k,fname(k)+" · "+f.d+(L()?" Mar":" मार्च")]})].map(([k,l])=>`<button type="button" class="chip" data-vrf="${k}" aria-pressed="${vrF===k}">${esc(l)}</button>`).join("");
+ $("vrKinds").innerHTML=VRK.map(([k,l])=>`<button type="button" class="chip" data-vrk="${k}" aria-pressed="${vrK===k}">${esc(pick(l))}</button>`).join("");
+ $("vrMsg").value=vrText();vrLink();const ls=v.rs&&v.rs[vrF];$("vrNote").textContent=ls?t("vrLast")+": "+ls:""}
+function vrLink(){const v=vrV,ph=String(v.phone||v.phone2||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;$("vrGo").href=`https://wa.me/${num}?text=${encodeURIComponent($("vrMsg").value)}`}
+function openVR(v){if(!v)return;vrV=v;const fs=vFns(v),td=isoToday();const nx=fs.find(k=>{const f=FN.find(x=>x.k===k);return"2027-03-"+String(f.d).padStart(2,"0")>=td});vrF=fs.length>1?(nx||"all"):(fs[0]||"all");vrK="gen";
+ $("vrT").textContent="⏰ "+(v.name||vLabel(v));drawVR();$("vrDlg").showModal()}
+$("vrDlg").addEventListener("click",e=>{const b=e.target.closest("[data-vrf],[data-vrk]");if(!b)return;if(b.dataset.vrf)vrF=b.dataset.vrf;else vrK=b.dataset.vrk;drawVR()});
+$("vrMsg").oninput=vrLink;
+$("vrGo").addEventListener("click",()=>{const v=S.vendors.find(x=>String(x.id)===String(vrV.id))||vrV;v.rs=Object.assign({},v.rs,{[vrF]:isoToday()+" "+(VRK.find(x=>x[0]===vrK)||VRK[0])[1][L()]});save()});
 function famName(){return S.hl&&S.hl.name||ses&&ses.name||(L()?"our family":"हमारे परिवार")}
 function vPage(v){const me=S.family.find(m=>m.id==S.me)||{},uq=a=>[...new Set(a.filter(Boolean))];
 const e=vFns(v).map(k=>{const f=FN.find(x=>x.k===k),sls=S.slots.filter(sl=>sl.fn===k&&vFor(sl.cat)===v).sort((a,b)=>mins(a.time)-mins(b.time));
@@ -810,6 +843,7 @@ else if(d.gst){const g=S.guests.find(x=>x.id==d.gst);g.st=(g.st+1)%4;save();rend
 else if(d.wa){const g=S.guests.find(x=>x.id==d.wa);if(g.st===0){g.st=1;save();setTimeout(()=>{renderGuests();renderHome()},300)}}
 else if(d.gdel){const i=S.guests.findIndex(x=>x.id==d.gdel),g=S.guests[i];S.guests.splice(i,1);save();render();toast(t("deleted")+": "+g.name,()=>{S.guests.splice(i,0,g);save();render()})}
 else if(d.vphoto){openVP(S.vendors.find(x=>x.id==d.vphoto))}
+else if(d.vrem){openVR(S.vendors.find(x=>x.id==d.vrem))}
 else if(d.ngot){const n=S.needs.find(x=>x.id==d.ngot);n.st=n.st===2?1:2;save();renderNeeds();renderHome()}
 else if(d.nrem){S.needs.forEach(n=>{if(nKey(n)===d.nrem&&n.st===1)n.rem=isoToday()});save();setTimeout(renderNeeds,300)}
 else if(d.nst){const n=S.needs.find(x=>x.id==d.nst);n.st=(n.st+1)%3;save();renderNeeds();renderHome()}
