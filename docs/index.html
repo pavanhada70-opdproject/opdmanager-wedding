@@ -678,6 +678,10 @@ function vFor(cat){let b=null,bs=-1;S.vendors.forEach(v=>{const m=v.cat===cat,a=
 function vendorFor(cat){return vFor(cat)}
 function coverer(v){if(v.name||v.st>=2)return null;return S.vendors.find(x=>x!==v&&(x.also||[]).includes(v.cat))||null}
 function VL(){return S.vendors.filter(v=>!coverer(v))}
+function fixVendors(){let ch=false;S.vendors.forEach(v=>{if(+v.paid>0&&v.st<2){v.st=2;ch=true}});
+ const empty=v=>!v.name&&!String(v.phone||"").trim()&&!String(v.phone2||"").trim()&&!(+v.total)&&!(+v.paid);
+ S.vendors.filter(empty).forEach(v=>{const n=S.vendors.find(x=>x!==v&&x.cat===v.cat&&x.name);if(!n)return;if((v.photos||[]).length)n.photos=[...(n.photos||[]),...v.photos];S.vendors.splice(S.vendors.indexOf(v),1);ch=true});
+ return ch}
 const vCats=v=>[v.cat,...(v.also||[]).filter(k=>k!==v.cat)];
 const vLabelCat=k=>{const c=catOf(k);return L()?c[2]:c[1]};
 const vLabel=v=>vCats(v).map(k=>{const c=catOf(k);return L()?c[2]:c[1]}).join(" + ");
@@ -757,7 +761,7 @@ const td=isoToday();$("exStats").innerHTML=stat(rs(S.exp.reduce((a,x)=>a+ +x.amt
 $("exList").innerHTML=[...S.exp].reverse().map(x=>`<div class="item"><div class="who"><b>${esc(x.what)}</b><small>${fmtD(new Date(x.d+"T00:00"))} · ${esc(pick(EXC[x.cat]||EXC[4]))} · 👤 ${esc(memName(x.by))}</small></div><b class="num">${rs(x.amt)}</b><button class="tag" data-del="exp|${x.id}" aria-label="${t("remove")}">✕</button></div>`).join("")}
 let pickCb;function pickMember(title,cb){pickCb=cb;$("mdT").textContent=title;$("mdChips").innerHTML=[`<button type="button" class="chip" data-pm="0">${t("nobody")}</button>`,...S.family.map(m=>`<button type="button" class="chip" data-pm="${m.id}">${esc(m.name)}</button>`)].join("");$("mdlg").showModal()}
 let gSide=0,gFn=new Set(GFN.map(f=>f.k));
-function render(){document.documentElement.lang=L()?"en":"hi";$("lhi").setAttribute("aria-pressed",!L());$("len").setAttribute("aria-pressed",!!L());
+function render(){if(fixVendors())save();document.documentElement.lang=L()?"en":"hi";$("lhi").setAttribute("aria-pressed",!L());$("len").setAttribute("aria-pressed",!!L());
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.title=L()?"Wedding Manager":"शादी प्रबंधक";
 renderHome();renderGuests();renderNeeds();renderVendors();renderSchedule();renderTasks();renderMore();renderHead();nav()}
 const setLang=l=>{S.lang=l;save();const y=scrollY;render();scrollTo(0,y)};
@@ -818,7 +822,7 @@ const drawAlso=()=>{const m=$("vCat").value;$("vAlso").innerHTML=CAT.filter(c=>c
 const drawVSt=()=>{$("vStat").innerHTML=VS.map((s,i)=>`<button type="button" class="chip" data-vst="${i}" aria-pressed="${i===vSt}">${esc(pick(s))}</button>`).join("");$("vDue").textContent=t("due")+": "+rs((+$("vTotal").value||0)-(+$("vPaid").value||0))};
 function openV(v){curV=v;$("vdT").textContent=v?t("editV"):t("addVendor");$("vCat").innerHTML=CAT.map(c=>`<option value="${c[0]}">${esc(L()?c[2]:c[1])}</option>`).join("");
 $("vCat").value=v?v.cat:"halwai";$("vName").value=v?v.name:"";$("vPhone").value=v?v.phone:"";$("vPhone2").value=v&&v.phone2||"";$("vTotal").value=v&&v.total?v.total:"";$("vPaid").value=v&&v.paid?v.paid:"";$("vNote").value=v&&v.note||"";vSt=v?v.st:0;$("vInc").innerHTML=`<option value="0">${t("nobody")}</option>`+S.family.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");$("vInc").value=v&&v.inc?v.inc:0;vAlso=new Set(v&&v.also||[]);drawAlso();$("vAlsoD").open=vAlso.size>0;drawVSt();$("vdlg").showModal()}
-$("vTotal").oninput=$("vPaid").oninput=drawVSt;$("vCat").onchange=drawAlso;$("addV").onclick=()=>openV(null);
+$("vTotal").oninput=drawVSt;$("vPaid").oninput=()=>{if((+$("vPaid").value||0)>0&&vSt<2)vSt=2;drawVSt()};$("vCat").onchange=drawAlso;$("addV").onclick=()=>openV(null);
 $("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("vCat").value,name:$("vName").value.trim(),phone:$("vPhone").value.trim(),phone2:$("vPhone2").value.trim(),st:vSt,total:+$("vTotal").value||0,paid:+$("vPaid").value||0,inc:+$("vInc").value||0,also:[...vAlso].filter(k=>k!==$("vCat").value),note:$("vNote").value.trim()};
 if(curV)curV=S.vendors.find(x=>String(x.id)===String(curV.id))||curV;if(curV)Object.assign(curV,o);else S.vendors.push({id:Date.now(),...o});save();render();toast(t("saved"))};
 
