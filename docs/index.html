@@ -384,7 +384,7 @@ remove:["हटाएं","Remove"],high:["ज़रूरी","High"],
 remT:["विक्रेता रिमाइंडर","Vendor reminders"],remHelp:["हर विक्रेता को कब, कहाँ पहुंचना है, यह नीचे हर कार्यक्रम में है। यहां वे संदेश हैं जो भेजने का समय आ गया है या आने वाला है। बटन दबाएं, संदेश व्हाट्सऐप में तैयार मिलेगा।","Each function below shows when and where every vendor must arrive. Here are the messages that are due or coming up. Tap a button and the message opens ready in WhatsApp."],
 tplT:["संदेश के नमूने बदलें","Edit message templates"],tplHelp:["{vendor} विक्रेता, {work} काम, {function} कार्यक्रम, {date} तारीख, {time} समय, {place} जगह से बदल जाएगा।","{vendor}, {work}, {function}, {date}, {time} and {place} are filled in automatically."],
 arrive:["पहुंचने का समय","Arrival time"],snote:["काम / टिप्पणी","Work / note"],vTimes:["विक्रेता कब और कहाँ","Vendors: when and where"],overdue:["देर हो गई","Overdue"],dueOn:["भेजें","Send on"],markSent:["भेजा ✓","Sent ✓"],upRem:["आने वाले रिमाइंडर","Upcoming reminders"],allSent:["सभी रिमाइंडर भेजे जा चुके","All reminders sent"],
-k_confirm:["बुकिंग पक्की","Booking confirm"],k_before:["एक दिन पहले","Day before"],k_day:["उसी दिन","Same day"],
+k_confirm:["बुकिंग पक्की","Booking confirm"],k_book:["बुकिंग का संदेश (वेंडर पेज लिंक के साथ)","Booking message (with vendor page link)"],bookMsg:["📩 बुकिंग संदेश","📩 Booking message"],bookSent:["बुकिंग संदेश भेजा","Booking message sent"],k_before:["एक दिन पहले","Day before"],k_day:["उसी दिन","Same day"],
 more:["और","More"],headT:["मुखिया के लिए सुझाव","Suggestions for the head"],hshort:["मुखिया","Head"],headIs:["परिवार के मुखिया","Head of family"],change:["बदलें","Change"],sgAsk:["क्या चाहिए या क्या सुझाव है?*","What is needed, or your suggestion?*"],kItem:["सामान चाहिए","Item needed"],kIdea:["सुझाव / काम","Idea / task"],sendHead:["मुखिया को भेजें","Send to head"],
 sgDone:["फ़ैसले हो चुके","Decided"],sgPending:["मुखिया के फ़ैसले का इंतज़ार","Waiting for the head"],allotTo:["सौंपें:","Give to:"],other:["किसी और को","Someone else"],reject:["नहीं चाहिए","Not needed"],allotted:["सौंपा","Given to"],rejected:["मना किया","Declined"],onlyHead:["सिर्फ मुखिया काम सौंप सकते हैं।","Only the head can assign."],tryHead:["मुखिया बनकर देखें (डेमो)","Try as head (demo)"],
 whyV:["ज़िम्मेदार","in charge of"],whyFew:["सबसे कम काम","fewest tasks"],vendorHint:["विक्रेता","Vendor"],sgWait:["सुझाव बाकी","Suggestions waiting"],noSg:["कोई नया सुझाव नहीं","No new suggestions"],pickHead:["मुखिया कौन है?","Who is the head?"],family:["परिवार और ज़िम्मेदारी","Family and duties"],fshort:["परिवार","Family"],famHelp:["हर सदस्य एक बार परिवार का कोड डालकर अपना नाम चुनता है। ऊपर अपने नाम पर दबाकर बदल सकते हैं।","Each member types the family passcode once and picks their name. Tap your name at the top to switch."],addMember:["सदस्य जोड़ें","Add member"],
@@ -462,6 +462,7 @@ confirm:["नमस्ते {vendor} जी 🙏\nहमारे घर शा
 before:["नमस्ते {vendor} जी,\nयाद दिला रहे हैं: कल {date} को {function} है।\n⏰ {time} तक पहुंचें\n📍 {place}\nकाम: {work}\nधन्यवाद 🙏","Namaste {vendor} ji,\nReminder: {function} is tomorrow, {date}.\n⏰ Please arrive by {time}\n📍 {place}\nWork: {work}\nThank you 🙏"],
 day:["नमस्ते {vendor} जी,\nआज {function} है। आपको {time} तक {place} पहुंचना है। क्या आप निकल गए हैं? 🙏","Namaste {vendor} ji,\nToday is {function}. You need to reach {place} by {time}. Have you left? 🙏"]};
 const TK=["confirm","before","day"];
+const BOOK=["नमस्ते {vendor} जी 🙏\n{family} की शादी के लिए आपकी बुकिंग पक्की है।\n🛠 काम: {work}\n📅 तारीख: {dates}\n\nसमय और जगह की पूरी जानकारी यहाँ देखें, और अपने फ़ोन में रिमाइंडर लगाएं:\n{link}\n\nधन्यवाद 🙏\n{sender}","Namaste {vendor} ji 🙏\nYour booking for the {family} wedding is confirmed.\n🛠 Work: {work}\n📅 Dates: {dates}\n\nSee full times and places here, and set reminders on your phone:\n{link}\n\nThank you 🙏\n{sender}"];
 for(const c of CAT)if(!S.vendors.some(v=>v.cat===c[0]))S.vendors.push({id:Date.now()+Math.random(),cat:c[0],name:"",st:0,total:0,paid:0,phone:""});
 if(fresh){Object.assign(S,{guests:[],needs:[],shagun:[],exp:[],family:[],custom:[],done:{},assign:{},me:0,stayInit:1,sugg:[],head:0});
 S.vendors.forEach(v=>{v.name="";v.phone="";v.total=0;v.paid=0;v.inc=0;v.st=["halwai","photo","dj","tent"].includes(v.cat)?2:0})}
@@ -551,7 +552,7 @@ $("vFilter").innerHTML=[["all",t("all")],...VS.map((s,i)=>[String(i),pick(s)])].
 const list=V.filter(v=>vf==="all"||v.st==vf).sort((a,b)=>b.st>=2!==a.st>=2?(b.st>=2)-(a.st>=2):catOf(a.cat)[3]-catOf(b.cat)[3]);
 $("vlist").innerHTML=list.map(v=>{const c=catOf(v.cat),ph=String(v.phone||"").replace(/\D/g,"");const fns=vFns(v);return`<div class="item"><div class="who"><b>${esc(vLabel(v))}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}${fns.length?`<br>📅 ${fns.map(fname).map(esc).join(", ")}`:""}</small></div>
 ${v.total?`<div class="num"><small>${t("due")}</small><br><b>${rs(v.total-v.paid)}</b></div>`:""}
-<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button>${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}</div>`}).join("")}
+<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button>${v.st>=2&&fns.length?`<a class="btn wa" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bookLink(v))}" target="_blank" rel="noopener" data-vbook="${v.id}" title="${v.bk?t("bookSent")+" "+esc(v.bk):""}">${v.bk?"✓ ":""}${t("bookMsg")}</a>`:""}${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}</div>`}).join("")}
 
 function renderSchedule(){$("slist").innerHTML=FN.map(f=>{const n=S.guests.filter(g=>g.fn.includes(f.k)).reduce((a,g)=>a+ +g.n,0);
 const vs=f.v.map(k=>{const v=vFor(k),c=catOf(k);return`<span class="tag t${v?v.st:0}">${esc(L()?c[2]:c[1])}${v&&v.name&&v.cat!==k?" · "+esc(v.name):""}</span>`}).join(" ");
@@ -575,6 +576,17 @@ const vCats=v=>[v.cat,...(v.also||[]).filter(k=>k!==v.cat)];
 const vLabel=v=>vCats(v).map(k=>{const c=catOf(k);return L()?c[2]:c[1]}).join(" + ");
 const vFns=v=>[...new Set(S.slots.filter(sl=>vFor(sl.cat)===v).map(sl=>sl.fn))].sort((a,b)=>FN.findIndex(f=>f.k===a)-FN.findIndex(f=>f.k===b));
 const nKey=n=>{const v=vFor(n.cat);return v?"v"+v.id:"c"+n.cat};
+function famName(){return S.hl&&S.hl.name||(L()?"our family":"हमारे परिवार")}
+function vPage(v){const me=S.family.find(m=>m.id==S.me)||{},uq=a=>[...new Set(a.filter(Boolean))];
+const e=vFns(v).map(k=>{const f=FN.find(x=>x.k===k),sls=S.slots.filter(sl=>sl.fn===k&&vFor(sl.cat)===v).sort((a,b)=>mins(a.time)-mins(b.time));
+return[f.hi,f.en,"2027-03-"+String(f.d).padStart(2,"0"),sls[0].time,uq(sls.map(x=>x.place)).join(" / "),uq(sls.map(x=>x.note||cl(x.cat))).join(", ")]});
+const d={f:famName(),v:v.name||vLabel(v),s:vLabel(v),l:L(),c:me.name||"",p:me.phone||"",e};
+const b=new TextEncoder().encode(JSON.stringify(d));let bin="";b.forEach(x=>bin+=String.fromCharCode(x));
+return"https://wedding.opdmanager.in/v.html#d="+btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function bookLink(v){const fns=vFns(v),me=S.family.find(m=>m.id==S.me)||{};
+const dates=fns.map(k=>{const f=FN.find(x=>x.k===k);return f.d+" "+(L()?"March":"मार्च")+" ("+fname(k)+")"}).join(", ")||"—";
+const msg=(S.tpl.book||BOOK)[L()].replaceAll("{vendor}",v.name||vLabel(v)).replaceAll("{family}",famName()).replaceAll("{work}",vLabel(v)).replaceAll("{dates}",dates).replaceAll("{link}",vPage(v)).replaceAll("{sender}",me.name||"");
+const ph=String(v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(msg)}`}
 function renderNeeds(){const cn=L()?2:1;
 const fv=$("nFn").value;$("nFn").innerHTML=`<option value="">${t("any")}</option>`+FN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");$("nFn").value=fv;
 const vv=$("nVen").value;$("nVen").innerHTML=CAT.map(c=>{const v=vendorFor(c[0]);return`<option value="${c[0]}">${esc(c[cn])}${v&&v.name?" · "+esc(v.name):""}</option>`}).join("");$("nVen").value=vv||"kirana";
@@ -601,7 +613,7 @@ return Object.values(g).map(r=>{r.sls.sort((a,b)=>mins(a.time)-mins(b.time));r.s
 function remRow(r){const v=vFor(r.sl.cat),late=r.d<new Date(),lab=[...new Set(r.sls.map(x=>cl(x.cat)))].join(" + ");return`<div class="item"><div class="who"><b>${esc(lab)}${v&&v.name?" ("+esc(v.name)+")":""} · ${esc(fname(r.sl.fn))}</b><small>${esc(t("k_"+r.k))} · ${late?`<span class="warn">${t("overdue")}</span>`:`${t("dueOn")} ${fmtD(r.d)}`}</small></div>
 <a class="btn wa" href="${esc(waLink(r.sls,r.k))}" target="_blank" rel="noopener" data-rsend="${esc(r.sls.map(x=>x.id).join(","))}|${r.k}">${t("send")}</a></div>`}
 function renderRem(){const u=upcoming();$("rlist").innerHTML=u.slice(0,8).map(remRow).join("")||`<p>${t("allSent")}</p>`;
-$("tpls").innerHTML=TK.map(k=>`<label for="tp-${k}">${t("k_"+k)}</label><textarea id="tp-${k}" data-tpl="${k}">${esc(S.tpl[k][L()])}</textarea>`).join("")}
+if(!S.tpl.book)S.tpl.book=[...BOOK];$("tpls").innerHTML=["book",...TK].map(k=>`<label for="tp-${k}">${t("k_"+k)}</label><textarea id="tp-${k}" data-tpl="${k}">${esc(S.tpl[k][L()])}</textarea>`).join("")}
 const DEMO=false;let mtab="head",sgKind="item";
 function suggestFor(x){const cat=matchCat(x.txt);const v0=cat&&vFor(cat),v=v0&&v0.inc&&mem(v0.inc)?v0:null;
 if(v)return{m:v.inc,cat,why:`${t("whyV")} ${L()?catOf(cat)[2]:catOf(cat)[1]}`};
@@ -663,6 +675,7 @@ else if(b.id==="meBtn"){pickMember(t("whoAmI"),m=>{if(m){S.me=m;save();renderMor
 else if(d.vf){vf=d.vf;renderVendors()}
 else if(d.vedit!==undefined)openV(S.vendors.find(x=>x.id==d.vedit)||null);
 else if(d.vst){vSt=+d.vst;drawVSt()}
+else if(d.vbook){const v=S.vendors.find(x=>x.id==d.vbook);if(v){v.bk=isoToday();save();setTimeout(renderVendors,300)}}
 else if(d.valso){vAlso.has(d.valso)?vAlso.delete(d.valso):vAlso.add(d.valso);drawAlso()}
 else if(d.mic)listen(d.mic,b)});
 document.addEventListener("change",e=>{const id=e.target.dataset.task;if(id!==undefined){e.target.checked?S.done[id]=1:delete S.done[id];save();renderTasks();renderHome()}});

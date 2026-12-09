@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Booking details · बुकिंग की जानकारी</title>
+<meta name="theme-color" content="#b0124a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f7,#0f0d12);--card:light-dark(#fff,#1a1720);--ink:light-dark(#1d1724,#f3eef6);--mute:light-dark(#6e6577,#a99fb3);--line:light-dark(#ebe5ee,#2f2937);
+--red:light-dark(#b0124a,#f0507f);--red2:light-dark(#7c1d6f,#b04ad0);--soft:light-dark(#f7eef3,#2a2130);--leaf:light-dark(#1d8a52,#4fd18b);--shadow:0 1px 2px #1d172408,0 8px 24px #1d17240d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Hind,"Noto Sans Devanagari",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,a.btn{font:inherit;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:flex-end}
+.lang{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--mute);padding:4px 14px;min-height:36px;font-weight:700;border-radius:999px}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.hero{margin-top:12px;background:radial-gradient(120% 140% at 100% 0%,#f2b63240 0%,transparent 45%),linear-gradient(135deg,var(--red) 0%,var(--red2) 60%,#3b1456 100%);color:#fff;border-radius:26px;padding:22px;box-shadow:0 18px 40px -18px #7c1d6f88}
+.hero small{opacity:.85;font-weight:600;letter-spacing:.02em}
+.hero h1{margin:6px 0 4px;font-size:clamp(26px,7vw,34px);line-height:1.15}
+.hero p{margin:0;opacity:.92}
+.badge{display:inline-flex;gap:6px;align-items:center;background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.ev{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0;padding-top:4px}
+.day{align-self:start;background:var(--soft);border-radius:16px;text-align:center;padding:8px 4px;font-weight:800;line-height:1.1}
+.day b{display:block;font-size:26px;color:var(--red)}
+.day span{font-size:13px;color:var(--mute)}
+.ev h3{margin:0 0 4px;font-size:19px}
+.ev div.m{color:var(--mute);font-size:15px}
+.ev .tm{font-weight:800;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 14px;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.pri{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:0}
+.btn.wa{background:#1f9d55;color:#fff;border:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+h2{font-size:20px;margin:0 0 6px}
+.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+.err{text-align:center;padding:40px 10px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="lang"><button id="lhi">हिंदी</button><button id="len">English</button></div></div>
+  <main id="app"></main>
+  <footer>💍 wedding.opdmanager.in</footer>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const T={
+hello:["नमस्ते","Namaste"],ji:["जी","ji"],booked:["आपकी बुकिंग पक्की है","Your booking is confirmed"],forW:["की शादी","wedding"],
+services:["आपका काम","Your work"],when:["कब और कहाँ पहुंचना है","When and where to arrive"],arrive:["पहुंचें","Arrive by"],
+gcal:["📅 Google कैलेंडर में जोड़ें","📅 Add to Google Calendar"],remT:["अपने फ़ोन में रिमाइंडर लगाएं","Set reminders on your phone"],
+remH:["कब याद दिलाएं? चुनें, फिर नीचे का बटन दबाएं। सारी तारीखें एक साथ आपके कैलेंडर में आ जाएंगी।","Choose when to be reminded, then tap the button. All dates go into your phone calendar at once."],
+ics:["⏰ सारे रिमाइंडर फ़ोन में जोड़ें","⏰ Add all reminders to my phone"],contact:["परिवार से संपर्क","Contact the family"],call:["📞 कॉल करें","📞 Call"],wa:["व्हाट्सऐप","WhatsApp"],
+okMsg:["नमस्ते, मुझे बुकिंग की जानकारी मिल गई है। 🙏","Namaste, I have received the booking details. 🙏"],
+r1w:["1 हफ्ता पहले","1 week before"],r1d:["1 दिन पहले","1 day before"],r3h:["3 घंटे पहले","3 hours before"],r1h:["1 घंटा पहले","1 hour before"],
+bad:["यह लिंक अधूरा है। कृपया परिवार से नया लिंक मांगें।","This link is incomplete. Please ask the family for a new link."],
+mar:["मार्च","Mar"],wedding:["शादी","Wedding"],tip:["iPhone पर: बटन दबाएं, फिर “Add All” चुनें। Android पर: फ़ाइल खोलें और कैलेंडर चुनें, या हर कार्यक्रम के Google कैलेंडर बटन से जोड़ें।","iPhone: tap the button, then choose “Add All”. Android: open the file and pick your calendar, or use each event's Google Calendar button."]};
+let D=null,lang=0;
+try{const h=location.hash.replace(/^#d=/,"").replace(/-/g,"+").replace(/_/g,"/");const bin=atob(h);D=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));lang=D.l?1:0}catch(e){D=null}
+const t=k=>T[k][lang],pk=a=>Array.isArray(a)?a[lang]||a[0]:a;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONH=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+const WD=[["रविवार","Sunday"],["सोमवार","Monday"],["मंगलवार","Tuesday"],["बुधवार","Wednesday"],["गुरुवार","Thursday"],["शुक्रवार","Friday"],["शनिवार","Saturday"]];
+const fmtT=s=>{const[h,m]=s.split(":").map(Number);return lang?`${(h+11)%12+1}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`:`${h<12?"सुबह":h<16?"दोपहर":h<19?"शाम":"रात"} ${(h+11)%12+1}:${String(m).padStart(2,"0")}`};
+// event: [nameHi,nameEn,"YYYY-MM-DD","HH:MM",place,work]
+const pd=e=>{const[y,mo,d]=e[2].split("-").map(Number),[h,mi]=e[3].split(":").map(Number);return{y,mo,d,h,mi}};
+const utc=(e,addMin=0)=>{const p=pd(e);return new Date(Date.UTC(p.y,p.mo-1,p.d,p.h,p.mi)-330*60000+addMin*60000)};
+const z=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+const loc=(e)=>{const p=pd(e);return `${p.y}${String(p.mo).padStart(2,"0")}${String(p.d).padStart(2,"0")}T${String(p.h).padStart(2,"0")}${String(p.mi).padStart(2,"0")}00`};
+const title=e=>`${pk([e[0],e[1]])} · ${D.f}${D.s?" ("+D.s+")":""}`;
+const details=e=>`${t("services")}: ${e[5]||D.s||""}\n${t("contact")}: ${D.c||""} ${D.p||""}\n${location.href}`;
+const gcal=e=>{const end=new Date(utc(e).getTime()+3*3600000);const p=pd(e);const endLocal=new Date(Date.UTC(p.y,p.mo-1,p.d,p.h+3,p.mi));const el=endLocal.toISOString().replace(/[-:]/g,"").replace(/\.\d+Z/,"");
+return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title(e))+"&dates="+loc(e)+"/"+el+"&ctz=Asia/Kolkata&details="+encodeURIComponent(details(e))+"&location="+encodeURIComponent(e[4]||"")};
+const RM=[["r1w",10080],["r1d",1440],["r3h",180],["r1h",60]];let sel=new Set([1440,180]);
+const icsEsc=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+function ics(){const now=z(new Date());const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//opdmanager//wedding//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+D.e.forEach((e,i)=>{L.push("BEGIN:VEVENT","UID:"+e[2]+"-"+e[3].replace(":","")+"-"+i+"@wedding.opdmanager.in","DTSTAMP:"+now,"DTSTART:"+z(utc(e)),"DTEND:"+z(utc(e,180)),"SUMMARY:"+icsEsc(title(e)),"LOCATION:"+icsEsc(e[4]||""),"DESCRIPTION:"+icsEsc(details(e)));
+[...sel].forEach(m=>L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(title(e)),"TRIGGER:-PT"+m+"M","END:VALARM"));L.push("END:VEVENT")});
+L.push("END:VCALENDAR");const fold=l=>{const o=[];let c=[...l];o.push(c.splice(0,24).join(""));while(c.length)o.push(" "+c.splice(0,24).join(""));return o.join("\r\n")};return L.map(fold).join("\r\n")}
+function render(){$("lhi").setAttribute("aria-pressed",!lang);$("len").setAttribute("aria-pressed",!!lang);document.documentElement.lang=lang?"en":"hi";
+if(!D||!Array.isArray(D.e)){$("app").innerHTML=`<div class="card err">${t("bad")}</div>`;return}
+const ph=String(D.p||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;
+const dates=[...new Set(D.e.map(e=>{const p=pd(e);return p.d+" "+(lang?MON:MONH)[p.mo-1]}))].join(", ");
+$("app").innerHTML=`<section class="hero"><small>${t("hello")} ${esc(D.v||"")} ${t("ji")} 🙏</small><h1>${esc(D.f)} ${t("forW")}</h1><p>${t("booked")}</p>
+<div class="badge">📅 ${esc(dates)}</div>${D.s?` <div class="badge">🛠 ${esc(D.s)}</div>`:""}</section>
+<section class="card"><h2>${t("when")}</h2>${D.e.map((e,i)=>{const p=pd(e),wd=new Date(p.y,p.mo-1,p.d).getDay();return`<div class="ev"><div class="day"><b>${p.d}</b>${(lang?MON:MONH)[p.mo-1]}<br><span>${esc(WD[wd][lang])}</span></div>
+<div><h3>${esc(pk([e[0],e[1]]))}</h3><div class="m">⏰ ${t("arrive")} <span class="tm">${esc(fmtT(e[3]))}</span></div><div class="m">📍 ${esc(e[4]||"—")}</div>${e[5]?`<div class="m">🛠 ${esc(e[5])}</div>`:""}
+<div class="row"><a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">${t("gcal")}</a>${e[4]?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e[4])}" target="_blank" rel="noopener">🗺️ Map</a>`:""}</div></div></div>`}).join("")}</section>
+<section class="card"><h2>${t("remT")}</h2><p class="note">${t("remH")}</p><div class="chips">${RM.map(([k,m])=>`<button class="chip" data-m="${m}" aria-pressed="${sel.has(m)}">${sel.has(m)?"✓ ":""}${t(k)}</button>`).join("")}</div>
+<button class="btn pri" id="icsBtn" style="width:100%">${t("ics")}</button><p class="note">${t("tip")}</p></section>
+${D.c||ph?`<section class="card"><h2>${t("contact")}</h2><div>${esc(D.c||"")}${ph?" · "+esc(ph):""}</div><div class="row">${ph?`<a class="btn" href="tel:${ph}">${t("call")}</a><a class="btn wa" href="https://wa.me/${num}?text=${encodeURIComponent(t("okMsg"))}" target="_blank" rel="noopener">${t("wa")}</a>`:""}</div></section>`:""}`;
+document.title=(lang?"Booking · ":"बुकिंग · ")+D.f;
+$("icsBtn").onclick=()=>{const b=new Blob([ics()],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="wedding-booking.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=+b.dataset.m;sel.has(m)?sel.delete(m):sel.add(m);render()});
+$("lhi").onclick=()=>{lang=0;render()};$("len").onclick=()=>{lang=1;render()};
+render();
+}
+</script>
+</body>
+</html>
