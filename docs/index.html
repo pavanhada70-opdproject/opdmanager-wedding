@@ -165,6 +165,45 @@ textarea{min-height:120px}
 #login form,#login>div{border-radius:24px}
 .ltabs{display:flex;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin:4px 0 6px}.ltabs>*{flex:1;border:0;background:none;border-radius:10px;min-height:42px;font-weight:700;color:var(--mute);display:grid;place-items:center;text-decoration:none;font-size:14px;text-align:center;padding:0 4px}.ltabs [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .permrow{padding:10px 0;border-top:1px solid var(--line)}.permrow:first-child{border-top:0}
+/* Easy mode */
+.mic svg{display:block}
+.helpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.hb{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:42px;font-weight:700;font-size:15px;color:var(--ink)}
+.legend{font-size:13px;color:var(--mute);font-weight:600;white-space:pre}
+.btn.big1{width:100%;min-height:60px;font-size:19px;margin:10px 0 4px;border-radius:16px}
+.today{border:2px solid color-mix(in srgb,var(--gold) 60%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 10%,var(--card)),var(--card))}
+.td{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:17px;font-weight:500;margin:0}
+.td input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--leaf)}
+.td.big2{font-size:18px}.td .cd{font-size:26px;color:var(--red);white-space:nowrap;text-align:right;line-height:1}.td .cd small{font-size:12px;display:block;color:var(--mute)}
+.dt{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}.dt.r{background:#d92d20}.dt.y{background:#f5b400}.dt.g{background:#1f9d55}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);font-size:18px;padding:12px;text-align:center}
+.tile .ic{font-size:44px;line-height:1}.tile:active{transform:scale(.97)}
+.tile .bd{position:absolute;top:10px;right:10px;background:#d92d20;color:#fff;border-radius:999px;min-width:28px;height:28px;font-size:14px;font-weight:800;display:grid;place-items:center;padding:0 7px}
+/* colour status: green done, yellow pending, red needs action */
+.t0{background:#fde2df!important;color:#a3160b!important}.t1{background:#fff1c2!important;color:#7a5200!important}.t2,.t3{background:#d7f5e2!important;color:#0f6b36!important}
+.item:has(>.tag.t0){border-left:6px solid #d92d20;padding-left:10px}.item:has(>.tag.t1){border-left:6px solid #f5b400;padding-left:10px}.item:has(>.tag.t2),.item:has(>.tag.t3){border-left:6px solid #1f9d55;padding-left:10px}
+.task.done{border-left:6px solid #1f9d55;padding-left:8px}
+/* wizard */
+#wz{width:min(520px,96vw)}
+.dots{display:flex;gap:6px;margin:6px 0}.dots i{flex:1;height:6px;border-radius:9px;background:var(--line)}.dots i.ok{background:#1f9d55}.dots i.on{background:var(--red)}
+.bigin,#wz .field input{font-size:22px!important;min-height:60px!important}
+.stepper{display:flex;gap:12px;align-items:center;justify-content:center}.stepper .btn{font-size:32px;min-width:70px;min-height:70px}.stepper input{width:120px;text-align:center;font-size:36px;font-weight:800;min-height:70px}
+.bigchips .chip{font-size:17px;min-height:50px;padding:8px 18px}
+.rev{display:grid;gap:8px}.revrow{display:grid;grid-template-columns:1fr auto;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:10px 14px}.revrow small{grid-column:1;color:var(--mute)}.revrow b{grid-column:1;font-size:18px}.revrow span{grid-row:1/3;grid-column:2;align-self:center}
+.ezol{font-size:18px;line-height:1.5;padding-left:22px}.ezol li{margin:8px 0}
+.vid{background:#1d1724;color:#fff;border-radius:16px;min-height:150px;display:grid;place-items:center;font-size:18px;font-weight:700;margin:12px 0}
+/* PIN lock */
+#lock:not([hidden]){position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#b0124a,#7c1d6f 55%,#2a1240);display:grid;place-items:center;color:#fff}
+.lkbox{text-align:center;width:min(340px,92vw)}.lkbox h2{color:#fff;margin:6px 0 14px}
+.pindots{display:flex;gap:16px;justify-content:center;margin:8px 0}.pindots i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}.pindots i.on{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.pad button{width:72px;height:72px;justify-self:center;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:28px;font-weight:700}
+#lock .hb{background:#ffffff26;color:#fff;border-color:#ffffff55}
+/* big text + high contrast */
+html.bigt body{zoom:1.18}
+html.hc{--mute:light-dark(#2b2431,#ece4f2);--line:light-dark(#7d7287,#8d8397);--bg:light-dark(#ffffff,#000000);--card2:light-dark(#ffffff,#111);--soft:light-dark(#f1e6ee,#2a2130)}
+html.hc body{font-weight:500}html.hc .note,html.hc small{color:var(--ink)}html.hc .card,html.hc .stat,html.hc .tile{border-width:2px}
 </style>
 </head>
 <body>
@@ -212,9 +251,9 @@ textarea{min-height:120px}
     <summary><span class="mic" aria-hidden="true">+</span><span data-t="addGuest">नया मेहमान जोड़ें</span></summary>
     <form id="gform">
       <label for="gName" data-t="name">नाम*</label>
-      <div class="field"><input id="gName" required><button type="button" class="mic" data-mic="gName" aria-label="voice">🎤</button></div>
+      <div class="field"><input id="gName" required><button type="button" class="mic" data-mic="gName" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
       <label for="gPlace" data-t="place">गाँव / शहर*</label>
-      <div class="field"><input id="gPlace" list="plist" required><button type="button" class="mic" data-mic="gPlace" aria-label="voice">🎤</button></div>
+      <div class="field"><input id="gPlace" list="plist" required><button type="button" class="mic" data-mic="gPlace" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
       <datalist id="plist"></datalist>
       <div class="row">
         <div class="grow"><label for="gCount" data-t="expected">अनुमानित मेहमान*</label><input id="gCount" type="number" min="1" value="1" required inputmode="numeric"></div>
@@ -256,14 +295,14 @@ textarea{min-height:120px}
   </div>
   <form class="card" id="nform">
     <label for="nItem" data-t="item">क्या चाहिए*</label>
-    <div class="field"><input id="nItem" required data-tp="itemPh"><button type="button" class="mic" data-mic="nItem" aria-label="voice">🎤</button></div>
+    <div class="field"><input id="nItem" required data-tp="itemPh"><button type="button" class="mic" data-mic="nItem" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
     <div class="row">
       <div class="grow"><label for="nQty" data-t="qty">कितना</label><input id="nQty" data-tp="qtyPh"></div>
       <div class="grow"><label for="nFn" data-t="forFn">किस कार्यक्रम के लिए</label><select id="nFn"></select></div>
     </div>
     <label for="nVen" data-t="sendTo">किस इवेंट मैनेजर को भेजें</label><select id="nVen"></select>
     <label for="nTo" data-t="deliverTo">कहाँ पहुंचाना है</label>
-    <div class="field"><input id="nTo" list="tolist"><button type="button" class="mic" data-mic="nTo" aria-label="voice">🎤</button></div>
+    <div class="field"><input id="nTo" list="tolist"><button type="button" class="mic" data-mic="nTo" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
     <datalist id="tolist"></datalist>
     <p class="row" style="margin-top:14px"><button class="btn" data-t="add">जोड़ें</button></p>
   </form>
@@ -293,9 +332,9 @@ textarea{min-height:120px}
   <h2 id="sdT" style="font-size:26px"></h2>
   <div class="row"><div class="grow"><label for="sTime" data-t="arrive">पहुंचने का समय</label><input id="sTime" type="time"></div></div>
   <label for="sPlace" data-t="venue">स्थान</label>
-  <div class="field"><input id="sPlace"><button type="button" class="mic" data-mic="sPlace" aria-label="voice">🎤</button></div>
+  <div class="field"><input id="sPlace"><button type="button" class="mic" data-mic="sPlace" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
   <label for="sNote" data-t="snote">काम / टिप्पणी</label>
-  <div class="field"><input id="sNote"><button type="button" class="mic" data-mic="sNote" aria-label="voice">🎤</button></div>
+  <div class="field"><input id="sNote"><button type="button" class="mic" data-mic="sNote" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
   <p class="row" style="margin-top:14px"><button class="btn" value="save" data-t="save">सेव करें</button><button class="btn alt" value="cancel" formnovalidate data-t="cancel">रद्द करें</button></p>
 </form></dialog>
 
@@ -304,7 +343,7 @@ textarea{min-height:120px}
   <div class="card"><div class="row"><b class="grow" id="tprog"></b></div><div class="bar" style="margin-top:8px"><i id="tbar"></i></div></div>
   <form class="card" id="tform">
     <label for="tNew" data-t="newTask">नया काम</label>
-    <div class="field"><input id="tNew" required><button type="button" class="mic" data-mic="tNew" aria-label="voice">🎤</button><button class="btn" data-t="add">जोड़ें</button></div>
+    <div class="field"><input id="tNew" required><button type="button" class="mic" data-mic="tNew" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button><button class="btn" data-t="add">जोड़ें</button></div>
   </form>
   <div id="tlist"></div>
 </div></section>
@@ -319,7 +358,7 @@ textarea{min-height:120px}
     <div class="card row"><div class="grow"><small data-t="hlCard">मुख्य पेज की हेडलाइन</small><br><b id="hlNow" style="font-size:20px"></b></div><button type="button" class="btn alt" id="hlChange" data-t="change">बदलें</button></div>
     <form class="card" id="sgForm">
       <label for="sgTxt" data-t="sgAsk">क्या चाहिए या क्या सुझाव है?*</label>
-      <div class="field"><input id="sgTxt" required><button type="button" class="mic" data-mic="sgTxt" aria-label="voice">🎤</button></div>
+      <div class="field"><input id="sgTxt" required><button type="button" class="mic" data-mic="sgTxt" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
       <div class="chips" style="margin-top:10px"><button type="button" class="chip" data-sgk="item" id="sgkItem" aria-pressed="true" data-t="kItem">सामान चाहिए</button><button type="button" class="chip" data-sgk="idea" id="sgkIdea" aria-pressed="false" data-t="kIdea">सुझाव / काम</button></div>
       <p class="row" style="margin-top:12px"><button class="btn" data-t="sendHead">मुखिया को भेजें</button></p>
     </form>
@@ -331,7 +370,7 @@ textarea{min-height:120px}
     <p class="note" data-t="famHelp">हर सदस्य एक बार परिवार का कोड डालकर अपना नाम चुनता है। ऊपर अपने नाम पर दबाकर बदल सकते हैं।</p>
     <div class="card" id="famList"></div>
     <form class="card" id="famForm"><label for="fName" data-t="name">नाम*</label>
-      <div class="field"><input id="fName" required><button type="button" class="mic" data-mic="fName" aria-label="voice">🎤</button></div>
+      <div class="field"><input id="fName" required><button type="button" class="mic" data-mic="fName" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
       <label for="fPhone" data-t="phone">फ़ोन (व्हाट्सऐप)</label><input id="fPhone" type="tel" inputmode="tel">
       <p class="row" style="margin-top:12px"><button class="btn" data-t="addMember">सदस्य जोड़ें</button></p></form>
   </div>
@@ -346,9 +385,9 @@ textarea{min-height:120px}
     <div class="grid" id="shStats"></div>
     <form class="card" id="shForm">
       <label for="shName" data-t="giver">किसने दिया*</label>
-      <div class="field"><input id="shName" required><button type="button" class="mic" data-mic="shName" aria-label="voice">🎤</button></div>
+      <div class="field"><input id="shName" required><button type="button" class="mic" data-mic="shName" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
       <div class="row"><div class="grow"><label for="shPlace" data-t="place">गाँव / शहर*</label><input id="shPlace" list="plist"></div><div class="grow"><label for="shAmt" data-t="amount">रकम (₹)</label><input id="shAmt" type="number" min="0" inputmode="numeric"></div></div>
-      <div class="row"><div class="grow"><label for="shFn" data-t="forFn">किस कार्यक्रम के लिए</label><select id="shFn"></select></div><div class="grow"><label for="shGift" data-t="gift">उपहार</label><div class="field"><input id="shGift"><button type="button" class="mic" data-mic="shGift" aria-label="voice">🎤</button></div></div></div>
+      <div class="row"><div class="grow"><label for="shFn" data-t="forFn">किस कार्यक्रम के लिए</label><select id="shFn"></select></div><div class="grow"><label for="shGift" data-t="gift">उपहार</label><div class="field"><input id="shGift"><button type="button" class="mic" data-mic="shGift" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div></div></div>
       <p class="row" style="margin-top:12px"><button class="btn" data-t="add">जोड़ें</button></p></form>
     <div class="card"><input id="shSearch" type="search"><div id="shList"></div></div>
   </div>
@@ -357,7 +396,7 @@ textarea{min-height:120px}
     <div class="grid" id="exStats"></div>
     <form class="card" id="exForm">
       <label for="exWhat" data-t="exWhat">किस पर खर्च*</label>
-      <div class="field"><input id="exWhat" required><button type="button" class="mic" data-mic="exWhat" aria-label="voice">🎤</button></div>
+      <div class="field"><input id="exWhat" required><button type="button" class="mic" data-mic="exWhat" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
       <div class="row"><div class="grow"><label for="exAmt" data-t="amount">रकम (₹)</label><input id="exAmt" type="number" min="1" required inputmode="numeric"></div><div class="grow"><label for="exCat" data-t="exCat">किस तरह का</label><select id="exCat"></select></div></div>
       <p class="row" style="margin-top:12px"><button class="btn" data-t="add">जोड़ें</button></p></form>
     <div class="card" id="exList"></div>
@@ -382,7 +421,7 @@ textarea{min-height:120px}
   <div id="lstep2" hidden>
    <p style="margin:0 0 6px"><b data-t="whoAreYou"></b></p><div class="chips" id="ljoinList"></div>
    <p class="note" data-t="orNew"></p>
-   <label for="lname" data-t="yourName"></label><div class="field"><input id="lname"><button type="button" class="mic" data-mic="lname" aria-label="voice">🎤</button></div>
+   <label for="lname" data-t="yourName"></label><div class="field"><input id="lname"><button type="button" class="mic" data-mic="lname" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
    <label for="lrel" data-t="relation"></label><select id="lrel"></select>
   </div>
   <p class="warn" id="lerr" role="alert"></p>
@@ -452,7 +491,7 @@ textarea{min-height:120px}
   <h2 id="vdT" style="font-size:26px"></h2>
   <label for="vCat" data-t="category">श्रेणी*</label><select id="vCat"></select>
   <label for="vName" data-t="vname">इवेंट मैनेजर का नाम*</label>
-  <div class="field"><input id="vName"><button type="button" class="mic" data-mic="vName" aria-label="voice">🎤</button></div>
+  <div class="field"><input id="vName"><button type="button" class="mic" data-mic="vName" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
   <div class="row"><div class="grow"><label for="vPhone" data-t="phone">फ़ोन</label><input id="vPhone" type="tel" inputmode="tel"></div><div class="grow"><label for="vPhone2" data-t="phone2">दूसरा नंबर</label><input id="vPhone2" type="tel" inputmode="tel"></div></div>
   <details id="vAlsoD" style="margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:8px 12px"><summary style="font-weight:700;cursor:pointer"><span data-t="alsoP">यह और क्या-क्या देता है?</span> <span id="vAlsoN" class="tag"></span></summary><p class="note" data-t="alsoHelp" style="margin:6px 0"></p><div class="chips" id="vAlso"></div></details>
   <label for="vInc" data-t="incharge">ज़िम्मेदार</label><select id="vInc"></select>
@@ -463,7 +502,7 @@ textarea{min-height:120px}
   </div>
   <p class="note" id="vDue"></p>
   <label for="vNote" data-t="vNoteL">बुकिंग की जानकारी / टिप्पणी</label>
-  <div class="field"><textarea id="vNote" rows="3"></textarea><button type="button" class="mic" data-mic="vNote" aria-label="voice">🎤</button></div>
+  <div class="field"><textarea id="vNote" rows="3"></textarea><button type="button" class="mic" data-mic="vNote" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div>
   <p class="row" style="margin-top:14px"><button class="btn" value="save" data-t="save">सेव करें</button><button class="btn alt" value="cancel" formnovalidate data-t="cancel">रद्द करें</button></p>
   <p style="margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px"><button type="button" class="btn alt" id="vDel" style="width:100%;color:#b3261e;border-color:#f3c7c3"></button></p>
 </form></dialog>
@@ -474,7 +513,7 @@ textarea{min-height:120px}
   <p class="note" id="askHelp">बोलें या लिखें, जैसे "नया मेहमान जोड़ना है", "हलवाई का नंबर", "शगुन लिखना है"।</p>
   <div style="display:flex;gap:8px;align-items:center;margin:10px 0">
     <input id="askIn" autocomplete="off" style="flex:1">
-    <button type="button" class="mic" id="askMic" aria-label="voice">🎤</button>
+    <button type="button" class="mic" id="askMic" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button>
   </div>
   <p id="askMsg" class="note" style="min-height:1.4em"></p>
   <div class="chips" id="askChips" style="margin:8px 0 12px"></div>
@@ -483,7 +522,7 @@ textarea{min-height:120px}
 <dialog id="hlDlg"><form id="hlForm" method="dialog">
   <h2 id="hlT" style="font-size:24px"></h2><p class="note" id="hlHelp"></p>
   <div class="chips" style="margin:14px 0"><button type="button" class="chip" data-hlm="family" id="hlmF"></button><button type="button" class="chip" data-hlm="count" id="hlmC"></button></div>
-  <div id="hlNameBox"><label for="hlName" id="hlNameL"></label><div class="field"><input id="hlName" maxlength="40" autocomplete="off"><button type="button" class="mic" data-mic="hlName" aria-label="voice">🎤</button></div></div>
+  <div id="hlNameBox"><label for="hlName" id="hlNameL"></label><div class="field"><input id="hlName" maxlength="40" autocomplete="off"><button type="button" class="mic" data-mic="hlName" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg></button></div></div>
   <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" type="submit" id="hlSave"></button><button class="btn alt" type="button" id="hlX"></button></div>
 </form></dialog>
 <script>
@@ -839,7 +878,7 @@ $("grSave").onclick=()=>{let gr=grCur;const nm=$("grName").value.trim();if(!gr){
  else gr=grps().find(x=>x.id===gr.id)||gr;if(isHead()){if(nm)gr.name=nm;gr.fns=[...grFnSel]}
  S.guests.forEach(g=>{const has=inGrp(g,gr),want=grMemSel.has(String(g.id));if(has!==want)g.grp=want?[...(g.grp||[]),gr.id]:(g.grp||[]).filter(x=>x!==gr.id)});
  save();$("grEd").close();renderGuests();toast(t("saved"))};
-$("grDel").onclick=()=>{if(!grCur||!confirm(t("grpDel")+"?"))return;S.grps=grps().filter(x=>x.id!==grCur.id);S.guests.forEach(g=>{if(inGrp(g,grCur))g.grp=g.grp.filter(x=>x!==grCur.id)});save();$("grEd").close();renderGuests()};
+$("grDel").onclick=async()=>{if(!grCur||!(await askYes(t("grpDel")+"?",grCur.name,t("grpDel"))))return;S.grps=grps().filter(x=>x.id!==grCur.id);S.guests.forEach(g=>{if(inGrp(g,grCur))g.grp=g.grp.filter(x=>x!==grCur.id)});save();$("grEd").close();renderGuests()};
 $("grpNew").onclick=()=>openGrEd(null);
 const GSK=["inv","tom","today","thanks"];
 function gsText(){const E=L(),f=FN.find(x=>x.k===gsF)||GFN[0],dt=`${f.d} ${E?"March":"मार्च"} 2027 (${pick(f.wd)})`,pl=pick(f.venue),hm0=/home|घर/i.test(pl)&&S.wd&&S.wd.addr,map="https://maps.google.com/?q="+encodeURIComponent([hm0?S.wd.addr:pl,S.wd&&S.wd.city].filter(Boolean).join(", "));
@@ -1227,6 +1266,208 @@ $("askChips").onclick=e=>{const b=e.target.closest("[data-ask]");if(!b)return;co
 $("askDlg").addEventListener("close",()=>cur.stop());
 texts();const _render=render;render=function(){_render.apply(this,arguments);texts()};
 window.__askMatch=match;
+})();
+/* ===== Easy mode for village users: tiles, today's work, guided add, read aloud, help, big text, PIN lock, plain confirm ===== */
+(function(){
+const MIC='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg>';
+Object.assign(T,{
+ undo:["↩ वापस लाएं","↩ Undo"],
+ ezHelp:["▶ कैसे चलाएं","▶ How to use"],ezSay:["🔊 सुनें","🔊 Read aloud"],ezSet:["⚙️ आसान सेटिंग","⚙️ Easy settings"],ezStop:["⏹ रोकें","⏹ Stop"],
+ lgOk:["🟢 हो गया","🟢 Done"],lgWait:["🟡 बाकी","🟡 Pending"],lgUrg:["🔴 जल्दी करें","🔴 Do soon"],
+ tdT:["आज का काम","Today's work"],tdHi:["🙏 नमस्ते","🙏 Namaste"],tdNext:["अगला कार्यक्रम","Next function"],tdToday:["आज है!","Today!"],tdDays:["दिन बाकी","days left"],
+ tdNone:["✅ आपके लिए अभी कोई काम बाकी नहीं","✅ Nothing pending for you right now"],tdBook:["बुक करना है","to book"],tdPick:["को लेने जाना है","to pick up"],
+ tdNeeds:["सामान इवेंट मैनेजर को भेजना बाकी","items still to send to event managers"],tdInv:["मेहमानों को न्योता भेजना बाकी","guests not invited yet"],tdSugg:["सुझाव आपके फ़ैसले के लिए","suggestions waiting for you"],tdTask:["काम","Task"],tdMore:["और काम","more tasks"],
+ tiG:["मेहमान","Guests"],tiV:["इवेंट मैनेजर","Event Managers"],tiF:["कार्यक्रम","Functions"],tiT:["काम","Tasks"],tiS:["शगुन","Shagun"],tiE:["खर्च","Expenses"],tiN:["सामान","Needs"],tiM:["और","More"],tiI:["ऐप इंस्टॉल करें","Install app"],
+ wzAddG:["➕ मेहमान जोड़ें (आसान तरीका)","➕ Add guest (easy steps)"],wzAddV:["➕ इवेंट मैनेजर जोड़ें (आसान तरीका)","➕ Add event manager (easy steps)"],
+ wzStep:["कदम","Step"],wzOf:["में से","of"],wzBack:["← पीछे","← Back"],wzNext:["आगे →","Next →"],wzSkip:["छोड़ें","Skip"],wzSave:["✅ सेव करें","✅ Save"],wzCheck:["एक बार देख लें","Check once"],
+ wzGName:["मेहमान का नाम क्या है?","What is the guest's name?"],wzGNameTip:["माइक दबाकर एक साथ बोल सकते हैं: “रमेश, खेड़ी गांव, 5 लोग”","Tap the mic and say it all at once: “Ramesh, Khedi village, 5 people”"],
+ wzGPlace:["किस गांव / शहर से हैं?","Which village or town?"],wzGN:["कितने लोग आएंगे?","How many people will come?"],wzPhone:["फ़ोन नंबर (न हो तो छोड़ें)","Phone number (skip if you don't have it)"],
+ wzContacts:["📇 फ़ोन की लिस्ट से चुनें","📇 Pick from phone contacts"],
+ wzVCat:["कौन सा इवेंट मैनेजर?","Which kind of event manager?"],wzVName:["दुकान / व्यक्ति का नाम?","Shop or person's name?"],wzVTot:["कुल कितने में तय हुआ? (₹)","Total price agreed? (₹)"],wzVAdv:["एडवांस कितना दिया? (₹)","Advance paid? (₹)"],
+ wzNeed:["यह भरना ज़रूरी है","Please fill this in"],
+ cfYes:["हाँ","Yes"],cfNo:["नहीं, रहने दें","No, keep it"],
+ ezLang:["भाषा (सिर्फ़ इस फ़ोन पर)","Language (this phone only)"],ezBig:["बड़े अक्षर","Big text"],ezHc:["गहरे रंग (साफ़ दिखे)","High contrast"],ezOn:["चालू","On"],ezOff:["बंद","Off"],
+ ezStay:["आप इस फ़ोन पर लॉग इन रहेंगे। बार-बार पासवर्ड नहीं डालना पड़ेगा।","You stay signed in on this phone. No need to type the password again."],
+ ezPin:["🔒 4 अंक का PIN (ऐप खोलने पर पूछेगा)","🔒 4-digit PIN (asked when the app opens)"],ezPinSet:["PIN लगाएं","Set PIN"],ezPinOff:["PIN हटाएं","Remove PIN"],ezPinNew:["नया 4 अंक का PIN डालें","Enter a new 4-digit PIN"],ezPinAgain:["वही PIN फिर से डालें","Enter the same PIN again"],ezPinBad:["PIN मेल नहीं खाया","PINs didn't match"],ezPinDone:["PIN लग गया","PIN set"],
+ ezShare:["📤 परिवार को ऐप का लिंक व्हाट्सऐप पर भेजें","📤 Send the app link to family on WhatsApp"],ezShareMsg:["हमारी शादी का ऐप खोलें 👇","Open our wedding app 👇"],
+ lkT:["PIN डालें","Enter PIN"],lkBad:["गलत PIN","Wrong PIN"],lkForgot:["PIN भूल गए? फिर से लॉग इन करें","Forgot PIN? Log in again"],
+ vidSoon:["▶ वीडियो जल्द आएगा","▶ Video coming soon"],
+});
+const H={
+ home:[["सबसे ऊपर “आज का काम” है: आपको क्या करना है, वह यहां दिखेगा।","At the top is “Today's work”: what you need to do."],["बड़े चित्र वाले बटन दबाकर कोई भी हिस्सा खोलें।","Tap a big picture button to open any part."],["🔊 दबाएं तो फ़ोन पढ़कर सुनाएगा।","Tap 🔊 and the phone reads it aloud."]],
+ guests:[["“➕ मेहमान जोड़ें” दबाएं, एक-एक सवाल का जवाब दें।","Tap “➕ Add guest” and answer one question at a time."],["हरे बटन से व्हाट्सऐप पर न्योता भेजें।","Use the green button to send the invite on WhatsApp."],["रंग: 🔴 न्योता नहीं गया, 🟡 भेज दिया, 🟢 कार्ड दिया / आना पक्का।","Colours: 🔴 not invited, 🟡 sent, 🟢 card given / confirmed."]],
+ needs:[["जो सामान चाहिए, बोलकर या लिखकर जोड़ें।","Add what you need by speaking or typing."],["ऐप सही इवेंट मैनेजर चुन लेगा। एक बटन से पूरी लिस्ट व्हाट्सऐप पर जाएगी।","The app picks the right event manager. One button sends the whole list on WhatsApp."],["सामान आ जाए तो ✓ लगा दें।","Tick ✓ when the items arrive."]],
+ vendors:[["“➕ इवेंट मैनेजर जोड़ें” दबाएं: काम, नाम, फ़ोन, पैसे।","Tap “➕ Add event manager”: type, name, phone, money."],["एडवांस डालते ही वह “बुक” हो जाएगा।","Once you enter an advance it shows as booked."],["रंग: 🔴 ढूंढना है, 🟡 बात चल रही, 🟢 बुक।","Colours: 🔴 to find, 🟡 talking, 🟢 booked."]],
+ schedule:[["हर कार्यक्रम की तारीख, समय और जगह यहां है।","Every function's date, time and place is here."],["कौन सा इवेंट मैनेजर कब पहुंचेगा, यह भी दिखता है।","It also shows when each event manager arrives."],["⏰ से उन्हें याद दिलाने का संदेश भेजें।","Send them a reminder with ⏰."]],
+ tasks:[["हर कार्यक्रम के काम की लिस्ट।","A to-do list for each function."],["काम हो जाए तो ☑ दबाएं।","Tick ☑ when a task is done."],["👤 दबाकर किसी को काम सौंपें।","Tap 👤 to give a task to someone."]],
+ more:[["शगुन, खर्च, परिवार और ठहरने की जानकारी यहां है।","Shagun, expenses, family and stay details are here."],["ऊपर के बटन से हिस्सा चुनें।","Pick a part with the buttons at the top."],["कुछ गलती से हट जाए तो “↩ वापस लाएं” दबाएं।","If you remove something by mistake, tap “↩ Undo”."]],
+};
+const VIEWS=["home","guests","needs","vendors","schedule","tasks","more"];
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+/* --- standard mic icon everywhere, and a mic on every text box --- */
+function micAll(root){(root||document).querySelectorAll("input,textarea").forEach(f=>{
+ const ty=(f.getAttribute("type")||"text").toLowerCase();if(!["text","tel","number","search"].includes(ty)&&f.tagName!=="TEXTAREA")return;
+ if(ty==="search"||f.closest("#login")&&f.id!=="lname"||f.closest("#lock")||f.dataset.nomic!==undefined||f.readOnly||f.hidden)return;
+ const p=f.parentElement;if(p.querySelector(":scope>.mic"))return;if(!f.id)f.id="ez"+Math.random().toString(36).slice(2,8);
+ const w=document.createElement("div");w.className="field";if(f.classList.contains("grow")){w.className+=" grow";f.classList.remove("grow")}p.insertBefore(w,f);w.appendChild(f);
+ const b=document.createElement("button");b.type="button";b.className="mic";b.dataset.mic=f.id;b.setAttribute("aria-label","voice");w.appendChild(b)});
+ (root||document).querySelectorAll("button.mic").forEach(b=>{if(!b.querySelector("svg"))b.innerHTML=MIC})}
+
+/* speech numbers: "paanch", "पांच", "five" -> 5 */
+const NW={"एक":1,"दो":2,"तीन":3,"चार":4,"पांच":5,"पाँच":5,"छह":6,"छः":6,"छे":6,"सात":7,"आठ":8,"नौ":9,"दस":10,"ग्यारह":11,"बारह":12,"पंद्रह":15,"बीस":20,"पच्चीस":25,"तीस":30,"चालीस":40,"पचास":50,"सौ":100,
+ ek:1,do:2,teen:3,char:4,chaar:4,paanch:5,panch:5,chhah:6,che:6,saat:7,aath:8,nau:9,das:10,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twenty:20};
+const toNum=s=>{s=String(s||"").trim();const d=s.replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c)).match(/\d+/);if(d)return+d[0];for(const w of s.toLowerCase().split(/\s+/))if(NW[w])return NW[w];return 0};
+/* "Ramesh, Khedi gaon, 5 log" -> {name, place, n} */
+const PLW="गांव|गाँव|ग्राम|गाव|शहर|से|वाले|gaon|gaanv|gav|gaav|village|se|wale|town|city";
+function parseGuest(s){s=String(s||"").replace(/[।|]/g,",").trim();let n=0,m;
+ const cntRe=new RegExp("(\\d+|[०-९]+|"+Object.keys(NW).join("|")+")\\s*(लोग|आदमी|जन|सदस्य|मेंबर|log|aadmi|jan|people|persons?|members?)","i");
+ if((m=s.match(cntRe))){n=toNum(m[1]);s=(s.slice(0,m.index)+s.slice(m.index+m[0].length)).trim()}
+ let parts=s.split(",").map(x=>x.trim()).filter(Boolean),name="",place="";
+ const strip=x=>x.replace(new RegExp("\\s+("+PLW+")$","i"),"").trim();
+ if(parts.length>=2){name=parts[0];place=strip(parts[1])}
+ else if((m=s.match(/^(.+?)\s+(?:from|of)\s+(.+)$/i))){name=m[1];place=m[2]}
+ else{const w=s.split(/\s+/),i=w.findIndex((x,j)=>j>0&&new RegExp("^("+PLW+")$","i").test(x));if(i>0){place=w[i-1];name=w.slice(0,i-1).join(" ")}else name=s}
+ return{name:name.trim(),place,n,hit:!!(n||place)}}
+let micField=null;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mic]");if(!b)return;micField=b.dataset.mic;const f=$(b.dataset.mic);if(!f)return;const ty=(f.getAttribute("type")||"").toLowerCase();
+ if(ty!=="number"&&ty!=="tel")return;e.stopPropagation();e.preventDefault();if(cur.r){cur.stop();return}
+ recog(b,f,s=>{const dg=s.replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c));f.value=ty==="tel"?dg.replace(/[^\d+]/g,""):(dg.match(/\d+/)?dg.match(/\d+/)[0]:toNum(s)||f.value);f.dispatchEvent(new Event("input",{bubbles:true}))})},true);
+$("gName").addEventListener("input",()=>{if(micField!=="gName")return;micField=null;const p=parseGuest($("gName").value);if(!p.hit)return;$("gName").value=p.name;if(p.place)$("gPlace").value=p.place;if(p.n)$("gCount").value=p.n});
+
+/* --- read aloud --- */
+function say(txt){const ss=window.speechSynthesis;if(!ss){toast(t("noSpeech"));return}if(ss.speaking){ss.cancel();return}
+ const u=new SpeechSynthesisUtterance(String(txt).replace(/[🔴🟡🟢✅⏰📍👤🚉🛒🙏📅]/gu," ").slice(0,1800));u.lang=L()?"en-IN":"hi-IN";u.rate=.92;
+ const v=ss.getVoices().find(x=>x.lang===u.lang)||ss.getVoices().find(x=>x.lang.startsWith(L()?"en":"hi"));if(v)u.voice=v;ss.speak(u)}
+function viewText(k){if(k==="home")return $("today").innerText;const v=$("v-"+k);if(!v)return"";const h=v.querySelector("h2");
+ const its=[...v.querySelectorAll(".item,.sched,.task")].filter(x=>x.offsetParent).slice(0,8).map(x=>x.innerText.replace(/\s+/g," ").replace(/✕|✎/g,"").trim());
+ return[(h?h.innerText:""),...its].join(". ")}
+
+/* --- help bar on each screen --- */
+$("v-home").querySelector(".hero").insertAdjacentHTML("beforebegin",`<div class="wrap" style="padding-bottom:0"><div class="card today" id="today"></div><div class="tiles" id="tiles"></div></div>`);
+VIEWS.forEach(k=>{const w=document.querySelector("#v-"+k+" .wrap");if(!w)return;const bar=document.createElement("div");bar.className="helpbar";
+ bar.innerHTML=`<button type="button" class="hb" data-ezhelp="${k}"></button>${k==="home"?"":`<button type="button" class="hb" data-ezsay="${k}"></button>`}<button type="button" class="hb" data-ezset="1"></button>${["guests","vendors","needs","tasks","home"].includes(k)?`<span class="legend" data-legend="1"></span>`:""}`;
+ const h=w.querySelector(":scope>h2");h?h.after(bar):w.prepend(bar)});
+const gb=document.createElement("button");gb.type="button";gb.className="btn big1";gb.dataset.ezwz="g";$("addG").before(gb);
+const vb=document.createElement("button");vb.type="button";vb.className="btn big1";vb.dataset.ezwz="v";$("addV").before(vb);
+
+document.body.insertAdjacentHTML("beforeend",`
+<dialog id="ezHelpDlg"><form method="dialog"><div class="row"><h2 class="grow" id="ezHT" style="margin:0"></h2><button class="tag" value="x" aria-label="close">✕</button></div>
+<div class="vid" id="ezVid"></div><ol id="ezHL" class="ezol"></ol><div class="row"><button type="button" class="btn grow" id="ezHSay"></button><button class="btn alt" value="x" data-t="close"></button></div></form></dialog>
+<dialog id="wz"><form method="dialog" id="wzF" novalidate><div class="row"><small class="grow" id="wzStep"></small><button class="tag" value="x" aria-label="close">✕</button></div>
+<div class="dots" id="wzDots"></div><h2 id="wzQ" style="font-size:24px;margin:6px 0"></h2><p class="note" id="wzTip"></p><div id="wzBody"></div><p class="warn" id="wzErr"></p>
+<div class="row" style="margin-top:14px"><button type="button" class="btn alt" id="wzBack"></button><button type="button" class="btn alt" id="wzSkip"></button><button type="button" class="btn grow" id="wzNext"></button></div></form></dialog>
+<dialog id="cfm"><form method="dialog"><h2 id="cfmT" style="font-size:22px"></h2><p id="cfmB" style="font-size:17px"></p><div class="row" style="margin-top:12px"><button class="btn grow" value="y" id="cfmY" style="background:#b3261e"></button><button class="btn alt grow" value="n" id="cfmN"></button></div></form></dialog>
+<dialog id="ezSetDlg"><form method="dialog" id="ezSetF"></form></dialog>
+<div id="lock" hidden><div class="lkbox"><div style="font-size:44px">💍</div><h2 id="lkT"></h2><div class="pindots" id="lkDots"></div><p class="warn" id="lkErr"></p><div class="pad" id="lkPad"></div><button type="button" class="hb" id="lkForgot"></button></div></div>`);
+micAll();
+
+/* --- plain-word confirm (returns a promise) --- */
+let cfmRes=null;
+function askYes(title,body,yes){$("cfmT").textContent=title;$("cfmB").textContent=body||"";$("cfmY").textContent=yes||t("cfYes");$("cfmN").textContent=t("cfNo");$("cfm").returnValue="";$("cfm").showModal();return new Promise(r=>cfmRes=r)}
+$("cfm").addEventListener("close",()=>{cfmRes&&cfmRes($("cfm").returnValue==="y");cfmRes=null});
+window.__askYes=askYes;window.askYes=askYes;
+/* toast: longer, clearer undo */
+const _toast=toast;toast=function(msg,undo){_toast(msg,undo);if(undo){clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").style.display="none",9000)}};
+
+/* --- today's work + big tiles --- */
+const dot=c=>`<i class="dt ${c}"></i>`;
+function nextFn(){const td=today();return FN.find(f=>!f.rest&&fdate(f.d)>=td)}
+function renderToday(){const me=S.me,nm=memName(me)||(ses&&ses.name)||"",nf=nextFn(),rows=[];
+ if(nf){const d=Math.round((fdate(nf.d)-today())/864e5);rows.push(`<a class="td big2" href="#schedule">📅 <span class="grow"><small>${t("tdNext")}</small><br><b>${esc(L()?nf.en:nf.hi)}</b> · ${nf.d} ${L()?"Mar":"मार्च"}</span><b class="cd">${d?d+" <small>"+t("tdDays")+"</small>":t("tdToday")}</b></a>`)}
+ const soonFn=nf&&(fdate(nf.d)-today())/864e5<=7;const at=allTasks();
+ if(!hid("vendors"))VL().filter(v=>v.inc==me&&v.st<2).forEach(v=>rows.push(`<a class="td" href="#vendors">${dot(catOf(v.cat)[3]===1?"r":"y")}<span class="grow"><b>${esc(v.name||vLabel(v))}</b> ${t("tdBook")}</span></a>`));
+ const mine=at.filter(x=>S.assign[x.id]==me&&!S.done[x.id]);
+ mine.slice(0,4).forEach(x=>rows.push(`<label class="td">${dot(soonFn&&nf&&x.grp===nf.k?"r":"y")}<input type="checkbox" data-task="${esc(x.id)}" aria-label="done"><span class="grow">${esc(pick(x.txt))}</span></label>`));
+ if(mine.length>4)rows.push(`<a class="td" href="#tasks">${dot("y")}<span class="grow">+${mine.length-4} ${t("tdMore")}</span></a>`);
+ if(!hid("guests"))S.guests.filter(g=>g.pickBy==me&&g.pick).forEach(g=>rows.push(`<a class="td" href="#more" data-mtab="stay">${dot("y")}<span class="grow">🚉 <b>${esc(g.name)}</b> ${t("tdPick")}${g.arr?" · "+esc(g.arr.slice(8)+"/"+g.arr.slice(5,7)):""}</span></a>`));
+ const np=S.needs.filter(n=>n.st===0).length;if(np&&!hid("needs"))rows.push(`<a class="td" href="#needs">${dot("y")}<span class="grow"><b>${np}</b> ${t("tdNeeds")}</span></a>`);
+ const ni=S.guests.filter(g=>g.st===0).length;if(ni&&!hid("guests"))rows.push(`<a class="td" href="#guests">${dot(soonFn?"r":"y")}<span class="grow"><b>${ni}</b> ${t("tdInv")}</span></a>`);
+ if(isHead()){const sg=S.sugg.filter(x=>x.st===0).length;if(sg)rows.push(`<a class="td" href="#more" data-mtab="head">${dot("y")}<span class="grow"><b>${sg}</b> ${t("tdSugg")}</span></a>`)}
+ $("today").innerHTML=`<div class="row"><h2 class="grow" style="margin:0">${t("tdHi")}${nm?" "+esc(nm)+(L()?" ji":" जी"):""}</h2><button type="button" class="hb" data-ezsay="home">${t("ezSay")}</button></div><p class="note" style="margin:2px 0 8px">${t("tdT")}</p>${rows.join("")}${rows.length<=1?`<p class="td">${t("tdNone")}</p>`:""}`;
+ const tl=[["guests","👥","tiG",S.guests.filter(g=>g.st===0).length,"#guests"],["vendors","🛠","tiV",VL().filter(v=>v.st<2).length,"#vendors"],["schedule","📅","tiF",0,"#schedule"],["tasks","✅","tiT",at.filter(x=>!S.done[x.id]).length,"#tasks"],
+  ["shagun","🎁","tiS",0,"#more","shagun"],["exp","💰","tiE",0,"#more","exp"],["needs","🛒","tiN",np,"#needs"],["more","⋯","tiM",0,"#more","family"]].filter(x=>!hid(x[0]));
+ $("tiles").innerHTML=tl.map(([k,ic,l,n,h,mt])=>`<a class="tile" href="${h}"${mt?` data-mtab="${mt}"`:""}><span class="ic">${ic}</span><b>${t(l)}</b>${n?`<span class="bd">${n}</span>`:""}</a>`).join("")+(window.wmCanInstall&&wmCanInstall()?`<button type="button" class="tile" data-ezinst="1"><span class="ic">📲</span><b>${t("tiI")}</b></button>`:"")}
+
+/* --- guided add (one question per screen) --- */
+let WZ=null;
+const wzSteps={
+ g:()=>[{k:"name",q:"wzGName",tip:"wzGNameTip",ty:"text",req:1,parse:1},{k:"place",q:"wzGPlace",ty:"text",req:1,sug:()=>[...new Set(S.guests.map(g=>g.place).filter(Boolean))].slice(0,10)},{k:"n",q:"wzGN",ty:"num",def:1},{k:"phone",q:"wzPhone",ty:"tel",opt:1}],
+ v:()=>[{k:"cat",q:"wzVCat",ty:"chips",req:1,opts:()=>CAT.map(c=>[c[0],L()?c[2]:c[1]])},{k:"name",q:"wzVName",ty:"text",req:1},{k:"phone",q:"wzPhone",ty:"tel",opt:1},{k:"total",q:"wzVTot",ty:"money",opt:1},{k:"paid",q:"wzVAdv",ty:"money",opt:1}]};
+function openWz(kind){WZ={kind,steps:wzSteps[kind](),i:0,val:{n:1}};drawWz();$("wz").showModal()}
+function drawWz(){const s=WZ.steps,i=WZ.i,last=i>=s.length;$("wzErr").textContent="";
+ $("wzStep").textContent=last?t("wzCheck"):`${t("wzStep")} ${i+1} ${t("wzOf")} ${s.length}`;
+ $("wzDots").innerHTML=s.map((_,j)=>`<i class="${j<i?"ok":j===i?"on":""}"></i>`).join("")+`<i class="${last?"on":""}"></i>`;
+ $("wzBack").textContent=t("wzBack");$("wzBack").hidden=i===0;$("wzSkip").textContent=t("wzSkip");$("wzSkip").hidden=last||!s[i].opt;$("wzNext").textContent=last?t("wzSave"):t("wzNext");$("wzNext").classList.toggle("wa",last);
+ if(last){$("wzQ").textContent=t("wzCheck");$("wzTip").textContent="";$("wzBody").innerHTML=`<div class="rev">${s.map((x,j)=>`<button type="button" class="revrow" data-wzgo="${j}"><small>${esc(t(x.q))}</small><b>${esc(wzShow(x))||"—"}</b><span>✎</span></button>`).join("")}</div>`;return}
+ const st=s[i],v=WZ.val[st.k]??(st.def??"");$("wzQ").textContent=t(st.q);$("wzTip").textContent=st.tip?t(st.tip):"";let h="";
+ if(st.ty==="chips")h=`<div class="chips bigchips">${st.opts().map(([k,l])=>`<button type="button" class="chip" data-wzc="${esc(k)}" aria-pressed="${v===k}">${esc(l)}</button>`).join("")}</div>`;
+ else if(st.ty==="num")h=`<div class="stepper"><button type="button" class="btn alt" data-wzn="-1">−</button><input id="wzIn" type="number" inputmode="numeric" min="1" data-nomic value="${esc(v||1)}"><button type="button" class="btn alt" data-wzn="1">+</button></div><div class="chips" style="justify-content:center;margin-top:10px">${[1,2,3,4,5,6,8,10].map(n=>`<button type="button" class="chip" data-wzq="${n}">${n}</button>`).join("")}</div>`;
+ else h=`<input id="wzIn" class="bigin" ${st.ty==="tel"?'type="tel" inputmode="numeric"':st.ty==="money"?'type="number" inputmode="numeric" min="0"':'type="text"'} value="${esc(v)}" autocomplete="off">${st.sug&&st.sug().length?`<div class="chips" style="margin-top:10px">${st.sug().map(p=>`<button type="button" class="chip" data-wzs="${esc(p)}">${esc(p)}</button>`).join("")}</div>`:""}${st.ty==="tel"&&"contacts" in navigator&&navigator.contacts.select?`<button type="button" class="btn alt" id="wzCt" style="margin-top:10px;width:100%">${t("wzContacts")}</button>`:""}`;
+ $("wzBody").innerHTML=h;micAll($("wzBody"));const f=$("wzIn");if(f){f.oninput=()=>wzInput(st,f);setTimeout(()=>f.focus(),60)}}
+function wzShow(x){const v=WZ.val[x.k];if(x.ty==="chips"){const o=x.opts().find(o=>o[0]===v);return o?o[1]:""}if(x.ty==="money")return v?rs(v):"";return v==null?"":String(v)}
+function wzInput(st,f){if(st.ty==="tel"){const d=f.value.replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c)).replace(/[^\d+]/g,"");if(d!==f.value)f.value=d}
+ if(st.ty==="money"&&micField==="wzIn"&&isNaN(+f.value)){f.value=toNum(f.value)||""}
+ if(st.parse&&micField==="wzIn"){micField=null;const p=parseGuest(f.value);if(p.hit){f.value=p.name;if(p.place)WZ.val.place=p.place;if(p.n)WZ.val.n=p.n}}
+ WZ.val[st.k]=st.ty==="num"||st.ty==="money"?(+f.value||0):f.value.trim()}
+function wzNext(){const s=WZ.steps,i=WZ.i;if(i>=s.length)return wzSave();const st=s[i],f=$("wzIn");if(f)wzInput(st,f);
+ if(st.req&&!String(WZ.val[st.k]??"").trim()){$("wzErr").textContent=t("wzNeed");return}WZ.i++;drawWz()}
+function wzSave(){const v=WZ.val;
+ if(WZ.kind==="g"){S.guests.unshift({id:Date.now(),name:v.name,place:v.place,n:Math.max(1,+v.n||1),phone:v.phone||"",side:0,fn:GFN.map(f=>f.k),st:0,room:0,pick:0,arr:"",arrT:"",by:S.me,grp:[]});save();$("wz").close();render();toast(t("saved")+": "+v.name)}
+ else{const paid=+v.paid||0;S.vendors.push({id:Date.now(),cat:v.cat,name:v.name,phone:v.phone||"",phone2:"",st:paid>0?2:1,total:+v.total||0,paid,inc:0,also:[],note:""});save();$("wz").close();render();toast(t("saved")+": "+v.name)}}
+$("wzNext").onclick=wzNext;$("wzBack").onclick=()=>{if(WZ.i>0){const f=$("wzIn");if(f&&WZ.i<WZ.steps.length)wzInput(WZ.steps[WZ.i],f);WZ.i--;drawWz()}};$("wzSkip").onclick=()=>{WZ.val[WZ.steps[WZ.i].k]="";WZ.i++;drawWz()};
+$("wzF").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="wzIn"){e.preventDefault();wzNext()}});
+$("wz").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.wzc!==undefined){WZ.val[WZ.steps[WZ.i].k]=d.wzc;WZ.i++;drawWz()}
+ else if(d.wzn){const f=$("wzIn");f.value=Math.max(1,(+f.value||1)+ +d.wzn);wzInput(WZ.steps[WZ.i],f)}
+ else if(d.wzq){const f=$("wzIn");f.value=d.wzq;wzInput(WZ.steps[WZ.i],f)}
+ else if(d.wzs!==undefined){const f=$("wzIn");f.value=d.wzs;wzInput(WZ.steps[WZ.i],f)}
+ else if(d.wzgo!==undefined){WZ.i=+d.wzgo;drawWz()}
+ else if(b.id==="wzCt"){try{const r=await navigator.contacts.select(["name","tel"],{multiple:false});if(r&&r[0]){const f=$("wzIn");f.value=(r[0].tel||[""])[0];wzInput(WZ.steps[WZ.i],f);if(WZ.kind==="g"&&!WZ.val.name&&r[0].name)WZ.val.name=r[0].name[0]}}catch(x){}}});
+
+/* --- easy settings: language, big text, contrast, PIN, share link, install --- */
+const applyLook=()=>{document.documentElement.classList.toggle("bigt",LS.get("wm_big")==="1");document.documentElement.classList.toggle("hc",LS.get("wm_hc")==="1")};applyLook();
+const onoff=(id,on)=>`<div class="chips"><button type="button" class="chip" data-ezo="${id}|1" aria-pressed="${on}">${t("ezOn")}</button><button type="button" class="chip" data-ezo="${id}|0" aria-pressed="${!on}">${t("ezOff")}</button></div>`;
+function drawSet(){const pin=!!LS.get("wm_pin");$("ezSetF").innerHTML=`<div class="row"><h2 class="grow" style="margin:0">${t("ezSet")}</h2><button class="tag" value="x" aria-label="close">✕</button></div>
+<label>${t("ezLang")}</label><div class="chips bigchips"><button type="button" class="chip" data-ezl="1" aria-pressed="${!!L()}">English</button><button type="button" class="chip" data-ezl="0" aria-pressed="${!L()}">हिंदी</button></div>
+<label>${t("ezBig")}</label>${onoff("wm_big",LS.get("wm_big")==="1")}<label>${t("ezHc")}</label>${onoff("wm_hc",LS.get("wm_hc")==="1")}
+<label>${t("ezPin")}</label><button type="button" class="btn ${pin?"alt":""}" id="ezPinB" style="width:100%">${pin?t("ezPinOff"):t("ezPinSet")}</button><p class="note">${t("ezStay")}</p>
+${ses&&ses.code?`<button type="button" class="btn wa" id="ezShareB" style="width:100%;margin-top:12px">${t("ezShare")}</button>`:""}
+${window.wmInstall?`<button type="button" class="btn alt" id="ezInstB" style="width:100%;margin-top:10px">📲 ${t("tiI")}</button>`:""}
+<button class="btn alt" value="x" style="width:100%;margin-top:14px">${t("close")}</button>`}
+$("ezSetF").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.ezl!==undefined){setLang(+d.ezl);drawSet()}
+ else if(d.ezo){const[k,v]=d.ezo.split("|");LS.set(k,v==="1"?"1":null);applyLook();drawSet()}
+ else if(b.id==="ezPinB"){if(LS.get("wm_pin")){LS.set("wm_pin",null);drawSet();return}$("ezSetDlg").close();const a=await pinPrompt(t("ezPinNew"),true);if(!a)return;const c=await pinPrompt(t("ezPinAgain"),true);if(a!==c){toast(t("ezPinBad"));return}LS.set("wm_pin",await pinHash(a));toast(t("ezPinDone"))}
+ else if(b.id==="ezShareB"){const url=location.origin+"/#join="+encodeURIComponent(ses.code);window.open("https://wa.me/?text="+encodeURIComponent((S.wd&&S.wd.groom&&S.wd.bride?`💍 ${S.wd.groom} ❤ ${S.wd.bride}\n`:"")+t("ezShareMsg")+"\n"+url),"_blank","noopener")}
+ else if(b.id==="ezInstB"){window.wmInstall&&wmInstall()}});
+
+/* --- PIN lock (this phone only; login token stays) --- */
+const pinHash=async p=>{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("wm-pin:"+(ses&&ses.wid||"")+":"+p));return btoa(String.fromCharCode(...new Uint8Array(h)))};
+let pinCb=null,pinBuf="",pinSetMode=false;
+function pinPrompt(title,setMode){pinSetMode=setMode;pinBuf="";$("lkT").textContent=title;$("lkErr").textContent="";$("lkForgot").hidden=setMode;$("lkForgot").textContent=t("lkForgot");drawPin();$("lock").hidden=false;return new Promise(r=>pinCb=r)}
+function drawPin(){$("lkDots").innerHTML=[0,1,2,3].map(i=>`<i class="${i<pinBuf.length?"on":""}"></i>`).join("");
+ $("lkPad").innerHTML=[1,2,3,4,5,6,7,8,9,"✕",0,"⌫"].map(k=>`<button type="button" data-pk="${k}">${k}</button>`).join("")}
+$("lkPad").addEventListener("click",async e=>{const b=e.target.closest("[data-pk]");if(!b)return;const k=b.dataset.pk;
+ if(k==="⌫")pinBuf=pinBuf.slice(0,-1);else if(k==="✕"){if(pinSetMode){$("lock").hidden=true;pinCb&&pinCb(null)}else pinBuf="";}else if(pinBuf.length<4)pinBuf+=k;drawPin();
+ if(pinBuf.length===4){const p=pinBuf;pinBuf="";if(pinSetMode){$("lock").hidden=true;pinCb&&pinCb(p)}else if(await pinHash(p)===LS.get("wm_pin")){$("lock").hidden=true;pinCb&&pinCb(p)}else{$("lkErr").textContent=t("lkBad");drawPin();navigator.vibrate&&navigator.vibrate(200)}}});
+$("lkForgot").onclick=()=>{LS.set("wm_pin",null);logout()};
+if(LS.get("wm_pin")&&ses)pinPrompt(t("lkT"),false);
+
+/* --- click wiring --- */
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+ if(d.ezhelp){const k=d.ezhelp;$("ezHT").textContent=t("ezHelp").replace("▶ ","")+" · "+(document.querySelector("#v-"+k+" h2")||{}).textContent;$("ezHL").innerHTML=(H[k]||[]).map(x=>`<li>${esc(pick(x))}</li>`).join("");$("ezVid").textContent=t("vidSoon");$("ezHSay").textContent=t("ezSay");$("ezHSay").dataset.k=k;$("ezHelpDlg").showModal()}
+ else if(b.id==="ezHSay"){say((H[b.dataset.k]||[]).map(pick).join(". "))}
+ else if(d.ezsay){const ss=window.speechSynthesis;if(ss&&ss.speaking){ss.cancel();return}say(viewText(d.ezsay))}
+ else if(d.ezset){drawSet();$("ezSetDlg").showModal()}
+ else if(d.ezwz){openWz(d.ezwz)}
+ else if(d.ezinst){window.wmInstall&&wmInstall()}});
+function ezTexts(){document.querySelectorAll("[data-ezhelp]").forEach(b=>b.textContent=t("ezHelp"));document.querySelectorAll(".helpbar [data-ezsay]").forEach(b=>b.textContent=t("ezSay"));document.querySelectorAll("[data-ezset]").forEach(b=>b.textContent=t("ezSet"));
+ document.querySelectorAll("[data-legend]").forEach(s=>s.textContent=`${t("lgOk")}  ${t("lgWait")}  ${t("lgUrg")}`);gb.textContent=t("wzAddG");vb.textContent=t("wzAddV")}
+const _rh=renderHome;renderHome=function(){_rh.apply(this,arguments);try{renderToday()}catch(x){console.error(x)}};
+const _r2=render;render=function(){_r2.apply(this,arguments);try{ezTexts()}catch(x){console.error(x)}};
+if(document.querySelector("#v-home.on")||$("today"))try{renderToday();ezTexts()}catch(x){}
+window.__ez={parseGuest,toNum,openWz};
 })();
 }
 </script>
