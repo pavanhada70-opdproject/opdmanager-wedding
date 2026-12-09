@@ -42,6 +42,7 @@ button{cursor:pointer}
 .hero .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:end;padding-top:6px}
 .days{font-size:clamp(68px,14vw,120px);font-weight:800;line-height:.9;color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 6px 30px #0003}
 .hero p{margin:0;font-size:17px;opacity:.92}
+.days.fam{font-size:clamp(40px,9vw,76px);line-height:1.05;letter-spacing:-.02em}
 .hero .big{font-weight:800;opacity:1}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:18px 0 2px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
@@ -264,6 +265,7 @@ textarea{min-height:120px}
   <div id="m-head" class="msub">
     <h2 data-t="headT">मुखिया के लिए सुझाव</h2>
     <div class="card row"><div class="grow"><small data-t="headIs">परिवार के मुखिया</small><br><b id="headName" style="font-size:20px"></b></div><button type="button" class="btn alt" id="headChange" data-t="change">बदलें</button></div>
+    <div class="card row"><div class="grow"><small data-t="hlCard">मुख्य पेज की हेडलाइन</small><br><b id="hlNow" style="font-size:20px"></b></div><button type="button" class="btn alt" id="hlChange" data-t="change">बदलें</button></div>
     <form class="card" id="sgForm">
       <label for="sgTxt" data-t="sgAsk">क्या चाहिए या क्या सुझाव है?*</label>
       <div class="field"><input id="sgTxt" required><button type="button" class="mic" data-mic="sgTxt" aria-label="voice">🎤</button></div>
@@ -352,12 +354,18 @@ textarea{min-height:120px}
   <div class="chips" id="askChips" style="margin:8px 0 12px"></div>
   <div style="display:flex;gap:8px"><button class="btn" id="askGo" type="submit" value="go">आगे</button><button class="btn alt" type="button" id="askX">बंद करें</button></div>
 </form></dialog>
+<dialog id="hlDlg"><form id="hlForm" method="dialog">
+  <h2 id="hlT" style="font-size:24px"></h2><p class="note" id="hlHelp"></p>
+  <div class="chips" style="margin:14px 0"><button type="button" class="chip" data-hlm="family" id="hlmF"></button><button type="button" class="chip" data-hlm="count" id="hlmC"></button></div>
+  <div id="hlNameBox"><label for="hlName" id="hlNameL"></label><div class="field"><input id="hlName" maxlength="40" autocomplete="off"><button type="button" class="mic" data-mic="hlName" aria-label="voice">🎤</button></div></div>
+  <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" type="submit" id="hlSave"></button><button class="btn alt" type="button" id="hlX"></button></div>
+</form></dialog>
 <script>
 {
 const T={
 app:["शादी प्रबंधक","Wedding Manager"],passcode:["परिवार का कोड","Family passcode"],yourName:["आपका नाम","Your name"],enter:["आगे बढ़ें","Continue"],wrongPass:["कोड गलत है","Wrong passcode"],offline:["इंटरनेट नहीं है, बाद में सेव होगा","Offline, will save later"],sample:["यह सूची पूरे परिवार के साथ साझा है। हर बदलाव सबको दिखेगा।","This list is shared with the whole family. Every change shows for everyone."],
 home:["होम","Home"],guests:["मेहमान","Guests"],vendors:["विक्रेता और बुकिंग","Vendors and bookings"],vshort:["विक्रेता","Vendors"],schedule:["कार्यक्रम सूची","Schedule"],sshort:["समय","Schedule"],tasks:["काम की सूची","Checklist"],tshort:["काम","Tasks"],
-daysTo:["दिन बाकी बारात में","days to the Barat"],heroS:["मंगलवार, 9 मार्च 2027 · माता पूजन 5 मार्च से रिसेप्शन 11 मार्च तक","Tuesday 9 March 2027 · Matapujan 5 March to Reception 11 March"],
+daysTo:["दिन बाकी बारात में","days to the Barat"],hlT:["मुख्य पेज पर क्या दिखे?","What should the home page show?"],hlHelp:["यह पूरे परिवार के फ़ोन पर सबसे ऊपर दिखेगा। बाद में और → मुखिया में बदल सकते हैं।","This shows at the top for the whole family. You can change it later in More → Head."],hlFam:["परिवार का नाम","Family name"],hlCount:["बारात तक दिन गिनती","Countdown to the Barat"],hlName:["परिवार का नाम लिखें","Type the family name"],hlEx:["जैसे: हाडा परिवार","e.g. Hada family"],hlCard:["मुख्य पेज की हेडलाइन","Home page highlight"],heroS:["मंगलवार, 9 मार्च 2027 · माता पूजन 5 मार्च से रिसेप्शन 11 मार्च तक","Tuesday 9 March 2027 · Matapujan 5 March to Reception 11 March"],
 bookSoon:["जल्दी बुक करें","Book these soon"],thisWeek:["अगले काम","Next tasks"],
 sGuests:["कुल अनुमानित मेहमान","Expected guests in total"],sInv:["न्योता भेजा","Invites sent"],sVend:["विक्रेता बुक","Vendors booked"],sPaid:["दिया","Paid"],sBal:["बाकी देना","Balance due"],sTask:["काम पूरे","Tasks done"],sPlaces:["जगहें","Places"],sConf:["आना पक्का","Confirmed"],
 byPlace:["जगह के हिसाब से मेहमान","Guests by place"],addGuest:["नया मेहमान जोड़ें","Add a guest"],name:["नाम*","Name*"],place:["गाँव / शहर*","Village / town*"],expected:["अनुमानित मेहमान*","Expected guests*"],phone:["फ़ोन (व्हाट्सऐप)","Phone (WhatsApp)"],side:["पक्ष","Side"],invitedTo:["किन कार्यक्रमों में","Invited to"],save:["सेव करें","Save"],cancel:["रद्द करें","Cancel"],search:["नाम या जगह खोजें","Search name or place"],all:["सभी","All"],
@@ -458,9 +466,9 @@ if(fresh){Object.assign(S,{guests:[],needs:[],shagun:[],exp:[],family:[],custom:
 S.vendors.forEach(v=>{v.name="";v.phone="";v.total=0;v.paid=0;v.inc=0;v.st=["halwai","photo","dj","tent"].includes(v.cat)?2:0})}
 const COLLS=["guests","vendors","needs","slots","family","shagun","exp","custom","sugg"],ORD={guests:-1,needs:-1,shagun:-1,sugg:-1};
 let last=(C&&C.last)||{},rev=(C&&C.rev)||0,pushing=false,again=false,online=false;
-function snap(){const m={};COLLS.forEach(c=>(S[c]||[]).forEach(x=>m[c+"|"+x.id]=JSON.stringify(x)));for(const k in S.done)m["done|"+k]=JSON.stringify(S.done[k]);for(const k in S.assign)m["assign|"+k]=JSON.stringify(S.assign[k]);m["settings|main"]=JSON.stringify({msg:S.msg,tpl:S.tpl,head:S.head});return m}
+function snap(){const m={};COLLS.forEach(c=>(S[c]||[]).forEach(x=>m[c+"|"+x.id]=JSON.stringify(x)));for(const k in S.done)m["done|"+k]=JSON.stringify(S.done[k]);for(const k in S.assign)m["assign|"+k]=JSON.stringify(S.assign[k]);m["settings|main"]=JSON.stringify({msg:S.msg,tpl:S.tpl,head:S.head,hl:S.hl});return m}
 function fromMap(m){const o={done:{},assign:{}};COLLS.forEach(c=>o[c]=[]);for(const k in m){const i=k.indexOf("|"),c=k.slice(0,i),id=k.slice(i+1);let v;try{v=JSON.parse(m[k])}catch(e){continue}
-if(o[c]&&Array.isArray(o[c]))o[c].push(v);else if(c==="done"||c==="assign")o[c][id]=v;else if(c==="settings"&&v){if(v.msg)o.msg=v.msg;if(v.tpl)o.tpl=v.tpl;if(v.head!==undefined)o.head=v.head}}
+if(o[c]&&Array.isArray(o[c]))o[c].push(v);else if(c==="done"||c==="assign")o[c][id]=v;else if(c==="settings"&&v){if(v.msg)o.msg=v.msg;if(v.tpl)o.tpl=v.tpl;if(v.head!==undefined)o.head=v.head;if(v.hl)o.hl=v.hl}}
 COLLS.forEach(c=>o[c].sort((a,b)=>(ORD[c]||1)*(a.id>b.id?1:a.id<b.id?-1:0)));return o}
 const cache=()=>{try{localStorage.setItem("wm-real-1",JSON.stringify({S,last,rev}))}catch(e){}};
 const setSync=ok=>{online=ok;$("sync").style.background=ok?"#3ccf6e":"#f5a400";$("sync").title=ok?"":t("offline")};
@@ -508,7 +516,7 @@ const fdate=d=>new Date(2027,2,d);
 function allTasks(){const out=[];FN.forEach(f=>TASKS[f.k].forEach((x,i)=>out.push({id:f.k+"-"+i,txt:x,grp:f.k})));MONTHS.forEach((m,mi)=>m[2].forEach((x,i)=>out.push({id:"m"+mi+"-"+i,txt:x,grp:"m"+mi})));S.custom.forEach(c=>out.push({id:c.id,txt:[c.txt,c.txt],grp:"c"}));return out}
 const stat=(n,l)=>`<div class="stat"><div class="big">${n}</div><span>${l}</span></div>`;
 
-function renderHome(){const d=Math.max(0,Math.round((fdate(9)-today())/864e5));$("days").textContent=d;$("heroT").textContent=t("daysTo");$("heroS").textContent=t("heroS");
+function renderHome(){const d=Math.max(0,Math.round((fdate(9)-today())/864e5));const fam=S.hl&&S.hl.mode==="family"&&S.hl.name;$("days").textContent=fam?S.hl.name:d;$("days").classList.toggle("fam",!!fam);$("heroT").textContent=fam?d+" "+t("daysTo"):t("daysTo");$("heroS").textContent=t("heroS");if($("hlNow"))$("hlNow").textContent=fam?S.hl.name:t("hlCount");
 $("strip").innerHTML=FN.map(f=>`<a href="#schedule" class="${fdate(f.d)<today()?"past":""}"><b>${f.d} ${L()?"Mar":"मार्च"}</b>${esc(L()?f.en:f.hi)}<br><small>${esc(pick(f.wd))}</small></a>`).join("");
 const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0),sent=G.filter(g=>g.st>0).length,bk=S.vendors.filter(v=>v.st>=2).length,paid=S.vendors.reduce((a,v)=>a+ +v.paid,0),bal=S.vendors.reduce((a,v)=>a+Math.max(0,v.total-v.paid),0),at=allTasks(),dn=at.filter(x=>S.done[x.id]).length;
 $("stats").innerHTML=stat(tot,t("sGuests"))+stat(`${sent}/${G.length}`,t("sInv"))+stat(`${bk}/${S.vendors.length}`,t("sVend"))+stat(rs(paid),t("sPaid"))+stat(rs(bal),t("sBal"))+stat(`${dn}/${at.length}`,t("sTask"))+stat(S.needs.filter(n=>n.st===0).length,t("pendingItems"))+stat(rs(S.exp.reduce((a,x)=>a+ +x.amt,0)),t("spent"))+`<a href="#more" style="text-decoration:none;color:inherit" data-mtab="head">${stat(S.sugg.filter(x=>x.st===0).length,t("sgWait"))}</a>`;
@@ -700,6 +708,18 @@ render();
 pull(true).then(ok=>{if(ok&&!mem(S.me))afterLogin()});
 setInterval(()=>{if(!document.hidden){push();pull()}},12000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+
+/* Home page highlight: family name or countdown; asked once, change in More → Head */
+let hlMode="family";
+function hlPaint(){$("hlT").textContent=t("hlT");$("hlHelp").textContent=t("hlHelp");$("hlmF").textContent=t("hlFam");$("hlmC").textContent=t("hlCount");$("hlNameL").textContent=t("hlName");$("hlName").placeholder=t("hlEx");$("hlSave").textContent=t("save");$("hlX").textContent=t("cancel");
+ $("hlmF").setAttribute("aria-pressed",hlMode==="family");$("hlmC").setAttribute("aria-pressed",hlMode==="count");$("hlNameBox").hidden=hlMode!=="family"}
+function openHL(){hlMode=S.hl?S.hl.mode:"family";$("hlName").value=S.hl&&S.hl.name||"";hlPaint();$("hlDlg").showModal()}
+$("hlDlg").addEventListener("click",e=>{const b=e.target.closest("[data-hlm]");if(b){hlMode=b.dataset.hlm;hlPaint()}});
+$("hlX").onclick=()=>{if(!S.hl){S.hl={mode:"count"};save()}$("hlDlg").close()};
+$("hlForm").onsubmit=e=>{e.preventDefault();const n=$("hlName").value.trim();if(hlMode==="family"&&!n){$("hlName").focus();return}S.hl={mode:hlMode,name:n};save();render();$("hlDlg").close()};
+$("hlChange").onclick=openHL;
+function maybeAskHL(){if(!S.hl&&mem(S.me)&&S.me==S.head&&!$("hlDlg").open&&$("login").style.display==="none")openHL()}
+setTimeout(maybeAskHL,2500);setInterval(maybeAskHL,15000);
 /* Help assistant: speak or type what you need; keywords (Hindi, Hinglish, English) open the right screen. */
 (function(){
 const A=[
