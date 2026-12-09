@@ -4,7 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
-const ORIGINS = ["https://opdmanager.in", "https://www.opdmanager.in"];
+const ORIGINS = ["https://wedding.opdmanager.in", "https://shaadi.opdmanager.in", "https://opdmanager.in", "https://pavanhada70-opdproject.github.io"];
 const TOKEN_DAYS = 120;
 let cfg: { passcode: string; secret: string } | null = null;
 
