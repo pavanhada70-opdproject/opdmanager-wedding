@@ -581,7 +581,8 @@ const isoToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMo
 const whoChip=(kind,id,val)=>`<button type="button" class="who-chip" data-who="${kind}|${esc(id)}">👤 ${val?esc(memName(val)):"+ "+t("incharge")}</button>`;
 const LEAD={tent:360,decor:300,light:240,halwai:240,venue:240,dj:120,mehndi:60,photo:60,pandit:60,ghodi:45,band:45,baggi:45,transport:60,samagri:120,dhol:30};
 const hm=m=>{m=(m+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")},mins=s=>{const[a,b]=String(s||"00:00").split(":");return +a*60+ +b};
-if(!S.slots){S.slots=[];FN.forEach(f=>f.v.forEach(c=>S.slots.push({id:f.k+"-"+c,fn:f.k,cat:c,time:hm(mins(f.st)-(LEAD[c]||60)),place:f.venue[0],note:"",sent:{}})))}
+function ensureSlots(){if(S.slots&&S.slots.length)return false;S.slots=[];FN.forEach(f=>f.v.forEach(c=>S.slots.push({id:f.k+"-"+c,fn:f.k,cat:c,time:hm(mins(f.st)-(LEAD[c]||60)),place:f.venue[0],note:"",sent:{}})));return true}
+ensureSlots();
 if(!S.tpl)S.tpl={
 confirm:["नमस्ते {vendor} जी 🙏\nहमारे घर शादी है। {function} के लिए आपकी बुकिंग पक्की करनी है:\n📅 {date}\n⏰ {time} तक पहुंचना है\n📍 {place}\nकाम: {work}\nकृपया हाँ लिखकर पक्का करें।","Namaste {vendor} ji 🙏\nConfirming your booking for {function}:\n📅 {date}\n⏰ Please arrive by {time}\n📍 {place}\nWork: {work}\nPlease reply YES to confirm."],
 before:["नमस्ते {vendor} जी,\nयाद दिला रहे हैं: कल {date} को {function} है।\n⏰ {time} तक पहुंचें\n📍 {place}\nकाम: {work}\nधन्यवाद 🙏","Namaste {vendor} ji,\nReminder: {function} is tomorrow, {date}.\n⏰ Please arrive by {time}\n📍 {place}\nWork: {work}\nThank you 🙏"],
@@ -613,7 +614,7 @@ if(first)last={};res.rows.forEach(x=>{const k=x.c+"|"+x.id;if(+x.del)delete last
 if(first&&!res.rows.length){cache();push();return true}
 const m=Object.assign({},last);for(const k in pend){if(pend[k]===null)delete m[k];else m[k]=pend[k]}
 const o=fromMap(m);COLLS.forEach(c=>S[c]=o[c]);S.done=o.done;S.assign=o.assign;if(o.msg)S.msg=o.msg;if(o.tpl)S.tpl=o.tpl;if(o.head!==undefined)S.head=o.head;if(o.hl)S.hl=o.hl;if(o.wd)S.wd=o.wd;
-for(const c of CAT)if(!S.vendors.some(v=>v.cat===c[0]))S.vendors.push({id:"v-"+c[0],cat:c[0],name:"",st:0,total:0,paid:0,phone:""});
+if(ensureSlots())pend.slots=1;for(const c of CAT)if(!S.vendors.some(v=>v.cat===c[0]))S.vendors.push({id:"v-"+c[0],cat:c[0],name:"",st:0,total:0,paid:0,phone:""});
 cache();if(Object.keys(pend).length)push();if((res.rows.length||first)&&!busy())render();return true}
 const save=()=>{cache();push()};
 const L=()=>S.lang,t=k=>T[k]?T[k][L()]:k,pick=a=>a[L()];
