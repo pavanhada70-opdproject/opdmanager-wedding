@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Manager</title>
+<meta name="theme-color" content="#7a0c1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, calm enough for an elder to use with one thumb.
+   IDEA: the family's shaadi register and the marigold toran over the door.
+   PICTURE: a hanging marigold toran over a big countdown and a five-day strip.
+   COLOUR and TYPE: sindoor red ground bands, marigold accent, white cards; Rozha One titles, Mukta body (Hindi + English).
+   LAYOUT: app shell, big tabs at bottom on phones, one calm column of cards. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf2,#1b0d10);--card:light-dark(#ffffff,#2a1519);--ink:light-dark(#2b1216,#fbeee6);--mute:light-dark(#7a5a5e,#c9aeb0);
+--red:light-dark(#b3122e,#e2405a);--deep:light-dark(#7a0c1f,#3a0d16);--gold:#f5a400;--leaf:light-dark(#2f7d3a,#5fbf6c);--line:light-dark(#f0dfd2,#4a2a30);--soft:light-dark(#fff1dc,#3a2222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,.big{font-family:"Rozha One",Mukta,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,5vw,34px);margin:4px 0 12px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--deep);color:#fff;padding:10px max(4vw,14px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top h1{font-size:24px;flex:1}
+.lang{display:flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:6px 14px;min-height:40px;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--gold);color:#3a1a00}
+.wrap{max-width:1000px;margin:0 auto;padding:16px max(4vw,14px)}
+.note{font-size:14px;color:var(--mute);margin:4px 0 0}
+.hero{background:var(--red);color:#fff;padding:0 max(4vw,14px) 22px;position:relative}
+.toran{display:block;width:100%;height:clamp(70px,12vw,120px)}
+.hero .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:end}
+.days{font-size:clamp(72px,16vw,132px);font-family:"Rozha One",serif;line-height:.9;color:var(--gold)}
+.hero p{margin:0;font-size:18px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:16px 0 2px;max-width:1000px;margin:0 auto}
+.strip a{flex:1 0 110px;background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:8px 10px;color:#fff;text-decoration:none}
+.strip a b{display:block;font-size:20px}.strip small{opacity:.85}
+.strip a.past{opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat .big{font-size:30px}.stat span{color:var(--mute);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1 1 180px}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;background:var(--red);color:#fff;font-weight:600}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.wa{background:#1f8f4e;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.mic{width:44px;height:44px;border-radius:50%;border:2px solid var(--red);background:var(--card);color:var(--red);flex:none;display:grid;place-items:center}
+.mic.on{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #b3122e33}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
+label{display:block;font-size:15px;font-weight:600;margin:8px 0 4px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.field{display:flex;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#3a1a00;font-weight:600}
+.item{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.item:first-child{border-top:0}
+.item .who{flex:1 1 160px}.item .who b{display:block}
+.item small{color:var(--mute)}
+.tag{font-size:14px;border-radius:999px;padding:4px 10px;background:var(--soft);font-weight:600;border:0;min-height:36px}
+.t0{background:light-dark(#fde2e2,#4d1c22)}.t1{background:light-dark(#fff0c2,#4a3a12)}.t2{background:light-dark(#dff0ff,#173247)}.t3{background:light-dark(#d9f3de,#173d22)}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sched{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--line)}
+.sched .when{font-family:"Rozha One",serif;font-size:28px;line-height:1;color:var(--red)}
+.sched .when small{display:block;font-family:Mukta;font-size:15px;color:var(--mute)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.task input{width:26px;height:26px;min-height:0;flex:none;margin-top:2px;accent-color:var(--red)}
+.task.done span{text-decoration:line-through;color:var(--mute)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;text-align:center;padding:8px 1px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;min-height:60px}
+nav.tabs a svg{display:block;margin:0 auto 2px;width:24px;height:24px}
+nav.tabs a[aria-current=page]{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:92vw;z-index:9;display:none;gap:12px;align-items:center}
+.toast button{background:none;border:0;color:var(--gold);font-weight:800}
+dialog{border:0;border-radius:18px;padding:18px;width:min(520px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.warn{color:var(--red);font-weight:600}
+.slot{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.slot .tm{font-weight:800;color:var(--red);white-space:nowrap}
+.msub{display:none}.msub.on{display:block}
+.who-chip{font-size:13px;border:1px dashed var(--line);background:none;border-radius:999px;padding:2px 10px;min-height:32px;color:var(--mute)}
+.view{display:none}.view.on{display:block}
+textarea{min-height:120px}
+@media(max-width:600px){.hero .in{grid-template-columns:1fr}.sched{grid-template-columns:1fr}.top h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 data-t="app">शादी प्रबंधक</h1>
+  <span id="sync" title="sync" style="width:10px;height:10px;border-radius:50%;background:#999;display:inline-block"></span>
+  <button class="tag" id="meBtn" style="background:#ffffff26;color:#fff;min-height:40px"></button>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lhi" aria-pressed="true">हिंदी</button><button id="len" aria-pressed="false">English</button>
+  </div>
+</header>
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <svg class="toran" id="toran" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="in">
+      <div class="days" id="days">0</div>
+      <div><p class="big" style="font-size:clamp(24px,4vw,34px)" id="heroT"></p><p id="heroS"></p></div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+  <div class="wrap">
+    <p class="note" data-t="sample">नमूना डेटा: यह डेमो है, असली नाम और रकम बाद में भरेंगे।</p>
+    <div class="grid" id="stats"></div>
+    <div class="card"><h2 data-t="bookSoon">जल्दी बुक करें</h2><div id="soon"></div></div>
+    <div class="card"><h2 data-t="upRem">आने वाले रिमाइंडर</h2><div id="homeRem"></div><p><a href="#schedule" class="btn alt" style="display:inline-block;text-decoration:none" data-t="remT">विक्रेता रिमाइंडर</a></p></div>
+    <div class="card"><h2 data-t="thisWeek">अगले काम</h2><div id="nextTasks"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-guests"><div class="wrap">
+  <h2 data-t="guests">मेहमान</h2>
+  <div class="grid" id="gstats"></div>
+  <div class="card">
+    <h2 style="font-size:24px" data-t="byPlace">जगह के हिसाब से मेहमान</h2>
+    <div id="places"></div>
+  </div>
+  <details class="card" id="addG">
+    <summary><span class="mic" aria-hidden="true">+</span><span data-t="addGuest">नया मेहमान जोड़ें</span></summary>
+    <form id="gform">
+      <label for="gName" data-t="name">नाम*</label>
+      <div class="field"><input id="gName" required><button type="button" class="mic" data-mic="gName" aria-label="voice">🎤</button></div>
+      <label for="gPlace" data-t="place">गाँव / शहर*</label>
+      <div class="field"><input id="gPlace" list="plist" required><button type="button" class="mic" data-mic="gPlace" aria-label="voice">🎤</button></div>
+      <datalist id="plist"></datalist>
+      <div class="row">
+        <div class="grow"><label for="gCount" data-t="expected">अनुमानित मेहमान*</label><input id="gCount" type="number" min="1" value="1" required inputmode="numeric"></div>
+        <div class="grow"><label for="gPhone" data-t="phone">फ़ोन (व्हाट्सऐप)</label><input id="gPhone" type="tel" inputmode="tel" placeholder="98xxxxxxxx"></div>
+      </div>
+      <label data-t="side">पक्ष</label><div class="chips" id="gSide"></div>
+      <label data-t="invitedTo">किन कार्यक्रमों में</label><div class="chips" id="gFn"></div>
+      <label data-t="stayQ">ठहरना और आना</label><div class="chips"><button type="button" class="chip" id="gRoom" aria-pressed="false" data-t="needRoom">कमरा चाहिए</button><button type="button" class="chip" id="gPick" aria-pressed="false" data-t="needPick">स्टेशन से लाना है</button></div>
+      <div class="row"><div class="grow"><label for="gArr" data-t="arrDate">आने की तारीख</label><input id="gArr" type="date" min="2027-02-25" max="2027-03-11"></div><div class="grow"><label for="gArrT" data-t="arrTime">आने का समय</label><input id="gArrT" type="time"></div></div>
+      <p class="row" style="margin-top:14px"><button class="btn" data-t="save">सेव करें</button></p>
+    </form>
+  </details>
+  <div class="card">
+    <div class="row"><input id="gSearch" class="grow" type="search" data-tp="search"><select id="gFilter" style="width:auto"></select></div>
+    <div id="glist"></div>
+  </div>
+  <details class="card">
+    <summary data-t="inviteMsg">न्योता संदेश और कार्ड</summary>
+    <p class="note" data-t="msgHelp">हर मेहमान के नाम के साथ यही संदेश व्हाट्सऐप में भरा हुआ खुलेगा। {name} की जगह मेहमान का नाम आएगा।</p>
+    <textarea id="msg"></textarea>
+    <div class="card" style="background:var(--soft);border-style:dashed">
+      <b data-t="cardSlot">निमंत्रण कार्ड / वीडियो</b>
+      <p class="note" data-t="cardHelp">आप जो कार्ड या वीडियो देंगे, वह यहां लगेगा। असली ऐप में "भेजें" दबाने पर फ़ोन का शेयर मेन्यू कार्ड के साथ खुलेगा।</p>
+    </div>
+  </details>
+</div></section>
+
+<section class="view" id="v-needs"><div class="wrap">
+  <h2 data-t="needs">सामान की ज़रूरत</h2>
+  <p class="note" data-t="needsHelp">जो सामान चाहिए, बोलकर या लिखकर जोड़ें। ऐप सही विक्रेता चुन लेगा। फिर एक बटन से उस विक्रेता को व्हाट्सऐप पर पूरी सूची चली जाएगी।</p>
+  <form class="card" id="nform">
+    <label for="nItem" data-t="item">क्या चाहिए*</label>
+    <div class="field"><input id="nItem" required data-tp="itemPh"><button type="button" class="mic" data-mic="nItem" aria-label="voice">🎤</button></div>
+    <div class="row">
+      <div class="grow"><label for="nQty" data-t="qty">कितना</label><input id="nQty" data-tp="qtyPh"></div>
+      <div class="grow"><label for="nFn" data-t="forFn">किस कार्यक्रम के लिए</label><select id="nFn"></select></div>
+    </div>
+    <label for="nVen" data-t="sendTo">किस विक्रेता को भेजें</label><select id="nVen"></select>
+    <label for="nTo" data-t="deliverTo">कहाँ पहुंचाना है</label>
+    <div class="field"><input id="nTo" list="tolist"><button type="button" class="mic" data-mic="nTo" aria-label="voice">🎤</button></div>
+    <datalist id="tolist"></datalist>
+    <p class="row" style="margin-top:14px"><button class="btn" data-t="add">जोड़ें</button></p>
+  </form>
+  <div id="nlist"></div>
+</div></section>
+
+<section class="view" id="v-vendors"><div class="wrap">
+  <h2 data-t="vendors">विक्रेता और बुकिंग</h2>
+  <div class="grid" id="vstats"></div>
+  <div class="chips" id="vFilter" style="margin:6px 0"></div>
+  <div class="card" id="vlist"></div>
+  <button class="btn" id="addV" data-t="addVendor">नया विक्रेता जोड़ें</button>
+</div></section>
+
+<section class="view" id="v-schedule"><div class="wrap">
+  <h2 data-t="schedule">कार्यक्रम सूची</h2>
+  <p class="note" data-t="restNote">8 मार्च को तैयारी का दिन माना है। अगर उस दिन कोई रस्म है तो बताएं।</p>
+  <div class="card"><h2 style="font-size:24px" data-t="remT">विक्रेता रिमाइंडर</h2>
+    <p class="note" data-t="remHelp">हर विक्रेता को कब, कहाँ पहुंचना है, यह नीचे हर कार्यक्रम में है। यहां वे संदेश हैं जो भेजने का समय आ गया है या आने वाला है। बटन दबाएं, संदेश व्हाट्सऐप में तैयार मिलेगा।</p>
+    <div id="rlist"></div></div>
+  <div id="slist"></div>
+  <details class="card"><summary data-t="tplT">संदेश के नमूने बदलें</summary>
+    <p class="note" data-t="tplHelp">{vendor} विक्रेता, {work} काम, {function} कार्यक्रम, {date} तारीख, {time} समय, {place} जगह से बदल जाएगा।</p>
+    <div id="tpls"></div></details>
+</div></section>
+<dialog id="sdlg"><form id="sform" method="dialog">
+  <h2 id="sdT" style="font-size:26px"></h2>
+  <div class="row"><div class="grow"><label for="sTime" data-t="arrive">पहुंचने का समय</label><input id="sTime" type="time"></div></div>
+  <label for="sPlace" data-t="venue">स्थान</label>
+  <div class="field"><input id="sPlace"><button type="button" class="mic" data-mic="sPlace" aria-label="voice">🎤</button></div>
+  <label for="sNote" data-t="snote">काम / टिप्पणी</label>
+  <div class="field"><input id="sNote"><button type="button" class="mic" data-mic="sNote" aria-label="voice">🎤</button></div>
+  <p class="row" style="margin-top:14px"><button class="btn" value="save" data-t="save">सेव करें</button><button class="btn alt" value="cancel" formnovalidate data-t="cancel">रद्द करें</button></p>
+</form></dialog>
+
+<section class="view" id="v-tasks"><div class="wrap">
+  <h2 data-t="tasks">काम की सूची</h2>
+  <div class="card"><div class="row"><b class="grow" id="tprog"></b></div><div class="bar" style="margin-top:8px"><i id="tbar"></i></div></div>
+  <form class="card" id="tform">
+    <label for="tNew" data-t="newTask">नया काम</label>
+    <div class="field"><input id="tNew" required><button type="button" class="mic" data-mic="tNew" aria-label="voice">🎤</button><button class="btn" data-t="add">जोड़ें</button></div>
+  </form>
+  <div id="tlist"></div>
+</div></section>
+
+<section class="view" id="v-more"><div class="wrap">
+  <div class="chips" id="mtabs" style="margin:4px 0 10px"></div>
+  <div id="m-head" class="msub">
+    <h2 data-t="headT">मुखिया के लिए सुझाव</h2>
+    <div class="card row"><div class="grow"><small data-t="headIs">परिवार के मुखिया</small><br><b id="headName" style="font-size:20px"></b></div><button type="button" class="btn alt" id="headChange" data-t="change">बदलें</button></div>
+    <form class="card" id="sgForm">
+      <label for="sgTxt" data-t="sgAsk">क्या चाहिए या क्या सुझाव है?*</label>
+      <div class="field"><input id="sgTxt" required><button type="button" class="mic" data-mic="sgTxt" aria-label="voice">🎤</button></div>
+      <div class="chips" style="margin-top:10px"><button type="button" class="chip" data-sgk="item" id="sgkItem" aria-pressed="true" data-t="kItem">सामान चाहिए</button><button type="button" class="chip" data-sgk="idea" id="sgkIdea" aria-pressed="false" data-t="kIdea">सुझाव / काम</button></div>
+      <p class="row" style="margin-top:12px"><button class="btn" data-t="sendHead">मुखिया को भेजें</button></p>
+    </form>
+    <div id="sgInbox"></div>
+    <div class="card"><h2 style="font-size:22px" data-t="sgDone">फ़ैसले हो चुके</h2><div id="sgDoneList"></div></div>
+  </div>
+  <div id="m-family" class="msub">
+    <h2 data-t="family">परिवार और ज़िम्मेदारी</h2>
+    <p class="note" data-t="famHelp">असली ऐप में हर सदस्य अपने फ़ोन नंबर से लॉगिन करेगा। डेमो में ऊपर अपना नाम चुनें।</p>
+    <div class="card" id="famList"></div>
+    <form class="card" id="famForm"><label for="fName" data-t="name">नाम*</label>
+      <div class="field"><input id="fName" required><button type="button" class="mic" data-mic="fName" aria-label="voice">🎤</button></div>
+      <label for="fPhone" data-t="phone">फ़ोन (व्हाट्सऐप)</label><input id="fPhone" type="tel" inputmode="tel">
+      <p class="row" style="margin-top:12px"><button class="btn" data-t="addMember">सदस्य जोड़ें</button></p></form>
+  </div>
+  <div id="m-stay" class="msub">
+    <h2 data-t="stay">ठहरना और स्टेशन से लाना</h2>
+    <div class="grid" id="stayStats"></div>
+    <div class="card" id="stayList"></div>
+    <p class="note" data-t="stayHelp">मेहमान जोड़ते समय "कमरा चाहिए" और "स्टेशन से लाना है" चुनें, वे यहां आने की तारीख के क्रम में दिखेंगे।</p>
+  </div>
+  <div id="m-shagun" class="msub">
+    <h2 data-t="shagun">शगुन और उपहार रजिस्टर</h2>
+    <div class="grid" id="shStats"></div>
+    <form class="card" id="shForm">
+      <label for="shName" data-t="giver">किसने दिया*</label>
+      <div class="field"><input id="shName" required><button type="button" class="mic" data-mic="shName" aria-label="voice">🎤</button></div>
+      <div class="row"><div class="grow"><label for="shPlace" data-t="place">गाँव / शहर*</label><input id="shPlace" list="plist"></div><div class="grow"><label for="shAmt" data-t="amount">रकम (₹)</label><input id="shAmt" type="number" min="0" inputmode="numeric"></div></div>
+      <div class="row"><div class="grow"><label for="shFn" data-t="forFn">किस कार्यक्रम के लिए</label><select id="shFn"></select></div><div class="grow"><label for="shGift" data-t="gift">उपहार</label><div class="field"><input id="shGift"><button type="button" class="mic" data-mic="shGift" aria-label="voice">🎤</button></div></div></div>
+      <p class="row" style="margin-top:12px"><button class="btn" data-t="add">जोड़ें</button></p></form>
+    <div class="card"><input id="shSearch" type="search"><div id="shList"></div></div>
+  </div>
+  <div id="m-exp" class="msub">
+    <h2 data-t="expense">रोज़ का खर्च</h2>
+    <div class="grid" id="exStats"></div>
+    <form class="card" id="exForm">
+      <label for="exWhat" data-t="exWhat">किस पर खर्च*</label>
+      <div class="field"><input id="exWhat" required><button type="button" class="mic" data-mic="exWhat" aria-label="voice">🎤</button></div>
+      <div class="row"><div class="grow"><label for="exAmt" data-t="amount">रकम (₹)</label><input id="exAmt" type="number" min="1" required inputmode="numeric"></div><div class="grow"><label for="exCat" data-t="exCat">किस तरह का</label><select id="exCat"></select></div></div>
+      <p class="row" style="margin-top:12px"><button class="btn" data-t="add">जोड़ें</button></p></form>
+    <div class="card" id="exList"></div>
+  </div>
+</div></section>
+<dialog id="mdlg"><form method="dialog"><h2 id="mdT" style="font-size:24px"></h2><div class="chips" id="mdChips" style="margin:12px 0"></div><button class="btn alt" value="cancel" data-t="cancel">रद्द करें</button></form></dialog>
+<nav class="tabs" id="tabs"></nav>
+<div id="login" style="position:fixed;inset:0;z-index:20;background:var(--deep);color:#fff;display:none;place-items:center;padding:20px">
+ <form id="lform" style="width:min(420px,100%);background:var(--card);color:var(--ink);border-radius:20px;padding:22px">
+  <h2 data-t="app">शादी प्रबंधक</h2>
+  <div class="lang" role="group" style="border-color:var(--red);margin:6px 0 12px;width:max-content"><button type="button" id="llhi" style="color:inherit">हिंदी</button><button type="button" id="llen" style="color:inherit">English</button></div>
+  <div id="lstep1"><label for="lpass" data-t="passcode">परिवार का कोड</label><input id="lpass" type="password" autocomplete="current-password"></div>
+  <div id="lstep2" hidden><label for="lname" data-t="yourName">आपका नाम</label><div class="field"><input id="lname"><button type="button" class="mic" data-mic="lname" aria-label="voice">🎤</button></div></div>
+  <p class="warn" id="lerr" role="alert"></p>
+  <button class="btn" style="width:100%" data-t="enter">आगे बढ़ें</button>
+ </form>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastU" hidden></button></div>
+
+<dialog id="vdlg"><form id="vform" method="dialog">
+  <h2 id="vdT" style="font-size:26px"></h2>
+  <label for="vCat" data-t="category">श्रेणी*</label><select id="vCat"></select>
+  <label for="vName" data-t="vname">विक्रेता का नाम*</label>
+  <div class="field"><input id="vName"><button type="button" class="mic" data-mic="vName" aria-label="voice">🎤</button></div>
+  <label for="vPhone" data-t="phone">फ़ोन</label><input id="vPhone" type="tel" inputmode="tel">
+  <label for="vInc" data-t="incharge">ज़िम्मेदार</label><select id="vInc"></select>
+  <label data-t="status">स्थिति</label><div class="chips" id="vStat"></div>
+  <div class="row">
+    <div class="grow"><label for="vTotal" data-t="total">कुल रकम (₹)</label><input id="vTotal" type="number" min="0" inputmode="numeric"></div>
+    <div class="grow"><label for="vPaid" data-t="paid">एडवांस दिया (₹)</label><input id="vPaid" type="number" min="0" inputmode="numeric"></div>
+  </div>
+  <p class="note" id="vDue"></p>
+  <p class="row" style="margin-top:14px"><button class="btn" value="save" data-t="save">सेव करें</button><button class="btn alt" value="cancel" formnovalidate data-t="cancel">रद्द करें</button></p>
+</form></dialog>
+
+<script>
+{
+const T={
+app:["शादी प्रबंधक","Wedding Manager"],passcode:["परिवार का कोड","Family passcode"],yourName:["आपका नाम","Your name"],enter:["आगे बढ़ें","Continue"],wrongPass:["कोड गलत है","Wrong passcode"],offline:["इंटरनेट नहीं है, बाद में सेव होगा","Offline, will save later"],sample:["यह सूची पूरे परिवार के साथ साझा है। हर बदलाव सबको दिखेगा।","This list is shared with the whole family. Every change shows for everyone."],
+home:["होम","Home"],guests:["मेहमान","Guests"],vendors:["विक्रेता और बुकिंग","Vendors and bookings"],vshort:["विक्रेता","Vendors"],schedule:["कार्यक्रम सूची","Schedule"],sshort:["समय","Schedule"],tasks:["काम की सूची","Checklist"],tshort:["काम","Tasks"],
+daysTo:["दिन बाकी बारात में","days to the Barat"],heroS:["मंगलवार, 9 मार्च 2027 · माता पूजन 5 मार्च से रिसेप्शन 11 मार्च तक","Tuesday 9 March 2027 · Matapujan 5 March to Reception 11 March"],
+bookSoon:["जल्दी बुक करें","Book these soon"],thisWeek:["अगले काम","Next tasks"],
+sGuests:["कुल अनुमानित मेहमान","Expected guests in total"],sInv:["न्योता भेजा","Invites sent"],sVend:["विक्रेता बुक","Vendors booked"],sPaid:["दिया","Paid"],sBal:["बाकी देना","Balance due"],sTask:["काम पूरे","Tasks done"],sPlaces:["जगहें","Places"],sConf:["आना पक्का","Confirmed"],
+byPlace:["जगह के हिसाब से मेहमान","Guests by place"],addGuest:["नया मेहमान जोड़ें","Add a guest"],name:["नाम*","Name*"],place:["गाँव / शहर*","Village / town*"],expected:["अनुमानित मेहमान*","Expected guests*"],phone:["फ़ोन (व्हाट्सऐप)","Phone (WhatsApp)"],side:["पक्ष","Side"],invitedTo:["किन कार्यक्रमों में","Invited to"],save:["सेव करें","Save"],cancel:["रद्द करें","Cancel"],search:["नाम या जगह खोजें","Search name or place"],all:["सभी","All"],
+inviteMsg:["न्योता संदेश और कार्ड","Invite message and card"],msgHelp:["हर मेहमान के नाम के साथ यही संदेश व्हाट्सऐप में भरा हुआ खुलेगा। {name} की जगह मेहमान का नाम आएगा।","This message opens ready-typed in WhatsApp for each guest. {name} becomes the guest's name."],
+cardSlot:["निमंत्रण कार्ड / वीडियो","Invitation card / video"],cardHelp:["आप जो कार्ड या वीडियो देंगे, वह यहां लगेगा। असली ऐप में \"भेजें\" दबाने पर फ़ोन का शेयर मेन्यू कार्ड के साथ खुलेगा।","Your card or video goes here. In the real app, Send opens the phone's share menu with the card attached."],
+send:["व्हाट्सऐप भेजें","Send on WhatsApp"],people:["लोग","people"],noPhone:["नंबर नहीं, संपर्क चुनें","No number, pick contact"],
+addVendor:["नया विक्रेता जोड़ें","Add a vendor"],category:["श्रेणी*","Category*"],vname:["विक्रेता का नाम*","Vendor name*"],status:["स्थिति","Status"],total:["कुल रकम (₹)","Total (₹)"],paid:["एडवांस दिया (₹)","Advance paid (₹)"],due:["बाकी","Due"],bookBy:["बुक करें","Book by"],call:["कॉल","Call"],editV:["विक्रेता बदलें","Edit vendor"],
+restNote:["8 मार्च को तैयारी का दिन माना है। अगर उस दिन कोई रस्म है तो बताएं।","8 March is treated as a preparation day. Tell us if a ritual is planned that day."],
+venue:["स्थान","Venue"],dress:["पोशाक","Dress"],menu:["मेन्यू","Menu"],guestsFor:["अनुमानित मेहमान","Expected guests"],vendorsFor:["विक्रेता","Vendors"],
+newTask:["नया काम","New task"],add:["जोड़ें","Add"],done:["पूरे","done"],myTasks:["मेरे जोड़े काम","Tasks I added"],
+saved:["सेव हो गया","Saved"],deleted:["हटा दिया","Removed"],undo:["वापस लाएं","Undo"],listening:["बोलिए…","Speak now…"],
+noMic:["माइक की अनुमति नहीं मिली। ब्राउज़र में इस साइट के लिए माइक चालू करें।","Microphone permission was refused. Allow the mic for this site in your browser settings."],
+noSpeech:["यह ब्राउज़र आवाज़ नहीं पहचानता। Chrome इस्तेमाल करें।","This browser can't take voice input. Try Chrome."],
+remove:["हटाएं","Remove"],high:["ज़रूरी","High"],
+remT:["विक्रेता रिमाइंडर","Vendor reminders"],remHelp:["हर विक्रेता को कब, कहाँ पहुंचना है, यह नीचे हर कार्यक्रम में है। यहां वे संदेश हैं जो भेजने का समय आ गया है या आने वाला है। बटन दबाएं, संदेश व्हाट्सऐप में तैयार मिलेगा।","Each function below shows when and where every vendor must arrive. Here are the messages that are due or coming up. Tap a button and the message opens ready in WhatsApp."],
+tplT:["संदेश के नमूने बदलें","Edit message templates"],tplHelp:["{vendor} विक्रेता, {work} काम, {function} कार्यक्रम, {date} तारीख, {time} समय, {place} जगह से बदल जाएगा।","{vendor}, {work}, {function}, {date}, {time} and {place} are filled in automatically."],
+arrive:["पहुंचने का समय","Arrival time"],snote:["काम / टिप्पणी","Work / note"],vTimes:["विक्रेता कब और कहाँ","Vendors: when and where"],overdue:["देर हो गई","Overdue"],dueOn:["भेजें","Send on"],markSent:["भेजा ✓","Sent ✓"],upRem:["आने वाले रिमाइंडर","Upcoming reminders"],allSent:["सभी रिमाइंडर भेजे जा चुके","All reminders sent"],
+k_confirm:["बुकिंग पक्की","Booking confirm"],k_before:["एक दिन पहले","Day before"],k_day:["उसी दिन","Same day"],
+more:["और","More"],headT:["मुखिया के लिए सुझाव","Suggestions for the head"],hshort:["मुखिया","Head"],headIs:["परिवार के मुखिया","Head of family"],change:["बदलें","Change"],sgAsk:["क्या चाहिए या क्या सुझाव है?*","What is needed, or your suggestion?*"],kItem:["सामान चाहिए","Item needed"],kIdea:["सुझाव / काम","Idea / task"],sendHead:["मुखिया को भेजें","Send to head"],
+sgDone:["फ़ैसले हो चुके","Decided"],sgPending:["मुखिया के फ़ैसले का इंतज़ार","Waiting for the head"],allotTo:["सौंपें:","Give to:"],other:["किसी और को","Someone else"],reject:["नहीं चाहिए","Not needed"],allotted:["सौंपा","Given to"],rejected:["मना किया","Declined"],onlyHead:["सिर्फ मुखिया काम सौंप सकते हैं।","Only the head can assign."],tryHead:["मुखिया बनकर देखें (डेमो)","Try as head (demo)"],
+whyV:["ज़िम्मेदार","in charge of"],whyFew:["सबसे कम काम","fewest tasks"],vendorHint:["विक्रेता","Vendor"],sgWait:["सुझाव बाकी","Suggestions waiting"],noSg:["कोई नया सुझाव नहीं","No new suggestions"],pickHead:["मुखिया कौन है?","Who is the head?"],family:["परिवार और ज़िम्मेदारी","Family and duties"],fshort:["परिवार","Family"],famHelp:["असली ऐप में हर सदस्य अपने फ़ोन नंबर से लॉगिन करेगा। डेमो में ऊपर अपना नाम चुनें।","In the real app each member logs in with their phone number. In this demo, pick your name at the top."],addMember:["सदस्य जोड़ें","Add member"],
+incharge:["ज़िम्मेदार","In charge"],nobody:["कोई नहीं","Nobody"],whoAmI:["आप कौन हैं?","Who are you?"],assign:["किसको सौंपें?","Assign to whom?"],dutyV:["विक्रेता","vendors"],dutyT:["काम","tasks"],dutyP:["पिकअप","pickups"],
+stay:["ठहरना और स्टेशन से लाना","Guest stay and pickup"],stshort:["ठहरना","Stay"],stayQ:["ठहरना और आना","Stay and arrival"],needRoom:["कमरा चाहिए","Needs a room"],needPick:["स्टेशन से लाना है","Needs pickup"],arrDate:["आने की तारीख","Arrival date"],arrTime:["आने का समय","Arrival time"],
+stayHelp:["मेहमान जोड़ते समय \"कमरा चाहिए\" और \"स्टेशन से लाना है\" चुनें, वे यहां आने की तारीख के क्रम में दिखेंगे।","When adding a guest, choose \"Needs a room\" or \"Needs pickup\" and they appear here by arrival date."],roomPeople:["कमरे में ठहरने वाले लोग","People needing rooms"],pickups:["पिकअप","Pickups"],pickBy:["कौन लाएगा","Pickup by"],room:["कमरा","Room"],
+shagun:["शगुन और उपहार रजिस्टर","Shagun and gift register"],shshort:["शगुन","Shagun"],giver:["किसने दिया*","Given by*"],amount:["रकम (₹)","Amount (₹)"],gift:["उपहार","Gift"],shTotal:["कुल शगुन","Total shagun"],entries:["एंट्री","Entries"],
+expense:["रोज़ का खर्च","Daily expenses"],exshort:["खर्च","Expenses"],exWhat:["किस पर खर्च*","Spent on*"],exCat:["किस तरह का","Type"],exTotal:["कुल खर्च","Total spent"],exToday:["आज का खर्च","Spent today"],byWho:["किसने किया","Paid by"],spent:["नकद खर्च","Cash spent"],
+needs:["सामान की ज़रूरत","Items needed"],nshort:["सामान","Needs"],needsHelp:["जो सामान चाहिए, बोलकर या लिखकर जोड़ें। ऐप सही विक्रेता चुन लेगा। फिर एक बटन से उस विक्रेता को व्हाट्सऐप पर पूरी सूची चली जाएगी।","Speak or type what you need. The app picks the right vendor, and one button sends that vendor the whole list on WhatsApp."],
+item:["क्या चाहिए*","What is needed*"],itemPh:["जैसे: चीनी, गेंदे के फूल, कुर्सियां","e.g. sugar, marigold, chairs"],qty:["कितना","How much"],qtyPh:["जैसे: 20 किलो","e.g. 20 kg"],forFn:["किस कार्यक्रम के लिए","For which function"],any:["कोई भी","Any"],sendTo:["किस विक्रेता को भेजें","Send to which vendor"],deliverTo:["कहाँ पहुंचाना है","Deliver to"],
+pending:["भेजना है","To send"],sentV:["भेजा","Sent"],delivered:["पहुंच गया","Delivered"],sendAll:["व्हाट्सऐप पर भेजें","Send on WhatsApp"],addNum:["नंबर जोड़ें","Add number"],noNum:["नंबर नहीं है","No number saved"],nums:["नंबर सेव","Numbers saved"],pendingItems:["भेजना बाकी","Items to send"],
+
+};
+const ST=[["नहीं भेजा","Not sent"],["भेजा","Sent"],["कार्ड दिया","Card given"],["आना पक्का","Confirmed"]];
+const VS=[["ढूंढना है","To find"],["बात चल रही","Talking"],["बुक","Booked"],["पूरा भुगतान","Paid in full"]];
+const SIDES=[["पिता पक्ष","Father's side"],["माता पक्ष","Mother's side"],["दोस्त","Friends"],["काम","Work"]];
+const FN=[
+{k:"mp",st:"09:00",hi:"माता पूजन",en:"Matapujan",d:5,wd:["शुक्रवार","Friday"],time:["सुबह 9 बजे","9:00 AM"],venue:["घर","Home"],dress:["पारंपरिक","Traditional"],menu:["प्रसाद, पूरी-सब्ज़ी","Prasad, puri-sabzi"],v:["pandit","samagri","halwai"]},
+{k:"hd",st:"10:00",hi:"हल्दी",en:"Haldi",d:6,wd:["शनिवार","Saturday"],time:["सुबह 10 बजे","10:00 AM"],venue:["घर का आंगन","Home courtyard"],dress:["पीला","Yellow"],menu:["हल्का भोजन, शरबत","Light lunch, sharbat"],v:["dj","photo","dhol","halwai"]},
+{k:"mh",st:"15:00",hi:"मेहंदी + संगीत",en:"Mehndi + Sangeet",d:7,wd:["रविवार","Sunday"],time:["दोपहर 3 बजे से","3:00 PM onwards"],venue:["टेंट, घर के पास","Tent near home"],dress:["हरा / रंगीन","Green / colourful"],menu:["चाट, रात का खाना","Chaat, dinner"],v:["mehndi","dj","tent","halwai","photo"]},
+{k:"pr",st:"10:00",hi:"तैयारी का दिन",en:"Preparation day",d:8,wd:["सोमवार","Monday"],time:["पूरा दिन","All day"],venue:["घर","Home"],dress:["—","—"],menu:["घर का खाना","Home food"],v:[],rest:1},
+{k:"br",st:"18:00",hi:"बारात + विवाह",en:"Barat + Wedding",d:9,wd:["मंगलवार","Tuesday"],time:["शाम 6 बजे निकासी","6:00 PM departure"],venue:["वधू पक्ष का स्थल","Bride's venue"],dress:["शेरवानी, साफा","Sherwani, safa"],menu:["वधू पक्ष द्वारा","By bride's side"],v:["ghodi","band","baggi","light","photo","dj","transport"]},
+{k:"rc",st:"19:00",hi:"रिसेप्शन",en:"Reception",d:11,wd:["गुरुवार","Thursday"],time:["शाम 7 बजे","7:00 PM"],venue:["मैरिज गार्डन","Marriage garden"],dress:["फॉर्मल","Formal"],menu:["पूरा भोज, 2 मिठाई","Full dinner, 2 sweets"],v:["venue","decor","tent","halwai","photo","dj"]}];
+const GFN=FN.filter(f=>!f.rest);
+const CAT=[
+["halwai","हलवाई","Halwai",0,""],["photo","फोटोग्राफर","Photographer",0,""],["dj","डीजे","DJ",0,""],["tent","टेंट हाउस","Tent house",0,""],
+["venue","विवाह स्थल / मैरिज गार्डन","Venue / marriage garden",1,"31 Dec"],["pandit","पंडित जी","Pandit",1,"31 Dec"],["ghodi","घोड़ी","Ghodi",1,"15 Jan"],["band","बैंड बाजा","Band baja",1,"15 Jan"],["baggi","बग्गी / दूल्हे की गाड़ी","Baggi / groom car",1,"15 Jan"],["decor","डेकोरेटर","Decorator",1,"15 Jan"],["light","लाइट और जनरेटर","Lighting and generator",1,"15 Jan"],["stay","मेहमानों के ठहरने की व्यवस्था","Guest stay",1,"15 Jan"],
+["mehndi","मेहंदी वाली","Mehndi artist",2,"31 Jan"],["makeup","मेकअप / दूल्हे की तैयारी","Makeup / grooming",2,"31 Jan"],["outfit","दूल्हे के कपड़े","Groom outfit",2,"31 Jan"],["safa","बारातियों के साफे","Safa tying",2,"31 Jan"],["transport","बारात के वाहन","Transport",2,"31 Jan"],["dhol","ढोल वाला","Dhol player",2,"31 Jan"],["card","निमंत्रण कार्ड + वीडियो","Invitation cards + video",2,"31 Dec"],["jewel","ज्वैलर","Jeweller",2,"31 Jan"],["video","वीडियोग्राफर / ड्रोन","Videographer / drone",2,"31 Dec"],
+["kirana","किराना दुकान","Kirana shop",2,"15 Feb"],["sabzi","सब्ज़ी वाला","Vegetable seller",3,"28 Feb"],["dairy","दूध / डेयरी","Milk / dairy",3,"28 Feb"],["florist","फूल वाला","Flower seller",3,"28 Feb"],["fire","आतिशबाज़ी","Fireworks",3,"15 Feb"],["gift","रिटर्न गिफ्ट / शगुन","Return gifts / shagun",3,"15 Feb"],["samagri","पूजा सामग्री और फूल","Puja samagri and flowers",3,"28 Feb"],["water","पानी, बर्फ, ठंडा","Water, ice, drinks",3,"28 Feb"],["staff","सफाई और वेटर","Cleaning / waiters",3,"15 Feb"],["security","सुरक्षा / पार्किंग","Security / parking",3,"15 Feb"],["tailor","दर्जी","Tailor",3,"31 Jan"]];
+const KW={kirana:["चीनी","शक्कर","आटा","मैदा","तेल","दाल","चावल","मसाला","घी","नमक","बेसन","सूजी","चाय","sugar","flour","atta","oil","dal","rice","masala","ghee","salt","besan","tea"],
+sabzi:["सब्ज़ी","सब्जी","आलू","प्याज","टमाटर","मिर्च","धनिया","vegetable","potato","onion","tomato","chilli"],dairy:["दूध","दही","पनीर","मावा","खोया","मक्खन","milk","curd","paneer","mawa","butter"],
+florist:["फूल","माला","गेंदा","गेंदे","गुलाब","flower","garland","marigold","rose","mala"],tent:["कुर्सी","कुर्सियां","टेबल","गद्दा","गद्दे","कूलर","पंखा","दरी","chair","table","mattress","cooler","fan","durrie"],
+water:["पानी","बर्फ","कोल्ड ड्रिंक","water","ice","drink"],light:["लाइट","बल्ब","जनरेटर","light","bulb","generator"],samagri:["नारियल","रोली","मोली","कलश","दीया","सामग्री","coconut","roli","kalash","diya","samagri"],halwai:["मिठाई","लड्डू","खाना","नाश्ता","sweet","laddu","food","snacks"],gift:["लिफाफे","गिफ्ट","envelope","gift"],safa:["साफा","साफे","पगड़ी","safa","pagdi","turban"],mehndi:["मेहंदी","mehndi","henna"],transport:["गाड़ी","बस","कार","bus","car","taxi"]};
+const matchCat=s=>{s=String(s).toLowerCase();for(const k in KW)if(KW[k].some(w=>s.includes(w)))return k;const c=CAT.find(c=>s.includes(c[1].split(" ")[0])||s.includes(c[2].toLowerCase().split(" ")[0]));return c?c[0]:null};
+const guessCat=s=>{s=s.toLowerCase();for(const k in KW)if(KW[k].some(w=>s.includes(w)))return k;return "kirana"};
+const catOf=k=>CAT.find(c=>c[0]===k)||CAT[0];
+const TASKS={
+mp:[["पंडित जी से मुहूर्त तय करें","Fix muhurat time with pandit ji"],["पूजा सामग्री खरीदें: कलश, नारियल, रोली, मोली, चुनरी","Buy puja samagri: kalash, coconut, roli, moli, chunri"],["प्रसाद और मिठाई","Prasad and sweets for close family"],["रिश्तेदार और गीत वाली महिलाएं बुलाएं","Invite relatives and women for geet"],["पूजा स्थान सजाएं","Set up puja space: chowki, flowers, rangoli"]],
+hd:[["हल्दी का उबटन सामान","Haldi paste: haldi, besan, chandan, rose water"],["पीली सजावट और गेंदे के फूल","Yellow decor and marigold flowers"],["पुराने कपड़े और तौलिए","Old clothes and towels"],["फर्श को ढकने का इंतजाम","Floor covering"],["फोटोग्राफर का समय पक्का","Photographer timing confirmed"]],
+mh:[["मेहंदी वाली और कितने हाथ","Confirm mehndi artists and number of hands"],["बैठने के गद्दे और रोशनी","Low seating, cushions, lights"],["डीजे गानों की सूची और डांस","DJ playlist and dance list"],["हलवाई से रात का खाना पक्का","Dinner menu confirmed with halwai"],["चूड़ियां, गजरा और छोटे तोहफे","Bangles, gajra and small gifts"]],
+pr:[["बारात का सामान पैक करें: सेहरा, साफा, कलगी, मोजड़ी","Pack barat bags: sehra, safa, kalgi, mojdi"],["शगुन के लिफाफे और खुले पैसे","Shagun envelopes and small notes"],["वधू पक्ष का सामान","Items for bride's side"],["हलवाई और गाड़ियों को अंतिम गिनती","Final headcount to halwai and transport"],["हर काम का एक जिम्मेदार","One family in-charge per vendor"]],
+br:[["सेहराबंदी का समय","Sehrabandi time fixed"],["घोड़ी, बैंड, बग्गी का समय पक्का","Ghodi, band, baggi timing confirmed"],["बारातियों के साफे","Safa tying for barati men"],["बारात का रास्ता और रोशनी","Barat route and lights"],["मिलनी की सूची और उपहार","Milni list and gifts"],["पैसों का थैला संभालने वाला","Money bag holder named"],["विदाई और गृह प्रवेश की तैयारी","Bidai and griha pravesh at home"]],
+rc:[["स्टेज सजावट","Stage decor and couple seating"],["गिफ्ट काउंटर और रजिस्टर","Gift counter and register"],["स्वागत डेस्क","Welcome desk"],["रिटर्न गिफ्ट","Return gifts"],["मेहमानों की वापसी की गाड़ी","Guest departure transport"]]};
+const MONTHS=[["दिसंबर 2026","December 2026",[["कुल बजट तय करें","Fix total budget"],["स्थल, पंडित, वीडियोग्राफर बुक करें","Book venue, pandit, videographer"],["जगह के हिसाब से पहली मेहमान सूची","First guest list by place"],["कार्ड और वीडियो का डिज़ाइन","Finalise card and video design"]]],
+["जनवरी 2027","January 2027",[["घोड़ी, बैंड, बग्गी, डेकोरेटर बुक करें","Book ghodi, band, baggi, decorator"],["मेहमानों के कमरे बुक करें","Book guest rooms"],["दूल्हे और परिवार के कपड़े","Groom and family clothes"],["कार्ड छपवाएं","Print invitation cards"]]],
+["फ़रवरी 2027","February 2027",[["व्हाट्सऐप से न्योता भेजें (5 फ़रवरी तक)","Send WhatsApp invites (by 5 Feb)"],["हर जगह से मेहमानों की संख्या","Collect guest numbers per place"],["मेहमानों को याद दिलाएं (25 फ़रवरी)","Reminder to all guests (25 Feb)"]]]];
+
+const SEED={lang:0,done:{"m0-0":1,"m0-2":1},custom:[],
+msg:"🙏 आदरणीय {name} जी,\nहमारे घर शुभ विवाह है। माता पूजन 5 मार्च से रिसेप्शन 11 मार्च 2027 तक सभी कार्यक्रमों में आप सपरिवार सादर आमंत्रित हैं। बारात 9 मार्च को निकलेगी।\n\nDear {name} ji,\nYou and your family are warmly invited to our wedding celebrations, Matapujan on 5 March to the Reception on 11 March 2027. The Barat leaves on 9 March.\n— परिवार / The family",
+guests:[
+["राजेश शर्मा","जयपुर",4,"",0,["mp","hd","mh","br","rc"],3],["सुनीता देवी","जयपुर",3,"",1,["mh","br","rc"],1],["मोहन लाल","अजमेर",5,"",0,["br","rc"],1],["कमला चाची","अजमेर",2,"",0,["mp","hd","mh","br","rc"],2],
+["विकास गुप्ता","दिल्ली",2,"",2,["rc"],0],["अंकित वर्मा","दिल्ली",1,"",3,["rc"],0],["रामेश्वर जी","गाँव रामपुरा",12,"",0,["mp","br","rc"],3],["गीता बुआ","कोटा",4,"",0,["hd","mh","br","rc"],1],["दिनेश मामा","कोटा",6,"",1,["mp","hd","mh","br","rc"],2],["प्रिया सिंह","इंदौर",2,"",2,["mh","rc"],0]],
+vendors:[["halwai","श्री गणेश हलवाई",2,180000,60000,""],["photo","सपना स्टूडियो",2,85000,25000,""],["dj","डीजे राहुल",2,40000,10000,""],["tent","शर्मा टेंट हाउस",2,120000,40000,""],["pandit","पंडित रमाकांत शर्मा",1,21000,0,""],["ghodi","",0,0,0,""],["band","",1,0,0,""],["venue","",1,0,0,""],["kirana","गुप्ता किराना स्टोर",2,0,0,""],["florist","माली फूल भंडार",1,0,0,""]],
+needs:[["चीनी","50 किलो","mh","kirana","घर"],["देसी घी","15 किलो","mh","kirana","घर"],["गेंदे की माला","40","hd","florist","घर का आंगन"],["कुर्सियां","100 और","rc","tent","मैरिज गार्डन"]]};
+let C;try{C=JSON.parse(localStorage.getItem("wm-real-1"))}catch(e){}
+let S=C&&C.S;const fresh=!S;
+if(!S){S=JSON.parse(JSON.stringify(SEED));S.guests=S.guests.map((g,i)=>({id:i+1,name:g[0],place:g[1],n:g[2],phone:g[3],side:g[4],fn:g[5],st:g[6]}));S.vendors=S.vendors.map((v,i)=>({id:i+1,cat:v[0],name:v[1],st:v[2],total:v[3],paid:v[4],phone:v[5]}));S.needs=S.needs.map((n,i)=>({id:i+1,item:n[0],qty:n[1],fn:n[2],cat:n[3],to:n[4],st:0}))}
+S.needs=S.needs||[];
+if(!S.family)S.family=[{id:1,name:"पवन",phone:""},{id:2,name:"पापा जी",phone:""},{id:3,name:"मम्मी",phone:""},{id:4,name:"दिनेश मामा",phone:""},{id:5,name:"राहुल (भाई का दोस्त)",phone:""}];
+if(S.me===undefined)S.me=1;if(S.head===undefined)S.head=2;
+if(!S.sugg)S.sugg=[{id:3,txt:"बारात के लिए 20 और साफे चाहिए",kind:"item",by:4,d:"2026-12-06",st:0},{id:2,txt:"मेहंदी में बच्चों के लिए अलग खाने का काउंटर",kind:"idea",by:3,d:"2026-12-06",st:0},{id:1,txt:"50 किलो आलू चाहिए",kind:"item",by:5,d:"2026-12-05",st:0}];S.assign=S.assign||{};
+if(!S.shagun)S.shagun=[{id:1,name:"राजेश शर्मा",place:"जयपुर",amt:5100,fn:"rc",gift:""},{id:2,name:"गीता बुआ",place:"कोटा",amt:2100,fn:"br",gift:"चांदी का सिक्का"},{id:3,name:"विकास गुप्ता",place:"दिल्ली",amt:1100,fn:"rc",gift:""}];
+if(!S.exp)S.exp=[{id:1,d:"2026-12-05",what:"कार्ड के सैंपल",amt:600,cat:3,by:1},{id:2,d:"2026-12-06",what:"टेंट वाले के साथ चाय-नाश्ता",amt:240,cat:0,by:2},{id:3,d:"2026-12-07",what:"बाज़ार जाने का डीज़ल",amt:500,cat:1,by:1}];
+if(!S.stayInit){S.stayInit=1;const st={"मोहन लाल":[1,1,"2027-03-08","06:30"],"गीता बुआ":[1,1,"2027-03-04","14:15"],"दिनेश मामा":[1,0,"2027-03-04","10:00"],"विकास गुप्ता":[1,1,"2027-03-10","21:40"],"प्रिया सिंह":[0,1,"2027-03-07","11:00"]};
+S.guests.forEach(g=>{const x=st[g.name];if(x){g.room=x[0];g.pick=x[1];g.arr=x[2];g.arrT=x[3];g.pickBy=x[1]?5:0}});S.vendors.forEach(v=>{if(v.cat==="dj")v.inc=5;if(v.cat==="halwai")v.inc=2;if(v.cat==="tent")v.inc=4;if(v.cat==="photo")v.inc=1})}
+const EXC=[["चाय-नाश्ता","Tea and snacks"],["डीज़ल / गाड़ी","Fuel / transport"],["टिप / इनाम","Tips"],["छोटा सामान","Small items"],["अन्य","Other"]];
+const mem=id=>S.family.find(m=>m.id==id);const memName=id=>{const m=mem(id);return m?m.name:""};
+const isoToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const whoChip=(kind,id,val)=>`<button type="button" class="who-chip" data-who="${kind}|${esc(id)}">👤 ${val?esc(memName(val)):"+ "+t("incharge")}</button>`;
+const LEAD={tent:360,decor:300,light:240,halwai:240,venue:240,dj:120,mehndi:60,photo:60,pandit:60,ghodi:45,band:45,baggi:45,transport:60,samagri:120,dhol:30};
+const hm=m=>{m=(m+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")},mins=s=>{const[a,b]=String(s||"00:00").split(":");return +a*60+ +b};
+if(!S.slots){S.slots=[];FN.forEach(f=>f.v.forEach(c=>S.slots.push({id:f.k+"-"+c,fn:f.k,cat:c,time:hm(mins(f.st)-(LEAD[c]||60)),place:f.venue[0],note:"",sent:{}})))}
+if(!S.tpl)S.tpl={
+confirm:["नमस्ते {vendor} जी 🙏\nहमारे घर शादी है। {function} के लिए आपकी बुकिंग पक्की करनी है:\n📅 {date}\n⏰ {time} तक पहुंचना है\n📍 {place}\nकाम: {work}\nकृपया हाँ लिखकर पक्का करें।","Namaste {vendor} ji 🙏\nConfirming your booking for {function}:\n📅 {date}\n⏰ Please arrive by {time}\n📍 {place}\nWork: {work}\nPlease reply YES to confirm."],
+before:["नमस्ते {vendor} जी,\nयाद दिला रहे हैं: कल {date} को {function} है।\n⏰ {time} तक पहुंचें\n📍 {place}\nकाम: {work}\nधन्यवाद 🙏","Namaste {vendor} ji,\nReminder: {function} is tomorrow, {date}.\n⏰ Please arrive by {time}\n📍 {place}\nWork: {work}\nThank you 🙏"],
+day:["नमस्ते {vendor} जी,\nआज {function} है। आपको {time} तक {place} पहुंचना है। क्या आप निकल गए हैं? 🙏","Namaste {vendor} ji,\nToday is {function}. You need to reach {place} by {time}. Have you left? 🙏"]};
+const TK=["confirm","before","day"];
+for(const c of CAT)if(!S.vendors.some(v=>v.cat===c[0]))S.vendors.push({id:Date.now()+Math.random(),cat:c[0],name:"",st:0,total:0,paid:0,phone:""});
+if(fresh){Object.assign(S,{guests:[],needs:[],shagun:[],exp:[],family:[],custom:[],done:{},assign:{},me:0,stayInit:1,sugg:[],head:0});
+S.vendors.forEach(v=>{v.name="";v.phone="";v.total=0;v.paid=0;v.inc=0;v.st=["halwai","photo","dj","tent"].includes(v.cat)?2:0})}
+const COLLS=["guests","vendors","needs","slots","family","shagun","exp","custom","sugg"],ORD={guests:-1,needs:-1,shagun:-1,sugg:-1};
+let last=(C&&C.last)||{},rev=(C&&C.rev)||0,pushing=false,again=false,online=false;
+function snap(){const m={};COLLS.forEach(c=>(S[c]||[]).forEach(x=>m[c+"|"+x.id]=JSON.stringify(x)));for(const k in S.done)m["done|"+k]=JSON.stringify(S.done[k]);for(const k in S.assign)m["assign|"+k]=JSON.stringify(S.assign[k]);m["settings|main"]=JSON.stringify({msg:S.msg,tpl:S.tpl,head:S.head});return m}
+function fromMap(m){const o={done:{},assign:{}};COLLS.forEach(c=>o[c]=[]);for(const k in m){const i=k.indexOf("|"),c=k.slice(0,i),id=k.slice(i+1);let v;try{v=JSON.parse(m[k])}catch(e){continue}
+if(o[c]&&Array.isArray(o[c]))o[c].push(v);else if(c==="done"||c==="assign")o[c][id]=v;else if(c==="settings"&&v){if(v.msg)o.msg=v.msg;if(v.tpl)o.tpl=v.tpl;if(v.head!==undefined)o.head=v.head}}
+COLLS.forEach(c=>o[c].sort((a,b)=>(ORD[c]||1)*(a.id>b.id?1:a.id<b.id?-1:0)));return o}
+const cache=()=>{try{localStorage.setItem("wm-real-1",JSON.stringify({S,last,rev}))}catch(e){}};
+const setSync=ok=>{online=ok;$("sync").style.background=ok?"#3ccf6e":"#f5a400";$("sync").title=ok?"":t("offline")};
+const API_URL="https://ftlccyinrqrtweslmnai.supabase.co/functions/v1/wm";
+async function api(a,body,qs){let r;if(a==="logout"){try{localStorage.removeItem("wm_tok")}catch(e){}}const h={"Content-Type":"application/json"};const tk=localStorage.getItem("wm_tok");if(tk)h["x-wm-token"]=tk;try{r=await fetch(API_URL+"?action="+a+(qs||""),{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined})}catch(e){setSync(false);return null}
+if(r.status===401&&a!=="login"){try{localStorage.removeItem("wm_tok")}catch(e){}showLogin(1);return null}let j=null;try{j=await r.json()}catch(e){}if(a==="login"&&r.ok&&j&&j.token){try{localStorage.setItem("wm_tok",j.token)}catch(e){}}if(!r.ok){if(a!=="login")setSync(false);return a==="login"?{err:r.status}:null}setSync(true);return j}
+async function push(){if(pushing){again=true;return}pushing=true;const now=snap(),keys=[];for(const k in now)if(last[k]!==now[k])keys.push(k);for(const k in last)if(!(k in now))keys.push(k);
+if(keys.length){const rows=keys.map(k=>{const i=k.indexOf("|");return{c:k.slice(0,i),id:k.slice(i+1),data:k in now?now[k]:null,del:k in now?0:1}});
+const res=await api("push",{rows,who:memName(S.me)});if(res){keys.forEach(k=>{if(k in now)last[k]=now[k];else delete last[k]});cache()}}
+pushing=false;if(again){again=false;push()}}
+const busy=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)||document.querySelector("dialog[open]")};
+async function pull(first){const res=await api("pull",null,"&since="+(first?0:rev));if(!res)return false;
+const before=snap(),pend={};for(const k in before)if(last[k]!==before[k])pend[k]=before[k];for(const k in last)if(!(k in before))pend[k]=null;if(!Object.keys(last).length)for(const k in pend)delete pend[k];
+if(first)last={};res.rows.forEach(x=>{const k=x.c+"|"+x.id;if(+x.del)delete last[k];else last[k]=x.data;rev=Math.max(rev,+x.rev)});
+if(first&&!res.rows.length){cache();push();return true}
+const m=Object.assign({},last);for(const k in pend){if(pend[k]===null)delete m[k];else m[k]=pend[k]}
+const o=fromMap(m);COLLS.forEach(c=>S[c]=o[c]);S.done=o.done;S.assign=o.assign;if(o.msg)S.msg=o.msg;if(o.tpl)S.tpl=o.tpl;if(o.head!==undefined)S.head=o.head;
+for(const c of CAT)if(!S.vendors.some(v=>v.cat===c[0]))S.vendors.push({id:"v-"+c[0],cat:c[0],name:"",st:0,total:0,paid:0,phone:""});
+cache();if(Object.keys(pend).length)push();if((res.rows.length||first)&&!busy())render();return true}
+const save=()=>{cache();push()};
+const L=()=>S.lang,t=k=>T[k]?T[k][L()]:k,pick=a=>a[L()];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const fname=k=>{const f=FN.find(x=>x.k===k);return f?(L()?f.en:f.hi):k};
+const $=id=>document.getElementById(id);
+let toastTimer,undoFn;
+function toast(msg,undo){$("toastT").textContent=msg;undoFn=undo;$("toastU").hidden=!undo;$("toastU").textContent=t("undo");$("toast").style.display="flex";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").style.display="none",undo?6000:3500)}
+$("toastU").onclick=()=>{undoFn&&undoFn();$("toast").style.display="none"};
+
+// toran picture
+(function(){let s="",sw=5,w=1000/sw;for(let k=0;k<sw;k++){const x0=k*w;for(let i=0;i<=22;i++){const u=i/22,x=x0+u*w,y=14+Math.sin(Math.PI*u)*48;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%2?8:9.5}" fill="${i%3?"#f5a400":"#ff7a00"}"/><circle cx="${(x-2).toFixed(1)}" cy="${(y-3).toFixed(1)}" r="3" fill="#ffd36b"/>`}
+const cx=x0+w/2;s+=`<path d="M${cx} 62 l0 30" stroke="#f5a400" stroke-width="3"/><circle cx="${cx}" cy="96" r="7" fill="#ff7a00"/><path d="M${cx-6} 104 q6 18 12 0z" fill="#2f9d48"/>`;
+for(const dx of [-28,28]){s+=`<path d="M${cx+dx-7} 54 q7 26 14 0z" fill="#2f9d48"/><path d="M${cx+dx} 56 l0 14" stroke="#1d6b2e" stroke-width="1.5"/>`}}
+$("toran").innerHTML=`<rect width="1000" height="8" fill="#5a0817"/>`+s})();
+
+const IC={more:"M5 12h.01M12 12h.01M19 12h.01",needs:"M6 7h12l-1 13H7zM9 7a3 3 0 016 0",home:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",guests:"M8 11a3 3 0 100-6 3 3 0 000 6zm8 0a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5zm12 0c0-2-1-4-2-5 1 0 2-1 4-1 3 0 6 2 6 6z",vendors:"M4 7h16v13H4zM8 7V4h8v3",schedule:"M5 5h14v15H5zM5 9h14M9 3v4m6-4v4",tasks:"M5 6l2 2 4-4M5 13l2 2 4-4M5 20l2 2 4-4M13 6h7M13 13h7M13 20h7"};
+const TABS=[["home","home"],["guests","guests"],["needs","nshort"],["vendors","vshort"],["schedule","sshort"],["tasks","tshort"],["more","more"]];
+function nav(){const cur=(location.hash||"#home").slice(1);const v=TABS.some(x=>x[0]===cur)?cur:"home";
+for(const [k] of TABS)$("v-"+k).classList.toggle("on",k===v);
+$("tabs").innerHTML=TABS.map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${IC[k]}"/></svg>${t(l)}</a>`).join("");window.scrollTo(0,0)}
+addEventListener("hashchange",nav);
+
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const fdate=d=>new Date(2027,2,d);
+function allTasks(){const out=[];FN.forEach(f=>TASKS[f.k].forEach((x,i)=>out.push({id:f.k+"-"+i,txt:x,grp:f.k})));MONTHS.forEach((m,mi)=>m[2].forEach((x,i)=>out.push({id:"m"+mi+"-"+i,txt:x,grp:"m"+mi})));S.custom.forEach(c=>out.push({id:c.id,txt:[c.txt,c.txt],grp:"c"}));return out}
+const stat=(n,l)=>`<div class="stat"><div class="big">${n}</div><span>${l}</span></div>`;
+
+function renderHome(){const d=Math.max(0,Math.round((fdate(9)-today())/864e5));$("days").textContent=d;$("heroT").textContent=t("daysTo");$("heroS").textContent=t("heroS");
+$("strip").innerHTML=FN.map(f=>`<a href="#schedule" class="${fdate(f.d)<today()?"past":""}"><b>${f.d} ${L()?"Mar":"मार्च"}</b>${esc(L()?f.en:f.hi)}<br><small>${esc(pick(f.wd))}</small></a>`).join("");
+const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0),sent=G.filter(g=>g.st>0).length,bk=S.vendors.filter(v=>v.st>=2).length,paid=S.vendors.reduce((a,v)=>a+ +v.paid,0),bal=S.vendors.reduce((a,v)=>a+Math.max(0,v.total-v.paid),0),at=allTasks(),dn=at.filter(x=>S.done[x.id]).length;
+$("stats").innerHTML=stat(tot,t("sGuests"))+stat(`${sent}/${G.length}`,t("sInv"))+stat(`${bk}/${S.vendors.length}`,t("sVend"))+stat(rs(paid),t("sPaid"))+stat(rs(bal),t("sBal"))+stat(`${dn}/${at.length}`,t("sTask"))+stat(S.needs.filter(n=>n.st===0).length,t("pendingItems"))+stat(rs(S.exp.reduce((a,x)=>a+ +x.amt,0)),t("spent"))+`<a href="#more" style="text-decoration:none;color:inherit" data-mtab="head">${stat(S.sugg.filter(x=>x.st===0).length,t("sgWait"))}</a>`;
+const soon=S.vendors.filter(v=>v.st<2&&catOf(v.cat)[3]===1);
+$("soon").innerHTML=soon.map(v=>{const c=catOf(v.cat);return`<div class="item"><div class="who"><b>${esc(L()?c[2]:c[1])}</b><small>${t("bookBy")}: ${esc(c[4])}</small></div><span class="tag t${v.st}">${esc(pick(VS[v.st]))}</span></div>`}).join("")||"✓";
+$("homeRem").innerHTML=upcoming().slice(0,3).map(remRow).join("")||t("allSent");
+$("nextTasks").innerHTML=at.filter(x=>!S.done[x.id]).slice(0,5).map(x=>`<div class="task"><input type="checkbox" data-task="${esc(x.id)}" aria-label="done"><span>${esc(pick(x.txt))}</span></div>`).join("")}
+
+function renderGuests(){const G=S.guests,tot=G.reduce((a,g)=>a+ +g.n,0);
+const pl={};G.forEach(g=>{pl[g.place]=(pl[g.place]||0)+ +g.n});const ps=Object.entries(pl).sort((a,b)=>b[1]-a[1]),mx=ps.length?ps[0][1]:1;
+$("gstats").innerHTML=stat(tot,t("sGuests"))+stat(ps.length,t("sPlaces"))+stat(`${G.filter(g=>g.st>0).length}/${G.length}`,t("sInv"))+stat(G.filter(g=>g.st===3).reduce((a,g)=>a+ +g.n,0),t("sConf"));
+$("places").innerHTML=ps.map(([p,n])=>`<div class="item" style="display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px"><b>${esc(p)}</b><div class="bar"><i style="width:${n/mx*100}%"></i></div><span class="num">${n}</span></div>`).join("");
+$("plist").innerHTML=ps.map(([p])=>`<option value="${esc(p)}">`).join("");
+$("gSide").innerHTML=SIDES.map((s,i)=>`<button type="button" class="chip" data-side="${i}" aria-pressed="${i===gSide}">${esc(pick(s))}</button>`).join("");
+$("gFn").innerHTML=GFN.map(f=>`<button type="button" class="chip" data-gfn="${f.k}" aria-pressed="${gFn.has(f.k)}">${esc(fname(f.k))}</button>`).join("");
+$("gSearch").placeholder=t("search");
+const fv=$("gFilter").value||"all";$("gFilter").innerHTML=`<option value="all">${t("all")}</option>`+ST.map((s,i)=>`<option value="${i}">${esc(pick(s))}</option>`).join("");$("gFilter").value=fv;
+const q=$("gSearch").value.trim().toLowerCase();
+const list=G.filter(g=>(fv==="all"||g.st==fv)&&(!q||(g.name+" "+g.place).toLowerCase().includes(q)));
+$("glist").innerHTML=list.map(g=>{const ph=String(g.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;const txt=encodeURIComponent(S.msg.replaceAll("{name}",g.name));
+return`<div class="item"><div class="who"><b>${esc(g.name)}</b><small>${esc(g.place)} · ${esc(g.n)} ${t("people")} · ${esc(pick(SIDES[g.side]||SIDES[0]))}<br>${g.fn.map(fname).map(esc).join(", ")}${g.room?" · 🛏 "+t("room"):""}${g.pick?" · 🚉 "+t("pickups"):""}${g.by?" · ✉ "+esc(memName(g.by)):""}</small></div>
+<button class="tag t${g.st}" data-gst="${g.id}">${esc(pick(ST[g.st]))}</button>
+<a class="btn wa" href="https://wa.me/${num}?text=${txt}" target="_blank" rel="noopener" data-wa="${g.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.2 1.5z"/></svg>${num?t("send"):t("noPhone")}</a>
+<button class="tag" data-gdel="${g.id}" aria-label="${t("remove")}">✕</button></div>`}).join("");
+if(document.activeElement!==$("msg"))$("msg").value=S.msg}
+
+let vf="all";
+function renderVendors(){const V=S.vendors,paid=V.reduce((a,v)=>a+ +v.paid,0),tot=V.reduce((a,v)=>a+ +v.total,0);
+$("vstats").innerHTML=stat(`${V.filter(v=>v.st>=2).length}/${V.length}`,t("sVend"))+stat(rs(tot),L()?"Total agreed":"कुल तय रकम")+stat(rs(paid),t("sPaid"))+stat(rs(tot-paid),t("sBal"))+stat(`${V.filter(v=>v.st>=1&&String(v.phone||"").replace(/\D/g,"")).length}/${V.filter(v=>v.st>=1).length}`,t("nums"));
+$("vFilter").innerHTML=[["all",t("all")],...VS.map((s,i)=>[String(i),pick(s)])].map(([k,l])=>`<button class="chip" data-vf="${k}" aria-pressed="${vf===k}">${esc(l)}</button>`).join("");
+const list=V.filter(v=>vf==="all"||v.st==vf).sort((a,b)=>b.st>=2!==a.st>=2?(b.st>=2)-(a.st>=2):catOf(a.cat)[3]-catOf(b.cat)[3]);
+$("vlist").innerHTML=list.map(v=>{const c=catOf(v.cat),ph=String(v.phone||"").replace(/\D/g,"");return`<div class="item"><div class="who"><b>${esc(L()?c[2]:c[1])}${c[3]===1&&v.st<2?` <span class="tag t0">${t("high")}</span>`:""}</b><small>${esc(v.name||"—")}${v.st<2&&c[4]?` · ${t("bookBy")} ${esc(c[4])}`:""}${ph?` · ${esc(ph)}`:v.st>=1?` · <span class="warn">${t("noNum")}</span>`:""}${v.inc?` · 👤 ${esc(memName(v.inc))}`:""}</small></div>
+${v.total?`<div class="num"><small>${t("due")}</small><br><b>${rs(v.total-v.paid)}</b></div>`:""}
+<button class="tag t${v.st}" data-vedit="${v.id}">${esc(pick(VS[v.st]))} ✎</button>${ph?`<a class="tag" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="tel:${ph}">${t("call")}</a>`:""}</div>`}).join("")}
+
+function renderSchedule(){$("slist").innerHTML=FN.map(f=>{const n=S.guests.filter(g=>g.fn.includes(f.k)).reduce((a,g)=>a+ +g.n,0);
+const vs=f.v.map(k=>{const v=S.vendors.find(x=>x.cat===k),c=catOf(k);return`<span class="tag t${v?v.st:0}">${esc(L()?c[2]:c[1])}</span>`}).join(" ");
+return`<div class="sched"><div class="when">${f.d} ${L()?"Mar":"मार्च"}<small>${esc(pick(f.wd))} · ${esc(pick(f.time))}</small></div><div><h2 style="font-size:26px;margin:0 0 4px">${esc(L()?f.en:f.hi)}</h2>
+<div>${t("venue")}: <b>${esc(pick(f.venue))}</b> · ${t("dress")}: <b>${esc(pick(f.dress))}</b></div><div>${t("menu")}: ${esc(pick(f.menu))}</div>
+${f.rest?"":`<div>${t("guestsFor")}: <b>${n}</b></div>`}${slotsHtml(f)}</div></div>`}).join("");renderRem()}
+function slotsHtml(f){const sl=S.slots.filter(x=>x.fn===f.k).sort((a,b)=>mins(a.time)-mins(b.time));if(!sl.length)return"";
+return`<div style="margin-top:8px"><b>${t("vTimes")}</b>${sl.map(x=>{const c=catOf(x.cat),v=S.vendors.find(y=>y.cat===x.cat)||{st:0};return`<div class="slot"><span class="tm">${esc(fmtT(x.time))}</span><div><b>${esc(L()?c[2]:c[1])}</b> <span class="tag t${v.st}" style="font-size:12px;padding:2px 8px">${esc(pick(VS[v.st]))}</span><br><small>📍 ${esc(x.place)}${x.note?" · "+esc(x.note):""}</small></div><button class="tag" data-sedit="${esc(x.id)}">✎</button></div>`}).join("")}</div>`}
+
+function renderTasks(){const at=allTasks(),dn=at.filter(x=>S.done[x.id]).length;$("tprog").textContent=`${dn}/${at.length} ${t("done")}`;$("tbar").style.width=(at.length?dn/at.length*100:0)+"%";
+const groups=[...FN.map(f=>[f.k,`${L()?f.en:f.hi} · ${f.d} ${L()?"Mar":"मार्च"}`]),...MONTHS.map((m,i)=>["m"+i,L()?m[1]:m[0]]),["c",t("myTasks")]];
+const open=new Set([...document.querySelectorAll("#tlist details[open]")].map(d=>d.dataset.g));if(!open.size)open.add("m0");
+$("tlist").innerHTML=groups.map(([g,l])=>{const it=at.filter(x=>x.grp===g);if(!it.length)return"";const d=it.filter(x=>S.done[x.id]).length;
+return`<details class="card" data-g="${g}" ${open.has(g)?"open":""}><summary><span class="grow">${esc(l)}</span><span class="tag">${d}/${it.length}</span></summary>${it.map(x=>`<label class="task ${S.done[x.id]?"done":""}" style="font-weight:400;margin:0"><input type="checkbox" data-task="${esc(x.id)}" ${S.done[x.id]?"checked":""}><span class="grow">${esc(pick(x.txt))}</span>${whoChip("t",x.id,S.assign[x.id])}</label>`).join("")}</details>`}).join("")}
+
+function vendorFor(cat){return S.vendors.find(v=>v.cat===cat&&v.st>=2)||S.vendors.find(v=>v.cat===cat)}
+function renderNeeds(){const cn=L()?2:1;
+const fv=$("nFn").value;$("nFn").innerHTML=`<option value="">${t("any")}</option>`+FN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");$("nFn").value=fv;
+const vv=$("nVen").value;$("nVen").innerHTML=CAT.map(c=>{const v=vendorFor(c[0]);return`<option value="${c[0]}">${esc(c[cn])}${v&&v.name?" · "+esc(v.name):""}</option>`}).join("");$("nVen").value=vv||"kirana";
+$("nItem").placeholder=t("itemPh");$("nQty").placeholder=t("qtyPh");
+$("tolist").innerHTML=[...new Set([...S.needs.map(n=>n.to),...FN.map(f=>pick(f.venue))])].map(x=>`<option value="${esc(x)}">`).join("");
+const cats=[...new Set(S.needs.map(n=>n.cat))];const NS=[t("pending"),t("sentV"),t("delivered")];
+$("nlist").innerHTML=cats.map(cat=>{const c=catOf(cat),v=vendorFor(cat),items=S.needs.filter(n=>n.cat===cat),pend=items.filter(n=>n.st===0);
+const ph=String(v&&v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;
+const msg=encodeURIComponent((L()?`Namaste ${v&&v.name||""} ji,\nPlease send these items for the wedding:\n`:`नमस्ते ${v&&v.name||""} जी,\nशादी के लिए यह सामान भेजें:\n`)+pend.map((n,i)=>`${i+1}. ${n.item}${n.qty?" – "+n.qty:""}${n.fn?" ("+fname(n.fn)+")":""} → ${n.to||"-"}`).join("\n")+(L()?"\nThank you 🙏":"\nधन्यवाद 🙏"));
+return`<div class="card"><div class="row"><div class="grow"><b style="font-size:19px">${esc(c[cn])}</b><br><small>${esc(v&&v.name||"—")} · ${ph?esc(ph):`<span class="warn">${t("noNum")}</span>`}</small></div>
+${ph?"":`<button class="tag t0" data-vedit="${v?v.id:""}">${t("addNum")}</button>`}
+${pend.length?`<a class="btn wa" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener" data-nsend="${esc(cat)}">${t("sendAll")} (${pend.length})</a>`:""}</div>
+${items.map(n=>`<div class="item"><div class="who"><b>${esc(n.item)}${n.qty?` <small>· ${esc(n.qty)}</small>`:""}</b><small>${n.fn?esc(fname(n.fn))+" · ":""}${t("deliverTo")}: ${esc(n.to||"—")}</small></div><button class="tag t${[0,1,3][n.st]}" data-nst="${n.id}">${esc(NS[n.st])}</button><button class="tag" data-ndel="${n.id}" aria-label="${t("remove")}">✕</button></div>`).join("")}</div>`}).join("")}
+function dueOf(sl,k){const f=FN.find(x=>x.k===sl.fn);if(k==="confirm")return new Date(2027,2,f.d-7,10,0);if(k==="before")return new Date(2027,2,f.d-1,18,0);const m=mins(sl.time)-120;return new Date(2027,2,f.d,Math.floor(m/60),m%60)}
+const fmtD=d=>d.getDate()+" "+(L()?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]:["जन","फ़र","मार्च","अप्रै","मई","जून","जुला","अग","सित","अक्टू","नव","दिस"])[d.getMonth()];
+const fmtT=s=>{const m=mins(s),h=Math.floor(m/60);return L()?`${(h+11)%12+1}:${String(m%60).padStart(2,"0")} ${h<12?"AM":"PM"}`:`${h<12?"सुबह":h<16?"दोपहर":h<19?"शाम":"रात"} ${(h+11)%12+1}:${String(m%60).padStart(2,"0")}`};
+function remMsg(sl,k){const f=FN.find(x=>x.k===sl.fn),c=catOf(sl.cat),v=S.vendors.find(x=>x.cat===sl.cat)||{};
+return S.tpl[k][L()].replaceAll("{vendor}",v.name||(L()?c[2]:c[1])).replaceAll("{work}",sl.note||(L()?c[2]:c[1])).replaceAll("{function}",fname(f.k)).replaceAll("{date}",fmtD(new Date(2027,2,f.d))+" 2027").replaceAll("{time}",fmtT(sl.time)).replaceAll("{place}",sl.place||"—")}
+function waLink(sl,k){const v=S.vendors.find(x=>x.cat===sl.cat)||{},ph=String(v.phone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;return`https://wa.me/${num}?text=${encodeURIComponent(remMsg(sl,k))}`}
+function upcoming(){const out=[];S.slots.forEach(sl=>TK.forEach(k=>{if(!sl.sent[k])out.push({sl,k,d:dueOf(sl,k)})}));return out.sort((a,b)=>a.d-b.d)}
+function remRow(r){const c=catOf(r.sl.cat),late=r.d<new Date();return`<div class="item"><div class="who"><b>${esc(L()?c[2]:c[1])} · ${esc(fname(r.sl.fn))}</b><small>${esc(t("k_"+r.k))} · ${late?`<span class="warn">${t("overdue")}</span>`:`${t("dueOn")} ${fmtD(r.d)}`}</small></div>
+<a class="btn wa" href="${esc(waLink(r.sl,r.k))}" target="_blank" rel="noopener" data-rsend="${esc(r.sl.id)}|${r.k}">${t("send")}</a></div>`}
+function renderRem(){const u=upcoming();$("rlist").innerHTML=u.slice(0,8).map(remRow).join("")||`<p>${t("allSent")}</p>`;
+$("tpls").innerHTML=TK.map(k=>`<label for="tp-${k}">${t("k_"+k)}</label><textarea id="tp-${k}" data-tpl="${k}">${esc(S.tpl[k][L()])}</textarea>`).join("")}
+const DEMO=false;let mtab="head",sgKind="item";
+function suggestFor(x){const cat=matchCat(x.txt);const v=cat&&S.vendors.find(y=>y.cat===cat&&y.inc&&mem(y.inc));
+if(v)return{m:v.inc,cat,why:`${t("whyV")} ${L()?catOf(cat)[2]:catOf(cat)[1]}`};
+const load=m=>Object.values(S.assign).filter(a=>a==m.id).length+S.vendors.filter(y=>y.inc==m.id).length;
+const cand=S.family.filter(m=>m.id!=S.head).sort((a,b)=>load(a)-load(b))[0]||S.family[0];return{m:cand?cand.id:0,cat,why:t("whyFew")}}
+function renderHead(){$("headName").textContent=memName(S.head)||"—";const isHead=S.me==S.head;
+const pend=S.sugg.filter(x=>x.st===0),done=S.sugg.filter(x=>x.st);
+$("sgInbox").innerHTML=`<div class="card"><h2 style="font-size:22px">${t("sgPending")} (${pend.length})</h2>${isHead?"":`<p class="note">${t("onlyHead")}${DEMO?` <button type="button" class="tag" id="tryHead">${t("tryHead")}</button>`:""}</p>`}`+
+(pend.map(x=>{const sg=suggestFor(x);return`<div class="item"><div class="who"><b>${x.kind==="item"?"🛒 ":"💡 "}${esc(x.txt)}</b><small>👤 ${esc(memName(x.by))} · ${fmtD(new Date(x.d+"T00:00"))}${sg.cat?` · ${t("vendorHint")}: ${esc(L()?catOf(sg.cat)[2]:catOf(sg.cat)[1])}`:""}</small>
+${isHead?`<div class="row" style="margin-top:8px">${sg.m?`<button class="btn" data-allot="${x.id}|${sg.m}">${t("allotTo")} ${esc(memName(sg.m))}</button><small>(${esc(sg.why)})</small>`:""}<button class="btn alt" data-allot="${x.id}|?">${t("other")}</button><button class="tag" data-sgno="${x.id}">${t("reject")}</button></div>`:""}</div></div>`}).join("")||`<p>${t("noSg")}</p>`)+`</div>`;
+$("sgDoneList").innerHTML=done.slice(0,30).map(x=>`<div class="item"><div class="who"><b>${esc(x.txt)}</b><small>👤 ${esc(memName(x.by))} · ${x.st===1?`${t("allotted")} <b>${esc(memName(x.to))}</b>`:t("rejected")}</small></div></div>`).join("")||"—"}
+function allot(id,m){const x=S.sugg.find(y=>y.id==id);if(!x||!m)return;const tid="c"+Date.now();S.custom.push({id:tid,txt:x.txt});S.assign[tid]=m;
+const cat=matchCat(x.txt);if(x.kind==="item"&&cat)S.needs.unshift({id:Date.now(),item:x.txt,qty:"",fn:"",cat,to:"",st:0});x.st=1;x.to=m;save();render();toast(t("allotted")+": "+memName(m))}
+function renderMore(){const subs=[["head","hshort"],["family","fshort"],["stay","stshort"],["shagun","shshort"],["exp","exshort"]];
+$("mtabs").innerHTML=subs.map(([k,l])=>`<button class="chip" data-mtab="${k}" aria-pressed="${mtab===k}">${t(l)}</button>`).join("");subs.forEach(([k])=>$("m-"+k).classList.toggle("on",k===mtab));
+$("meBtn").textContent="👤 "+(memName(S.me)||t("whoAmI"));
+$("famList").innerHTML=S.family.map(m=>{const nv=S.vendors.filter(v=>v.inc==m.id).length,nt=Object.values(S.assign).filter(x=>x==m.id).length,np=S.guests.filter(g=>g.pickBy==m.id).length;
+return`<div class="item"><div class="who"><b>${esc(m.name)}${m.id==S.head?" 👑":""}${m.id==S.me?" ✓":""}</b><small>${nv} ${t("dutyV")} · ${nt} ${t("dutyT")} · ${np} ${t("dutyP")}${m.phone?" · "+esc(m.phone):""}</small></div></div>`}).join("");
+const sg=S.guests.filter(g=>g.room||g.pick).sort((a,b)=>(a.arr||"9")+(a.arrT||"")<(b.arr||"9")+(b.arrT||"")?-1:1);
+$("stayStats").innerHTML=stat(S.guests.filter(g=>g.room).reduce((a,g)=>a+ +g.n,0),t("roomPeople"))+stat(S.guests.filter(g=>g.pick).length,t("pickups"));
+$("stayList").innerHTML=sg.map(g=>`<div class="item"><div class="who"><b>${esc(g.name)} · ${esc(g.n)} ${t("people")}</b><small>${esc(g.place)} · ${g.arr?fmtD(new Date(g.arr+"T00:00"))+(g.arrT?" "+esc(fmtT(g.arrT)):""):"—"}${g.room?" · 🛏 "+t("room"):""}${g.pick?" · 🚉":""}</small></div>${g.pick?whoChip("p",g.id,g.pickBy):""}</div>`).join("");
+const fv=$("shFn").value;$("shFn").innerHTML=GFN.map(f=>`<option value="${f.k}">${esc(fname(f.k))}</option>`).join("");$("shFn").value=fv||"rc";
+$("shSearch").placeholder=t("search");const q=$("shSearch").value.trim().toLowerCase();
+$("shStats").innerHTML=stat(rs(S.shagun.reduce((a,x)=>a+ +x.amt,0)),t("shTotal"))+stat(S.shagun.length,t("entries"));
+$("shList").innerHTML=S.shagun.filter(x=>!q||(x.name+" "+x.place).toLowerCase().includes(q)).map(x=>`<div class="item"><div class="who"><b>${esc(x.name)}</b><small>${esc(x.place)} · ${esc(fname(x.fn))}${x.gift?" · 🎁 "+esc(x.gift):""}</small></div><b class="num">${x.amt?rs(x.amt):""}</b><button class="tag" data-del="shagun|${x.id}" aria-label="${t("remove")}">✕</button></div>`).join("");
+const ec=$("exCat").value;$("exCat").innerHTML=EXC.map((c,i)=>`<option value="${i}">${esc(pick(c))}</option>`).join("");$("exCat").value=ec||0;
+const td=isoToday();$("exStats").innerHTML=stat(rs(S.exp.reduce((a,x)=>a+ +x.amt,0)),t("exTotal"))+stat(rs(S.exp.filter(x=>x.d===td).reduce((a,x)=>a+ +x.amt,0)),t("exToday"));
+$("exList").innerHTML=[...S.exp].reverse().map(x=>`<div class="item"><div class="who"><b>${esc(x.what)}</b><small>${fmtD(new Date(x.d+"T00:00"))} · ${esc(pick(EXC[x.cat]||EXC[4]))} · 👤 ${esc(memName(x.by))}</small></div><b class="num">${rs(x.amt)}</b><button class="tag" data-del="exp|${x.id}" aria-label="${t("remove")}">✕</button></div>`).join("")}
+let pickCb;function pickMember(title,cb){pickCb=cb;$("mdT").textContent=title;$("mdChips").innerHTML=[`<button type="button" class="chip" data-pm="0">${t("nobody")}</button>`,...S.family.map(m=>`<button type="button" class="chip" data-pm="${m.id}">${esc(m.name)}</button>`)].join("");$("mdlg").showModal()}
+let gSide=0,gFn=new Set(GFN.map(f=>f.k));
+function render(){document.documentElement.lang=L()?"en":"hi";$("lhi").setAttribute("aria-pressed",!L());$("len").setAttribute("aria-pressed",!!L());
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.title=L()?"Wedding Manager Demo":"शादी प्रबंधक डेमो";
+renderHome();renderGuests();renderNeeds();renderVendors();renderSchedule();renderTasks();renderMore();renderHead();nav()}
+const setLang=l=>{S.lang=l;save();const y=scrollY;render();scrollTo(0,y)};
+$("lhi").onclick=()=>setLang(0);$("len").onclick=()=>setLang(1);
+
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+if(d.side){gSide=+d.side;renderGuests()}
+else if(d.gfn){gFn.has(d.gfn)?gFn.delete(d.gfn):gFn.add(d.gfn);renderGuests()}
+else if(d.gst){const g=S.guests.find(x=>x.id==d.gst);g.st=(g.st+1)%4;save();renderGuests();renderHome()}
+else if(d.wa){const g=S.guests.find(x=>x.id==d.wa);if(g.st===0){g.st=1;save();setTimeout(()=>{renderGuests();renderHome()},300)}}
+else if(d.gdel){const i=S.guests.findIndex(x=>x.id==d.gdel),g=S.guests[i];S.guests.splice(i,1);save();render();toast(t("deleted")+": "+g.name,()=>{S.guests.splice(i,0,g);save();render()})}
+else if(d.nst){const n=S.needs.find(x=>x.id==d.nst);n.st=(n.st+1)%3;save();renderNeeds();renderHome()}
+else if(d.nsend){S.needs.forEach(n=>{if(n.cat===d.nsend&&n.st===0)n.st=1});save();setTimeout(()=>{renderNeeds();renderHome()},300)}
+else if(d.ndel){const i=S.needs.findIndex(x=>x.id==d.ndel),n=S.needs[i];S.needs.splice(i,1);save();renderNeeds();toast(t("deleted")+": "+n.item,()=>{S.needs.splice(i,0,n);save();renderNeeds()})}
+else if(d.rsend){const[id,k]=d.rsend.split("|"),sl=S.slots.find(x=>x.id===id);sl.sent[k]=1;save();setTimeout(()=>{renderSchedule();renderHome()},300)}
+else if(d.sedit){openS(S.slots.find(x=>x.id===d.sedit))}
+else if(d.allot){const[id,m]=d.allot.split("|");if(m==="?")pickMember(t("assign"),x=>allot(id,x));else allot(id,+m)}
+else if(d.sgno){const x=S.sugg.find(y=>y.id==d.sgno);x.st=2;save();render()}
+else if(d.sgk){sgKind=d.sgk;$("sgkItem").setAttribute("aria-pressed",sgKind==="item");$("sgkIdea").setAttribute("aria-pressed",sgKind==="idea")}
+else if(b.id==="tryHead"){S.me=S.head;save();render()}
+else if(b.id==="headChange"){pickMember(t("pickHead"),m=>{if(m){S.head=m;save();render()}})}
+else if(d.mtab){mtab=d.mtab;renderMore()}
+else if(d.pm!==undefined){const id=+d.pm;$("mdlg").close();pickCb&&pickCb(id)}
+else if(d.who){e.preventDefault();const[k,id]=d.who.split("|");pickMember(t("assign"),m=>{if(k==="t"){m?S.assign[id]=m:delete S.assign[id];renderTasks()}else{S.guests.find(g=>g.id==id).pickBy=m}save();renderMore()})}
+else if(d.del){const[k,id]=d.del.split("|"),arr=S[k],i=arr.findIndex(x=>x.id==id),x=arr[i];arr.splice(i,1);save();renderMore();renderHome();toast(t("deleted"),()=>{arr.splice(i,0,x);save();renderMore();renderHome()})}
+else if(b.id==="gRoom"||b.id==="gPick"){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}
+else if(b.id==="meBtn"){pickMember(t("whoAmI"),m=>{if(m){S.me=m;save();renderMore()}})}
+else if(d.vf){vf=d.vf;renderVendors()}
+else if(d.vedit!==undefined)openV(S.vendors.find(x=>x.id==d.vedit)||null);
+else if(d.vst){vSt=+d.vst;drawVSt()}
+else if(d.mic)listen(d.mic,b)});
+document.addEventListener("change",e=>{const id=e.target.dataset.task;if(id!==undefined){e.target.checked?S.done[id]=1:delete S.done[id];save();renderTasks();renderHome()}});
+$("gSearch").oninput=renderGuests;$("shSearch").oninput=renderMore;
+$("sgForm").onsubmit=e=>{e.preventDefault();const v=$("sgTxt").value.trim();if(!v)return;S.sugg.unshift({id:Date.now(),txt:v,kind:sgKind,by:S.me,d:isoToday(),st:0});save();$("sgTxt").value="";renderHead();renderHome();toast(t("saved"))};
+$("famForm").onsubmit=e=>{e.preventDefault();const n=$("fName").value.trim();if(!n)return;S.family.push({id:Date.now(),name:n,phone:$("fPhone").value.trim()});save();$("famForm").reset();renderMore();toast(t("saved")+": "+n)};
+$("shForm").onsubmit=e=>{e.preventDefault();const n=$("shName").value.trim();if(!n)return;S.shagun.unshift({id:Date.now(),name:n,place:$("shPlace").value.trim(),amt:+$("shAmt").value||0,fn:$("shFn").value,gift:$("shGift").value.trim()});save();["shName","shAmt","shGift"].forEach(i=>$(i).value="");renderMore();toast(t("saved")+": "+n)};
+$("exForm").onsubmit=e=>{e.preventDefault();const w=$("exWhat").value.trim(),a=+$("exAmt").value;if(!w||!a)return;S.exp.push({id:Date.now(),d:isoToday(),what:w,amt:a,cat:+$("exCat").value,by:S.me});save();$("exWhat").value="";$("exAmt").value="";renderMore();renderHome();toast(t("saved")+": "+rs(a))};
+document.addEventListener("input",e=>{const k=e.target.dataset.tpl;if(k){S.tpl[k][L()]=e.target.value;save()}});
+let curS;function openS(sl){curS=sl;const c=catOf(sl.cat);$("sdT").textContent=(L()?c[2]:c[1])+" · "+fname(sl.fn);$("sTime").value=sl.time;$("sPlace").value=sl.place;$("sNote").value=sl.note;$("sdlg").showModal()}
+$("sdlg").onclose=()=>{if($("sdlg").returnValue!=="save")return;curS.time=$("sTime").value||curS.time;curS.place=$("sPlace").value.trim();curS.note=$("sNote").value.trim();save();renderSchedule();renderHome();toast(t("saved"))};
+$("nItem").oninput=()=>{$("nVen").value=guessCat($("nItem").value)};
+$("nform").onsubmit=e=>{e.preventDefault();const item=$("nItem").value.trim();if(!item)return;S.needs.unshift({id:Date.now(),item,qty:$("nQty").value.trim(),fn:$("nFn").value,cat:$("nVen").value,to:$("nTo").value.trim(),st:0});save();
+$("nItem").value="";$("nQty").value="";renderNeeds();renderHome();toast(t("saved")+": "+item)};$("gFilter").onchange=renderGuests;
+$("msg").oninput=e=>{S.msg=e.target.value;save()};$("msg").onchange=renderGuests;
+$("gform").onsubmit=e=>{e.preventDefault();const name=$("gName").value.trim(),place=$("gPlace").value.trim();if(!name||!place)return;
+S.guests.unshift({id:Date.now(),name,place,n:Math.max(1,+$("gCount").value||1),phone:$("gPhone").value.trim(),side:gSide,fn:[...gFn],st:0,room:$("gRoom").getAttribute("aria-pressed")==="true"?1:0,pick:$("gPick").getAttribute("aria-pressed")==="true"?1:0,arr:$("gArr").value,arrT:$("gArrT").value,by:S.me});$("gRoom").setAttribute("aria-pressed","false");$("gPick").setAttribute("aria-pressed","false");save();
+$("gform").reset();$("gCount").value=1;render();toast(t("saved")+": "+name)};
+$("tform").onsubmit=e=>{e.preventDefault();const v=$("tNew").value.trim();if(!v)return;S.custom.push({id:"c"+Date.now(),txt:v});save();$("tNew").value="";
+const k=document.querySelector('#tlist details[data-g="c"]');renderTasks();document.querySelector('#tlist details[data-g="c"]').open=true;renderHome();toast(t("saved"))};
+
+let curV,vSt=0;
+const drawVSt=()=>{$("vStat").innerHTML=VS.map((s,i)=>`<button type="button" class="chip" data-vst="${i}" aria-pressed="${i===vSt}">${esc(pick(s))}</button>`).join("");$("vDue").textContent=t("due")+": "+rs((+$("vTotal").value||0)-(+$("vPaid").value||0))};
+function openV(v){curV=v;$("vdT").textContent=v?t("editV"):t("addVendor");$("vCat").innerHTML=CAT.map(c=>`<option value="${c[0]}">${esc(L()?c[2]:c[1])}</option>`).join("");
+$("vCat").value=v?v.cat:"halwai";$("vName").value=v?v.name:"";$("vPhone").value=v?v.phone:"";$("vTotal").value=v&&v.total?v.total:"";$("vPaid").value=v&&v.paid?v.paid:"";vSt=v?v.st:0;$("vInc").innerHTML=`<option value="0">${t("nobody")}</option>`+S.family.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");$("vInc").value=v&&v.inc?v.inc:0;drawVSt();$("vdlg").showModal()}
+$("vTotal").oninput=$("vPaid").oninput=drawVSt;$("addV").onclick=()=>openV(null);
+$("vdlg").onclose=()=>{if($("vdlg").returnValue!=="save")return;const o={cat:$("vCat").value,name:$("vName").value.trim(),phone:$("vPhone").value.trim(),st:vSt,total:+$("vTotal").value||0,paid:+$("vPaid").value||0,inc:+$("vInc").value||0};
+if(curV)Object.assign(curV,o);else S.vendors.push({id:Date.now(),...o});save();render();toast(t("saved"))};
+
+let rec;
+function listen(id,btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(t("noSpeech"));return}
+if(rec){try{rec.stop()}catch(e){}return}
+try{rec=new SR();rec.lang=L()?"en-IN":"hi-IN";rec.interimResults=false;btn.classList.add("on");toast(t("listening"));
+rec.onresult=e=>{const s=e.results[0][0].transcript;const f=$(id);f.value=(f.value?f.value+" ":"")+s;f.dispatchEvent(new Event("input"))};
+rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture")toast(t("noMic"))};
+rec.onend=()=>{btn.classList.remove("on");rec=null};rec.start()}catch(e){btn.classList.remove("on");rec=null;toast(t("noMic"))}}
+
+let lstep=1;
+function showLogin(step){lstep=step;$("login").style.display="grid";$("lstep1").hidden=step!==1;$("lstep2").hidden=step!==2;$("lerr").textContent="";(step===1?$("lpass"):$("lname")).focus()}
+$("llhi").onclick=()=>{S.lang=0;cache();render()};$("llen").onclick=()=>{S.lang=1;cache();render()};
+async function afterLogin(){await pull(true);$("login").style.display="none";if(!mem(S.me)){if(!S.family.length)showLogin(2);else pickMember(t("whoAmI"),m=>{if(m){S.me=m;cache();renderMore()}else showLogin(2)})}}
+$("lform").onsubmit=async e=>{e.preventDefault();if(lstep===1){const r=await api("login",{pass:$("lpass").value});if(!r||r.err){$("lerr").textContent=r&&r.err===401?t("wrongPass"):t("offline");return}$("lpass").value="";afterLogin()}
+else{const n=$("lname").value.trim();if(!n)return;const id=Date.now();S.family.push({id,name:n,phone:""});S.me=id;if(!S.head)S.head=id;save();$("login").style.display="none";render()}};
+render();
+pull(true).then(ok=>{if(ok&&!mem(S.me))afterLogin()});
+setInterval(()=>{if(!document.hidden){push();pull()}},12000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+}
+</script>
+</body>
+</html>
