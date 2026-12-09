@@ -302,6 +302,18 @@ textarea{min-height:120px}
   <p class="row" style="margin-top:14px"><button class="btn" value="save" data-t="save">सेव करें</button><button class="btn alt" value="cancel" formnovalidate data-t="cancel">रद्द करें</button></p>
 </form></dialog>
 
+<button id="askBtn" class="askfab" type="button" aria-label="मदद / Help">🙋<span id="askLbl">मदद</span></button>
+<dialog id="askDlg"><form id="askForm" method="dialog">
+  <h2 id="askT" style="font-size:24px">क्या करना है?</h2>
+  <p class="note" id="askHelp">बोलें या लिखें, जैसे "नया मेहमान जोड़ना है", "हलवाई का नंबर", "शगुन लिखना है"।</p>
+  <div style="display:flex;gap:8px;align-items:center;margin:10px 0">
+    <input id="askIn" autocomplete="off" style="flex:1">
+    <button type="button" class="mic" id="askMic" aria-label="voice">🎤</button>
+  </div>
+  <p id="askMsg" class="note" style="min-height:1.4em"></p>
+  <div class="chips" id="askChips" style="margin:8px 0 12px"></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="askGo" type="submit" value="go">आगे</button><button class="btn alt" type="button" id="askX">बंद करें</button></div>
+</form></dialog>
 <script>
 {
 const T={
@@ -700,17 +712,5 @@ window.__askMatch=match;
 })();
 }
 </script>
-<button id="askBtn" class="askfab" type="button" aria-label="मदद / Help">🙋<span id="askLbl">मदद</span></button>
-<dialog id="askDlg"><form id="askForm" method="dialog">
-  <h2 id="askT" style="font-size:24px">क्या करना है?</h2>
-  <p class="note" id="askHelp">बोलें या लिखें, जैसे "नया मेहमान जोड़ना है", "हलवाई का नंबर", "शगुन लिखना है"।</p>
-  <div style="display:flex;gap:8px;align-items:center;margin:10px 0">
-    <input id="askIn" autocomplete="off" style="flex:1">
-    <button type="button" class="mic" id="askMic" aria-label="voice">🎤</button>
-  </div>
-  <p id="askMsg" class="note" style="min-height:1.4em"></p>
-  <div class="chips" id="askChips" style="margin:8px 0 12px"></div>
-  <div style="display:flex;gap:8px"><button class="btn" id="askGo" type="submit" value="go">आगे</button><button class="btn alt" type="button" id="askX">बंद करें</button></div>
-</form></dialog>
 </body>
 </html>
