@@ -117,12 +117,20 @@ dialog form{padding:18px}
 .ev.bad{border-color:var(--red);color:var(--red)}
 .alert{border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:14.5px;font-weight:600}
 .alert.a2{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}.alert.a1{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--warn)}.alert.a0{background:color-mix(in srgb,var(--leaf) 13%,transparent);color:var(--leaf)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
-.cal .wd{font-size:12px;color:var(--mute);font-weight:700}
-.cal button{border:1px solid transparent;background:none;border-radius:10px;min-height:44px;padding:2px 0;font-weight:700;font-size:15px;line-height:1.1;position:relative}
-.cal button small{display:block;font-size:10.5px;font-weight:700}
-.cal .b1,.legend .b1{background:color-mix(in srgb,var(--leaf) 16%,transparent)}.cal .b2,.legend .b2{background:color-mix(in srgb,var(--gold) 30%,transparent)}.cal .b3,.legend .b3{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red)}
-.cal .td{border-color:var(--ink)}.cal .on{outline:3px solid var(--red2);outline-offset:-1px}.cal .past{opacity:.5}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.calh div{text-align:center}.calh b{display:block;font-size:18px}.calh small{color:var(--mute);font-weight:600;font-size:12.5px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;border-radius:14px}
+.cal .wd{font-size:11.5px;color:var(--mute);font-weight:800;text-transform:uppercase;letter-spacing:.04em;text-align:center;padding:2px 0}
+.cal .cd{display:flex;flex-direction:column;align-items:stretch;gap:2px;border:1px solid var(--line);background:var(--card2);border-radius:10px;min-height:62px;padding:3px;text-align:left;overflow:hidden}
+.cal .dn{font-weight:800;font-size:13px;line-height:1.2;padding-left:2px}
+.cal .pl{display:block;font-size:10.5px;line-height:1.25;font-weight:700;border-radius:5px;padding:1px 3px;background:var(--card);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--leaf)}
+.cal .pl i{display:block;font-style:normal;font-weight:600;color:var(--mute);font-size:9.5px}
+.cal .pl.more{border-left-color:var(--mute);color:var(--mute);text-align:center}
+.cal .b1,.legend .b1{background:color-mix(in srgb,var(--leaf) 12%,var(--card2))}.cal .b2,.legend .b2{background:color-mix(in srgb,var(--gold) 24%,var(--card2))}.cal .b3,.legend .b3{background:color-mix(in srgb,var(--red) 16%,var(--card2))}
+.cal .b2 .pl{border-left-color:var(--gold)}.cal .b3 .pl{border-left-color:var(--red)}
+.cal .td{border:2px solid var(--ink)}.cal .td .dn{color:var(--red)}.cal .on{outline:3px solid var(--red2);outline-offset:0}.cal .past{opacity:.55}
+.agt{margin:16px 0 0;font-size:16px;padding-top:12px;border-top:1px solid var(--line)}
+.dd.on{background:color-mix(in srgb,var(--red2) 7%,transparent);border-radius:14px;padding-left:6px;padding-right:6px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
 .sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
 </style>
@@ -298,7 +306,7 @@ nClients:["ग्राहक","clients"],free:["खाली समय:","Free 
 bSame:["ℹ️ इसी ग्राहक का इस दिन पहले से कार्यक्रम है, डैशबोर्ड पर एक साथ दिखेगा:","ℹ️ This client already has an event this day. They will show together:"],
 bOther:["इस दिन दूसरे ग्राहक की बुकिंग है:","Another client is booked this day:"],bAsk:["⏰ कृपया समय या पहर चुनें, ताकि दोनों बुकिंग संभाल सकें।","⏰ Please pick a time or part of day so you can manage both."],
 bBad:["⚠️ यह समय दूसरी बुकिंग से टकरा रहा है।","⚠️ This time overlaps the other booking."],again:["फिर भी सेव करना है तो दोबारा “सेव करें” दबाएं।","To save anyway, tap Save again."],
-evN:["कार्यक्रम","events"],lg1:["बुक","Booked"],lg2:["समय पूछें","Ask time"],lg3:["टकराव","Clash"],
+evN:["कार्यक्रम","events"],addEv:["+ कार्यक्रम जोड़ें","+ Add event"],lg1:["बुक","Booked"],lg2:["समय पूछें","Ask time"],lg3:["टकराव","Clash"],bDays:["दिन बुक","days booked"],bBk:["बुकिंग","bookings"],agenda:["इस महीने की बुकिंग","This month's bookings"],noMonth:["इस महीने कोई बुकिंग नहीं","No bookings this month"],
 freeDay:["यह दिन खाली है","This day is free"],bookDay:["+ इस दिन बुकिंग","+ Book this day"]};
 const CATS=[["halwai","हलवाई / केटरर","Halwai / caterer"],["dj","डीजे / साउंड","DJ / sound"],["tent","टेंट हाउस","Tent house"],["photo","फोटोग्राफर / वीडियो","Photographer / video"],["decor","डेकोरेटर / फूल","Decorator / flowers"],["light","लाइट और जनरेटर","Light and generator"],["band","बैंड / ढोल","Band / dhol"],["ghodi","घोड़ी / बग्गी","Ghodi / baggi"],["venue","मैरिज गार्डन / हॉल","Marriage garden / hall"],["mehndi","मेहंदी","Mehndi"],["makeup","मेकअप","Makeup"],["pandit","पंडित जी","Pandit"],["transport","गाड़ी / बस","Transport"],["other","अन्य","Other"]];
 const EVS=[["शादी","Wedding"],["बारात","Barat"],["रिसेप्शन","Reception"],["मेहंदी","Mehndi"],["हल्दी","Haldi"],["माता पूजन","Matapujan"],["सगाई","Engagement"],["जन्मदिन","Birthday"],["पार्टी","Party"],["पूजा / कथा","Puja / katha"]];
@@ -349,6 +357,10 @@ G.forEach(g=>g.items.sort((a,b)=>(span(B(a))||[9999])[0]-(span(B(b))||[9999])[0]
 function dayInfo(list){const G=groupDay(list),bad=new Set(),need=new Set();
 for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++)for(const a of G[i].items)for(const c of G[j].items){const x=span(B(a)),y=span(B(c));if(!x||!y){if(!x)need.add(a);if(!y)need.add(c)}else if(ovl(x,y)){bad.add(a);bad.add(c)}}
 return{G,bad,need,lvl:G.length<2?-1:bad.size?2:need.size?1:0,free:freeOf(list.map(r=>span(B(r))).filter(Boolean))}}
+// one booking card per client + place (all their dates and events together); different 10-digit phones stay apart
+function bookGroups(list){const G=[];list.forEach(r=>{const b=B(r),k=nm(b.client)+"|"+nm(b.place),p=ph10(b.cphone);
+let g=G.find(g=>g.k===k&&!(p.length===10&&g.p&&g.p!==p));if(!g)G.push(g={k,p:"",items:[]});if(p.length===10&&!g.p)g.p=p;g.items.push(r)});
+G.forEach(g=>g.items.sort((a,b)=>(B(a).date+(B(a).time||"")).localeCompare(B(b).date+(B(b).time||""))));return G}
 const byDate=()=>{const M={};rows.forEach(r=>{const b=B(r);if(b.st!==3&&b.date)(M[b.date]=M[b.date]||[]).push(r)});return M};
 const dayBox=ds=>{const[y,m,d]=ds.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`<div class="day"><b>${d}</b>${esc((lang?MON:MONH)[m-1].slice(0,lang?3:5))}<br><span>${esc(WD[wd][lang])}</span></div>`};
 const dAlert=I=>I.lvl<0?"":`<div class="alert a${I.lvl}">${esc(t("c"+I.lvl))} (${I.G.length} ${esc(t("nClients"))})<br><span style="font-weight:500">${esc(I.free.length?t("free")+" "+I.free.join(", "):t("noFree"))}</span></div>`;
@@ -357,39 +369,48 @@ const gs=I.G.map(g=>{const b0=B(g.items[0]),pl=[...new Set(g.items.map(r=>B(r).p
 return`<div class="dg"><h3>${esc(b0.client)}${g.items.length>1?` <span class="tag">${g.items.length} ${esc(t("evN"))}</span>`:""}</h3>${pl.length?`<div class="m">📍 ${esc(pl.join(", "))}</div>`:""}
 <div class="evs">${g.items.map(r=>{const b=B(r),w=whenTxt(b),nd=I.need.has(r);return`<button type="button" class="ev${I.bad.has(r)?" bad":nd?" need":""}" data-edit="${r.id}">${esc(b.ev||b.work||t("s"+(b.st??1)))}${w?" · ⏰ "+esc(w):""}${nd?" · "+esc(t("setTime"))+" ✎":""}${b.st===0?` <span class="tag t0">${t("s0")}</span>`:""}</button>`}).join("")}</div></div>`}).join("");
 return`<div class="dd${I.lvl>0?" c"+I.lvl:""}">${dayBox(ds)}<div>${dAlert(I)}${gs}</div></div>`}
-let dv=localStorage.vn_dv||"list",dAll=false,calM="",calSel="";
-function dRender(){$("dvt").innerHTML=[["list","dList"],["cal","dCal"]].map(([k,l])=>`<button type="button" data-dv="${k}" aria-pressed="${dv===k}">${esc(t(l))}</button>`).join("");
+let dv=localStorage.vn_dv2||"cal",dAll=false,calM="",calSel="";
+function dRender(){$("dvt").innerHTML=[["cal","dCal"],["list","dList"]].map(([k,l])=>`<button type="button" data-dv="${k}" aria-pressed="${dv===k}">${esc(t(l))}</button>`).join("");
 const M=byDate(),td=today();
 if(dv!=="cal"){const ds=Object.keys(M).filter(d=>d>=td).sort(),sh=dAll?ds:ds.slice(0,6);
 $("dBody").innerHTML=(sh.map(d=>dayHtml(d,M[d])).join("")+(ds.length>sh.length?`<button type="button" class="btn sm full" data-dmore="1" style="margin-top:8px">${esc(t("dMore"))} (${ds.length})</button>`:""))||`<p class="empty">${esc(t("dNone"))}</p>`;return}
-if(!calM)calM=td.slice(0,7);const[y,m]=calM.split("-").map(Number),first=new Date(y,m-1,1).getDay(),nd=new Date(y,m,0).getDate();
-let h=`<div class="row" style="justify-content:space-between;margin-top:4px"><button type="button" class="btn sm" data-cm="-1" aria-label="previous month">◀</button><b>${esc((lang?MON:MONH)[m-1])} ${y}</b><button type="button" class="btn sm" data-cm="1" aria-label="next month">▶</button></div><div class="cal">`+WD.map(w=>`<div class="wd">${esc(w[lang])}</div>`).join("")+"<div></div>".repeat(first);
-for(let d=1;d<=nd;d++){const ds=`${calM}-${String(d).padStart(2,"0")}`,L=M[ds];let c="",sm="";if(L){const I=dayInfo(L);c=I.lvl===2?"b3":I.lvl===1?"b2":"b1";sm=I.G.length>1?I.G.length+"👥":L.length>1?String(L.length):"●"}
-h+=`<button type="button" data-cd="${ds}" class="${c}${ds===td?" td":""}${ds===calSel?" on":""}${ds<td?" past":""}">${d}<small>${sm}</small></button>`}
+if(!calM){const nx=Object.keys(M).filter(d=>d>=td).sort()[0];calM=(nx||td).slice(0,7)}
+const[y,m]=calM.split("-").map(Number),first=new Date(y,m-1,1).getDay(),nd=new Date(y,m,0).getDate(),mDays=Object.keys(M).filter(d=>d.startsWith(calM)).sort();
+const short=s=>String(s||"").trim().split(/\s+/)[0];
+let h=`<div class="calh"><button type="button" class="btn sm" data-cm="-1" aria-label="previous month">◀</button><div><b>${esc((lang?MON:MONH)[m-1])} ${y}</b><small>${mDays.length} ${esc(t("bDays"))} · ${bookGroups(mDays.flatMap(d=>M[d])).length} ${esc(t("bBk"))}</small></div><button type="button" class="btn sm" data-cm="1" aria-label="next month">▶</button></div>`;
+h+=`<div class="cal">`+WD.map(w=>`<div class="wd">${esc(w[lang])}</div>`).join("")+`<div class="blank"></div>`.repeat(first);
+for(let d=1;d<=nd;d++){const ds=`${calM}-${String(d).padStart(2,"0")}`,Ls=M[ds];let c="",pills="",tip="";
+if(Ls){const I=dayInfo(Ls);c=I.lvl===2?"b3":I.lvl===1?"b2":"b1";tip=I.G.map(g=>B(g.items[0]).client+": "+g.items.map(r=>[B(r).ev,whenTxt(B(r))].filter(Boolean).join(" ")).join(", ")).join(" | ");
+pills=I.G.slice(0,2).map(g=>{const b=B(g.items[0]),w=B(g.items[0]).time?fmtT(B(g.items[0]).time).replace(/:00/,""):b.slot?t("sl_"+b.slot):"";return`<span class="pl">${esc(short(b.client))}${w?`<i>${esc(w)}</i>`:""}</span>`}).join("")+(I.G.length>2?`<span class="pl more">+${I.G.length-2}</span>`:"")}
+h+=`<button type="button" data-cd="${ds}" class="cd ${c}${ds===td?" td":""}${ds===calSel?" on":""}${ds<td?" past":""}"${tip?` title="${esc(tip)}"`:""} aria-label="${d} ${esc((lang?MON:MONH)[m-1])}${tip?": "+esc(tip):""}"><span class="dn">${d}</span>${pills}</button>`}
 h+=`</div><div class="legend"><span><i class="b1"></i>${esc(t("lg1"))}</span><span><i class="b2"></i>${esc(t("lg2"))}</span><span><i class="b3"></i>${esc(t("lg3"))}</span></div>`;
-if(calSel&&calSel.startsWith(calM))h+=`<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:4px">${M[calSel]?dayHtml(calSel,M[calSel]):`<div class="dd">${dayBox(calSel)}<div><p class="m" style="margin:8px 0">${esc(t("freeDay"))} ✅</p></div></div>`}${calSel>=td?`<button type="button" class="btn sm pri" data-bd="${calSel}" style="margin-top:6px">${esc(t("bookDay"))}</button>`:""}</div>`;
-$("dBody").innerHTML=h}
+let ag="";if(calSel&&calSel.startsWith(calM)&&!M[calSel])ag+=`<div class="dd on" id="dsel">${dayBox(calSel)}<div><p class="m" style="margin:8px 0">${esc(t("freeDay"))} ✅</p>${calSel>=td?`<button type="button" class="btn sm pri" data-bd="${calSel}">${esc(t("bookDay"))}</button>`:""}</div></div>`;
+ag+=mDays.map(d=>dayHtml(d,M[d]).replace('<div class="dd',`<div ${d===calSel?'id="dsel" ':""}class="dd${d===calSel?" on":""}`)).join("");
+h+=`<h3 class="agt">${esc(t("agenda"))}</h3><div class="agenda">${ag||`<p class="empty">${esc(t("noMonth"))}</p>`}</div>`;
+$("dBody").innerHTML=h;if(calSel&&dRender.jump){dRender.jump=0;const e=$("dsel");if(e)e.scrollIntoView({behavior:"smooth",block:"nearest"})}}
 function render(){const td=today(),list=rows.filter(r=>B(r).st!==3);const up=list.filter(r=>B(r).date>=td);const mon=td.slice(0,7);
 const tot=list.reduce((a,r)=>a+(+B(r).total||0),0),rec=list.reduce((a,r)=>a+(+B(r).adv||0),0);
 $("hiName").textContent=`${t("hi")} ${me.name} ji 🙏`;$("hiSub").textContent=[catName(me.cat),me.city].filter(Boolean).join(" · ")||me.biz;
 const k=(v,l)=>`<div class="kpi"><b>${v}</b><span>${esc(l)}</span></div>`;
-$("kpis").innerHTML=k(up.length,t("k_up"))+k(list.filter(r=>B(r).date.slice(0,7)===mon).length,t("k_m"))+k(rs(tot),t("k_tot"))+k(rs(rec),t("k_rec"))+k(rs(tot-rec),t("k_due"));
+$("kpis").innerHTML=k(bookGroups(up).length,t("k_up"))+k(bookGroups(list.filter(r=>B(r).date.slice(0,7)===mon)).length,t("k_m"))+k(rs(tot),t("k_tot"))+k(rs(rec),t("k_rec"))+k(rs(tot-rec),t("k_due"));
 $("filt").innerHTML=[["up","fUp"],["past","fPast"],["all","fAll"]].map(([f,l])=>`<button class="chip" data-f="${f}" aria-pressed="${filt===f}">${t(l)}</button>`).join("");
 const q=$("q").value.trim().toLowerCase();
 let L=rows.filter(r=>{const b=B(r);if(filt==="up"&&b.date<td)return false;if(filt==="past"&&b.date>=td)return false;return!q||[b.client,b.place,b.ev,b.work,b.cphone].join(" ").toLowerCase().includes(q)});
 L.sort((a,b)=>(B(a).date+(B(a).time||"")).localeCompare(B(b).date+(B(b).time||""))*(filt==="past"?-1:1));
-const DM=byDate(),DI={},days=[];L.forEach(r=>{const ds=B(r).date;let g=days[days.length-1];if(!g||g.ds!==ds)days.push(g={ds,items:[]});g.items.push(r)});
-const one=r=>{const b=B(r),I=DI[b.date]||(DI[b.date]=DM[b.date]?dayInfo(DM[b.date]):{bad:new Set(),need:new Set()});
-const ph=String(b.cphone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph,due=(+b.total||0)-(+b.adv||0);
-return`<h3>${esc(b.client)} <span class="tag t${b.st??1}">${t("s"+(b.st??1))}</span>${b.st!==3&&I.bad.has(r)?` <span class="tag t3">⚠️ ${esc(t("lg3"))}</span>`:b.st!==3&&I.need.has(r)?` <span class="tag t0">⏰ ${esc(t("lg2"))}</span>`:""}</h3>
-<div class="m">${[b.ev,whenTxt(b)?"⏰ "+whenTxt(b):"",b.place?"📍 "+b.place:""].filter(Boolean).map(esc).join(" · ")}</div>
-${b.work?`<div class="m">🛠 ${esc(b.work)}</div>`:""}${b.total?`<div class="m">💰 ${rs(b.total)} · ${t("adv").replace(/ \(₹\)/,"")}: ${rs(b.adv)} · <b style="color:${due>0?"var(--red)":"var(--leaf)"}">${t("due")}: ${rs(due)}</b></div>`:""}
-${b.note?`<div class="m">📝 ${esc(b.note)}</div>`:""}
-<div class="row" style="margin-top:8px"><button class="btn sm" data-edit="${r.id}">✎</button>${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${r.id}">${t("cfB")}</button><button class="btn sm" data-ics="${r.id}">${t("cal")}</button></div>`};
-let lastM="";$("list").innerHTML=days.map(g=>{const[y,m]=g.ds.split("-").map(Number),mh=(lang?MON:MONH)[m-1]+" "+y,head=mh!==lastM?`<div class="month">${esc(mh)}</div>`:"";lastM=mh;
-const I=DI[g.ds]||(DM[g.ds]?dayInfo(DM[g.ds]):null);
-return head+`<div class="bk">${dayBox(g.ds)}<div>${I&&I.lvl>0?dAlert(I):""}${g.items.map(one).join('<hr class="sep">')}</div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`;dRender();qList()}
-
+const DM=byDate(),DI={},info=r=>{const ds=B(r).date;return DI[ds]||(DI[ds]=DM[ds]?dayInfo(DM[ds]):{bad:new Set(),need:new Set()})};
+const cards=bookGroups(L);
+const card=g=>{const b=B(g.items[0]),bs=g.items.map(B),ph=String((bs.find(x=>ph10(x.cphone).length===10)||b).cphone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;
+const tot=bs.reduce((a,x)=>a+(+x.total||0),0),adv=bs.reduce((a,x)=>a+(+x.adv||0),0),due=tot-adv,uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();if(v&&!m.has(v.toLowerCase()))m.set(v.toLowerCase(),v)});return[...m.values()]};
+const evl=g.items.map(r=>{const x=B(r),I=info(r),w=whenTxt(x),[,m,d]=x.date.split("-").map(Number),wd=WD[new Date(x.date+"T00:00").getDay()][lang];
+return`<button type="button" class="ev${x.st!==3&&I.bad.has(r)?" bad":x.st!==3&&I.need.has(r)?" need":""}" data-edit="${r.id}" style="width:100%">📅 ${d} ${esc((lang?MON:MONH)[m-1])} ${esc(wd)}${x.ev?" · "+esc(x.ev):""}${w?" · ⏰ "+esc(w):""}${x.st!==3&&I.bad.has(r)?" · ⚠️ "+esc(t("lg3")):x.st!==3&&I.need.has(r)?" · "+esc(t("setTime")):""}${x.st!==(b.st??1)||x.st===3?` <span class="tag t${x.st??1}">${t("s"+(x.st??1))}</span>`:""} ✎</button>`}).join("");
+return`<h3>${esc(b.client)} <span class="tag t${b.st??1}">${t("s"+(b.st??1))}</span>${g.items.length>1?` <span class="tag">${g.items.length} ${esc(t("evN"))}</span>`:""}</h3>
+${uq(bs.map(x=>x.place)).length?`<div class="m">📍 ${esc(uq(bs.map(x=>x.place)).join(", "))}</div>`:""}${uq(bs.map(x=>x.work)).length?`<div class="m">🛠 ${esc(uq(bs.map(x=>x.work)).join(", "))}</div>`:""}
+<div class="evs" style="flex-direction:column;align-items:stretch">${evl}</div>
+${tot?`<div class="m" style="margin-top:6px">💰 ${rs(tot)} · ${t("adv").replace(/ \(₹\)/,"")}: ${rs(adv)} · <b style="color:${due>0?"var(--red)":"var(--leaf)"}">${t("due")}: ${rs(due)}</b></div>`:""}
+${uq(bs.map(x=>x.note)).map(n=>`<div class="m">📝 ${esc(n)}</div>`).join("")}
+<div class="row" style="margin-top:8px">${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${g.items.map(r=>r.id).join(",")}">${t("cfB")}</button><button class="btn sm" data-ics="${g.items.map(r=>r.id).join(",")}">${t("cal")}</button><button class="btn sm" data-addto="${g.items[0].id}">${t("addEv")}</button></div>`};
+let lastM="";$("list").innerHTML=cards.map(g=>{const ds=B(g.items[0]).date,[y,m]=ds.split("-").map(Number),mh=(lang?MON:MONH)[m-1]+" "+y,head=mh!==lastM?`<div class="month">${esc(mh)}</div>`:"";lastM=mh;
+return head+`<div class="bk">${dayBox(ds)}<div>${card(g)}</div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`;dRender();qList()}
 async function load(){try{const d=await api("list"),all=d.rows||[];rows=all.filter(r=>r.data&&!r.data.k);quotes=all.filter(r=>r.data&&r.data.k==="q");rc=all.find(r=>r.data&&r.data.k==="rc")||null;render()}catch(e){if(e.message!=="login")toast(t("e_net"))}}
 function logout(){tok="";me=null;rows=[];quotes=[];rc=null;localStorage.removeItem("vn_tok");localStorage.removeItem("vn_me");show()}
 async function afterLogin(d){tok=d.token;me=d.me;localStorage.vn_tok=tok;localStorage.vn_me=JSON.stringify(me);show();await load();if(imp)askImport()}
@@ -435,8 +456,9 @@ $("bDel").onclick=async()=>{if(!delArm){delArm=1;$("bErr").textContent=t("sureDe
 // ready WhatsApp templates for the event manager's own client
 let cfR=null,cfKind="conf";
 const longDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`${WD[wd][lang]}, ${d} ${(lang?MON:MONH)[m-1]} ${y}`};
-function cfText(b,k){const E=lang,due=(+b.total||0)-(+b.adv||0),L=[],line="━━━━━━━━━━━━━━",nm=b.client+(E?" ji":" जी");
-const det=()=>{L.push(line);if(b.ev)L.push(`🎉 ${E?"Event":"कार्यक्रम"}: *${b.ev}*`);L.push(`📅 ${E?"Date":"तारीख"}: *${longDate(b.date)}*`);if(b.time||b.slot)L.push(`⏰ ${E?(b.time?"Arrival":"Time"):(b.time?"पहुंचने का समय":"समय")}: *${whenTxt(b)}*`);if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)};
+function cfText(bs,k){const E=lang,uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();if(v&&!m.has(v.toLowerCase()))m.set(v.toLowerCase(),v)});return[...m.values()].join(", ")},b=bs.length===1?bs[0]:{...bs[0],total:bs.reduce((a,x)=>a+(+x.total||0),0),adv:bs.reduce((a,x)=>a+(+x.adv||0),0),note:uq(bs.map(x=>x.note)),place:uq(bs.map(x=>x.place)),work:uq(bs.map(x=>x.work)),ev:uq(bs.map(x=>x.ev))};
+const due=(+b.total||0)-(+b.adv||0),L=[],line="━━━━━━━━━━━━━━",nm=b.client+(E?" ji":" जी");
+const det=bs.length>1?()=>{L.push(line);bs.forEach(x=>{const w=whenTxt(x);L.push(`📅 *${longDate(x.date)}*${x.ev?" · "+x.ev:""}${w?" · ⏰ "+w:""}`)});if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)}:()=>{L.push(line);if(b.ev)L.push(`🎉 ${E?"Event":"कार्यक्रम"}: *${b.ev}*`);L.push(`📅 ${E?"Date":"तारीख"}: *${longDate(b.date)}*`);if(b.time||b.slot)L.push(`⏰ ${E?(b.time?"Arrival":"Time"):(b.time?"पहुंचने का समय":"समय")}: *${whenTxt(b)}*`);if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)};
 const pay=(all)=>{if(!b.total)return;L.push(`💰 ${E?"Total":"कुल रकम"}: ${rs(b.total)}`);if(all||b.adv)L.push(`✅ ${E?"Advance received":"एडवांस मिला"}: ${rs(b.adv)}`);L.push(`🧾 *${E?"Balance":"बाकी"}: ${rs(due)}*`)};
 L.push(`*${me.biz}*${me.city?" · "+me.city:""}`,"");
 if(k==="conf"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"Thank you for booking us. Your booking is *confirmed* ✅":"हमें बुक करने के लिए धन्यवाद। आपकी बुकिंग *पक्की* है ✅","");det();pay(1);if(b.note)L.push("",`📝 ${b.note}`);L.push("",E?"We will be there on time. For any change, please call us.":"हम समय पर पहुंचेंगे। कोई बदलाव हो तो कृपया फ़ोन करें।")}
@@ -444,11 +466,12 @@ if(k==="rem"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"A remi
 if(k==="pay"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"Payment details for your booking:":"आपकी बुकिंग का हिसाब:","");det();pay(1);L.push("",E?"Kindly clear the balance at your convenience. Thank you 🙏":"कृपया सुविधा अनुसार बाकी रकम दे दें। धन्यवाद 🙏")}
 if(k==="thx"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?`Thank you for choosing us for your ${b.ev||"programme"}. It was a pleasure to serve you. 💐`:`अपने ${b.ev||"कार्यक्रम"} के लिए हमें चुनने का धन्यवाद। आपकी सेवा करके खुशी हुई। 💐`,"",E?"Please recommend us to family and friends.":"अपने परिवार और दोस्तों को हमारे बारे में ज़रूर बताएं।")}
 L.push("",`— ${me.name}, ${me.biz}`,`📞 ${me.phone}`);return L.join("\n")}
-function cfDraw(){$("cfK").innerHTML=["conf","rem","pay","thx"].map(k=>`<button type="button" class="chip" data-cfk="${k}" aria-pressed="${k===cfKind}">${esc(t("k_"+k))}</button>`).join("");$("cfTx").value=cfText(B(cfR),cfKind)}
-function openCf(r){if(!r)return;cfR=r;const b=B(r),due=(+b.total||0)-(+b.adv||0);cfKind=b.date<today()?(due>0?"pay":"thx"):"conf";const ph=String(b.cphone||"").replace(/\D/g,"");
+function cfDraw(){$("cfK").innerHTML=["conf","rem","pay","thx"].map(k=>`<button type="button" class="chip" data-cfk="${k}" aria-pressed="${k===cfKind}">${esc(t("k_"+k))}</button>`).join("");$("cfTx").value=cfText(cfR.map(B),cfKind)}
+const cfPh=()=>String((cfR.map(B).find(x=>ph10(x.cphone).length===10)||B(cfR[0])).cphone||"").replace(/\D/g,"");
+function openCf(rs0){rs0=(rs0||[]).filter(Boolean);if(!rs0.length)return;cfR=rs0;const bs=rs0.map(B),b=bs[0],last=bs[bs.length-1].date,due=bs.reduce((a,x)=>a+(+x.total||0)-(+x.adv||0),0);cfKind=last<today()?(due>0?"pay":"thx"):"conf";const ph=cfPh();
 $("cfTo").textContent=ph?`${t("cfTo")} ${b.client} · ${ph}`:t("cfNo");cfDraw();$("dC").showModal()}
 $("cfK").addEventListener("click",e=>{const c=e.target.closest("[data-cfk]");if(!c)return;cfKind=c.dataset.cfk;cfDraw()});
-$("cfGo").onclick=()=>{const ph=String(B(cfR).cphone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;window.open(`https://wa.me/${num}?text=${encodeURIComponent($("cfTx").value)}`,"_blank","noopener")};
+$("cfGo").onclick=()=>{const ph=cfPh(),num=ph.length===10?"91"+ph:ph;window.open(`https://wa.me/${num}?text=${encodeURIComponent($("cfTx").value)}`,"_blank","noopener")};
 $("cfCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("cfTx").value);toast(t("copied"))}catch{$("cfTx").select()}};
 
 // calendar (.ics) export
@@ -583,9 +606,9 @@ $("pDel").onclick=async()=>{if(!$("pDelPass").value)return $("pErr").textContent
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
 if(d.tab){tab=d.tab;$("aErr").textContent="";paintStatic()}else if(d.f){filt=d.f;render()}else if(d.edit)openB(rows.find(r=>r.id===d.edit))
-else if(d.ics){ics([rows.find(r=>r.id===d.ics)])}else if(d.sl!==undefined){bSl=bSl===d.sl?"":d.sl;drawSl();saveArm=0;$("bErr").textContent="";clash()}
-else if(d.dv){dv=d.dv;try{localStorage.vn_dv=dv}catch(x){}dRender()}else if(d.dmore){dAll=true;dRender()}else if(d.cm){const[y,m]=calM.split("-").map(Number),n=new Date(y,m-1+(+d.cm),1);calM=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");dRender()}
-else if(d.cd){calSel=calSel===d.cd?"":d.cd;dRender()}else if(d.bd){openB(null,d.bd)}else if(d.cf){openCf(rows.find(r=>r.id===d.cf))}else if(d.st!==undefined){bSt=+d.st;drawSt()}});
+else if(d.ics){ics(d.ics.split(",").map(i=>rows.find(r=>r.id===i)).filter(Boolean))}else if(d.addto){const o=B(rows.find(r=>r.id===d.addto));openB(null,o.date);$("bClient").value=o.client;$("bCPhone").value=o.cphone||"";$("bPlace").value=o.place||"";if(o.work)$("bWork").value=o.work;$("bEv").focus();clash()}else if(d.sl!==undefined){bSl=bSl===d.sl?"":d.sl;drawSl();saveArm=0;$("bErr").textContent="";clash()}
+else if(d.dv){dv=d.dv;try{localStorage.vn_dv2=dv}catch(x){}dRender()}else if(d.dmore){dAll=true;dRender()}else if(d.cm){const[y,m]=calM.split("-").map(Number),n=new Date(y,m-1+(+d.cm),1);calM=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");dRender()}
+else if(d.cd){calSel=calSel===d.cd?"":d.cd;dRender.jump=1;dRender()}else if(d.bd){openB(null,d.bd)}else if(d.cf){openCf(d.cf.split(",").map(i=>rows.find(r=>r.id===i)))}else if(d.st!==undefined){bSt=+d.st;drawSt()}});
 $("addBtn").onclick=()=>openB(null);$("q").oninput=render;
 const setLang=l=>{lang=l;localStorage.vn_lang=l;show()};$("lhi").onclick=()=>setLang(0);$("len").onclick=()=>setLang(1);
 if(imp)tab="up";
