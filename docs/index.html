@@ -886,7 +886,7 @@ function drawVR(){const v=vrV;$("vrFns").innerHTML=[["all",t("vrAll")],...vEv(v)
  $("vrKinds").innerHTML=VRK.map(([k,l])=>`<button type="button" class="chip" data-vrk="${k}" aria-pressed="${vrK===k}">${esc(pick(l))}</button>`).join("");
  $("vrMsg").value=vrText();vrLink();const ls=v.rs&&v.rs[vrF];$("vrNote").textContent=ls?t("vrLast")+": "+ls:""}
 function vrLink(){const v=vrV,ph=String(v.phone||v.phone2||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;$("vrGo").href=`https://wa.me/${num}?text=${encodeURIComponent($("vrMsg").value)}`}
-function openVR(v,kind){if(!v)return;vrV=v;const fs=vEv(v),td=isoToday();const nx=fs.find(k=>{const f=FN.find(x=>x.k===k);returnf.date>=td});vrF=fs.length>1?(nx||"all"):(fs[0]||"all");vrK=kind||"gen";if(["book","needs","pay","msg"].includes(vrK))vrF="all";
+function openVR(v,kind){if(!v)return;vrV=v;const fs=vEv(v),td=isoToday();const nx=fs.find(k=>{const f=FN.find(x=>x.k===k);return f.date>=td});vrF=fs.length>1?(nx||"all"):(fs[0]||"all");vrK=kind||"gen";if(["book","needs","pay","msg"].includes(vrK))vrF="all";
  $("vrT").textContent="💬 "+(v.name||vLabel(v));drawVR();$("vrDlg").showModal()}
 $("vrDlg").addEventListener("click",e=>{const b=e.target.closest("[data-vrf],[data-vrk]");if(!b)return;if(b.dataset.vrf)vrF=b.dataset.vrf;else vrK=b.dataset.vrk;drawVR()});
 $("vrMsg").oninput=vrLink;
@@ -934,7 +934,7 @@ function drawGsQ(){drawGsBat();drawGsVcf();const M=gsMembers(),K=gsKey(),todo=M.
  else{$("gsNext").removeAttribute("href");$("gsNext").textContent=t("gsDone");$("gsNext").dataset.gid="";$("gsNext").style.pointerEvents="none"}
  $("gsProg").textContent=`${todo.length} ${t("gsLeft")}`;
  $("gsList").innerHTML=M.map(g=>`<div class="row" style="padding:3px 0;font-size:14px"><span class="grow">${g.gs&&g.gs[K]?"✅":g.phone?"⏳":"⚠️"} ${esc(g.name)}</span><small class="note">${g.phone?esc(g.phone):t("gsNoPh")}</small></div>`).join("")}
-function openGs(gr){gsG=gr;const td=isoToday(),fs=gr.fns&&gr.fns.length?gr.fns:GFN.map(f=>f.k);gsF=fs.find(k=>{const f=FN.find(x=>x.k===k);returnf.date>=td})||fs[0];gsK="inv";
+function openGs(gr){gsG=gr;const td=isoToday(),fs=gr.fns&&gr.fns.length?gr.fns:GFN.map(f=>f.k);gsF=fs.find(k=>{const f=FN.find(x=>x.k===k);return f.date>=td})||fs[0];gsK="inv";
  $("gsT").textContent="📤 "+gr.name;$("gsMsg").value=gsText();drawGs();$("grSend").showModal()}
 $("grSend").addEventListener("click",e=>{const k=e.target.closest("[data-gsk]"),f=e.target.closest("[data-gsf]");if(k)gsK=k.dataset.gsk;else if(f)gsF=f.dataset.gsf;else return;$("gsMsg").value=gsText();drawGs()});
 $("gsMsg").oninput=drawGsQ;
