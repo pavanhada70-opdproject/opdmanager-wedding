@@ -132,6 +132,12 @@ dialog form{padding:18px}
 .agt{margin:16px 0 0;font-size:16px;padding-top:12px;border-top:1px solid var(--line)}
 .dd.on{background:color-mix(in srgb,var(--red2) 7%,transparent);border-radius:14px;padding-left:6px;padding-right:6px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:10px}
+.mt div{background:var(--soft);border-radius:14px;padding:8px 10px}.mt b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.mt span{font-size:12.5px;color:var(--mute);font-weight:600}
+.mt .g b{color:var(--leaf)}.mt .r b{color:var(--red)}
+.ml{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.ml:first-child{border-top:0}.ml .grow{flex:1}.ml b{font-variant-numeric:tabular-nums}
+details.ms{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:6px 12px}details.ms summary{cursor:pointer;font-weight:700;padding:4px 0}
+.pl2{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line);font-size:14.5px}.pl2 .grow{flex:1}
 .sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
 </style>
 </head>
@@ -168,6 +174,10 @@ dialog form{padding:18px}
     <div class="row"><h2 class="grow" style="font-size:20px" data-t="dT"></h2><div class="dvt" id="dvt"></div></div>
     <p class="note" data-t="dH"></p>
     <div id="dBody" style="margin-top:8px"></div>
+  </div>
+  <div class="card" id="mCard">
+    <div class="row"><h2 class="grow" style="font-size:20px" data-t="mT"></h2><button class="btn sm pri" id="xNew" data-t="xNew"></button></div>
+    <div id="mBody"></div>
   </div>
   <div class="card" id="qCard">
     <div class="row"><h2 class="grow" style="font-size:20px" data-t="qT"></h2><button class="btn pri" id="qNew" data-t="qNew"></button></div>
@@ -226,6 +236,27 @@ dialog form{padding:18px}
   <p class="err" id="qErr"></p>
   <div class="row"><button type="button" class="btn wa grow" id="qWa" data-t="qWa"></button><button type="button" class="btn grow" id="qImg" data-t="qImg"></button></div>
   <div class="row" style="margin-top:8px"><button type="button" class="btn pri grow" id="qSave" data-t="save"></button><button type="button" class="btn" id="qBook" data-t="qBook"></button><button type="button" class="btn" id="qClose" data-t="close"></button><button type="button" class="btn" id="qDel" style="color:var(--red)" data-t="del"></button></div>
+</form></dialog>
+<dialog id="dP"><form method="dialog" style="padding:18px" novalidate>
+  <h2 style="font-size:22px" data-t="pT"></h2><p class="note" id="pWho"></p>
+  <div class="sum" id="pSum"></div>
+  <label for="pAmt" data-t="pAmt"></label><div class="field"><input id="pAmt" inputmode="numeric" maxlength="12"><button type="button" class="mic" data-mic="pAmt" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></button></div>
+  <div class="row"><div class="grow"><label for="pDate" data-t="pDate"></label><input id="pDate" type="date"></div></div>
+  <label data-t="pMode"></label><div class="chips" id="pMode"></div>
+  <label for="pNote" data-t="notes"></label><div class="field"><input id="pNote" maxlength="80"><button type="button" class="mic" data-mic="pNote" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></button></div>
+  <p class="err" id="pErr2"></p>
+  <div class="row"><button type="button" class="btn pri grow" id="pAdd" data-t="pAdd"></button><button type="button" class="btn wa" id="pRcpt" data-t="pRcpt"></button><button class="btn" value="cancel" data-t="close"></button></div>
+  <h3 style="margin:16px 0 0;font-size:16px" data-t="pHist"></h3><div id="pHist"></div>
+</form></dialog>
+<dialog id="dX"><form method="dialog" style="padding:18px" novalidate>
+  <h2 style="font-size:22px" id="xT"></h2>
+  <label for="xAmt" data-t="xAmt"></label><div class="field"><input id="xAmt" inputmode="numeric" maxlength="12"><button type="button" class="mic" data-mic="xAmt" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></button></div>
+  <label for="xDate" data-t="pDate"></label><input id="xDate" type="date">
+  <label data-t="xCat"></label><div class="chips" id="xCat"></div>
+  <label for="xFor" data-t="xFor"></label><select id="xFor"></select>
+  <label for="xNote" data-t="notes"></label><div class="field"><input id="xNote" maxlength="80"><button type="button" class="mic" data-mic="xNote" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></button></div>
+  <p class="err" id="xErr"></p>
+  <div class="row"><button type="button" class="btn pri grow" id="xSave" data-t="save"></button><button class="btn" value="cancel" data-t="close"></button><button type="button" class="btn" id="xDel" style="color:var(--red)" data-t="del"></button></div>
 </form></dialog>
 <dialog id="dS"><form method="dialog" style="padding:18px">
   <h2 style="font-size:22px" data-t="scanT"></h2><p class="note" data-t="scanH"></p>
@@ -307,12 +338,20 @@ bSame:["ℹ️ इसी ग्राहक का इस दिन पहले
 bOther:["इस दिन दूसरे ग्राहक की बुकिंग है:","Another client is booked this day:"],bAsk:["⏰ कृपया समय या पहर चुनें, ताकि दोनों बुकिंग संभाल सकें।","⏰ Please pick a time or part of day so you can manage both."],
 bBad:["⚠️ यह समय दूसरी बुकिंग से टकरा रहा है।","⚠️ This time overlaps the other booking."],again:["फिर भी सेव करना है तो दोबारा “सेव करें” दबाएं।","To save anyway, tap Save again."],
 evN:["कार्यक्रम","events"],addEv:["+ कार्यक्रम जोड़ें","+ Add event"],lg1:["बुक","Booked"],lg2:["समय पूछें","Ask time"],lg3:["टकराव","Clash"],bDays:["दिन बुक","days booked"],bBk:["बुकिंग","bookings"],agenda:["इस महीने की बुकिंग","This month's bookings"],noMonth:["इस महीने कोई बुकिंग नहीं","No bookings this month"],
+mT:["💰 पैसों का हिसाब","💰 Money"],xNew:["+ खर्च","+ Expense"],mColl:["इस महीने मिला","Collected"],mExp:["इस महीने खर्च","Expenses"],mProf:["मुनाफ़ा","Profit"],mDueAll:["कुल बाकी","Total due"],mOver:["समय निकल गया, पैसे बाकी","Overdue"],
+mOverT:["⏰ कार्यक्रम हो गया, पैसे बाकी","⏰ Event done, money still due"],mNoOver:["कोई पुराना बकाया नहीं ✅","No overdue payments ✅"],mBkT:["बुकिंग के हिसाब से मुनाफ़ा","Profit per booking"],mXT:["इस महीने के खर्च","This month's expenses"],mNoX:["इस महीने कोई खर्च नहीं","No expenses this month"],
+remind:["💬 याद दिलाएं","💬 Remind"],payB:["💵 पैसे मिले","💵 Payment"],xB:["🧾 खर्च","🧾 Expense"],rcvd:["मिला","Received"],exp:["खर्च","Expense"],prof:["मुनाफ़ा","Profit"],over:["बकाया","Overdue"],
+pT:["💵 पैसे मिले","💵 Payment received"],pAmt:["कितने रुपये मिले*","Amount received (₹)*"],pDate:["तारीख","Date"],pMode:["कैसे मिले","Paid by"],pAdd:["सेव करें","Save payment"],pRcpt:["💬 रसीद भेजें","💬 Send receipt"],pHist:["अब तक मिले पैसे","Payments so far"],pAdvL:["बुकिंग पर एडवांस","Advance at booking"],pNone:["अभी कोई पैसा नहीं मिला","No payments yet"],
+md_c:["नकद","Cash"],md_u:["UPI / PhonePe","UPI"],md_b:["बैंक","Bank"],md_q:["चेक","Cheque"],e_amt:["सही रकम भरें","Enter a valid amount"],pOk:["पैसे जुड़ गए","Payment saved"],
+xNewT:["नया खर्च","New expense"],xEditT:["खर्च बदलें","Edit expense"],xAmt:["खर्च (₹)*","Amount spent (₹)*"],xCat:["किस चीज़ पर","Spent on"],xFor:["किस बुकिंग के लिए","For which booking"],xGen:["सामान्य (किसी बुकिंग का नहीं)","General (no booking)"],
+xc_staff:["स्टाफ़ / मज़दूरी","Staff wages"],xc_travel:["गाड़ी / डीज़ल","Travel / diesel"],xc_food:["खाना","Food"],xc_print:["प्रिंटिंग / एल्बम","Printing / album"],xc_rent:["सामान किराया","Equipment rent"],xc_buy:["सामान ख़रीदा","Equipment bought"],xc_other:["अन्य","Other"],
+k_rcv:["पैसे मिले की रसीद","Payment receipt"],
 freeDay:["यह दिन खाली है","This day is free"],bookDay:["+ इस दिन बुकिंग","+ Book this day"]};
 const CATS=[["halwai","हलवाई / केटरर","Halwai / caterer"],["dj","डीजे / साउंड","DJ / sound"],["tent","टेंट हाउस","Tent house"],["photo","फोटोग्राफर / वीडियो","Photographer / video"],["decor","डेकोरेटर / फूल","Decorator / flowers"],["light","लाइट और जनरेटर","Light and generator"],["band","बैंड / ढोल","Band / dhol"],["ghodi","घोड़ी / बग्गी","Ghodi / baggi"],["venue","मैरिज गार्डन / हॉल","Marriage garden / hall"],["mehndi","मेहंदी","Mehndi"],["makeup","मेकअप","Makeup"],["pandit","पंडित जी","Pandit"],["transport","गाड़ी / बस","Transport"],["other","अन्य","Other"]];
 const EVS=[["शादी","Wedding"],["बारात","Barat"],["रिसेप्शन","Reception"],["मेहंदी","Mehndi"],["हल्दी","Haldi"],["माता पूजन","Matapujan"],["सगाई","Engagement"],["जन्मदिन","Birthday"],["पार्टी","Party"],["पूजा / कथा","Puja / katha"]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONH=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 const WD=[["रवि","Sun"],["सोम","Mon"],["मंगल","Tue"],["बुध","Wed"],["गुरु","Thu"],["शुक्र","Fri"],["शनि","Sat"]];
-let lang=localStorage.vn_en1?+(localStorage.vn_lang??1):1;try{localStorage.vn_en1=1;localStorage.vn_lang=lang}catch(e){};let tok=localStorage.vn_tok||"",me=null,rows=[],quotes=[],rc=null,tab="in",filt="up",curB=null,bSt=1,delArm=0,imp=null;
+let lang=localStorage.vn_en1?+(localStorage.vn_lang??1):1;try{localStorage.vn_en1=1;localStorage.vn_lang=lang}catch(e){};let xs=[],mM="",tok=localStorage.vn_tok||"",me=null,rows=[],quotes=[],rc=null,tab="in",filt="up",curB=null,bSt=1,delArm=0,imp=null;
 const t=k=>T[k]?T[k][lang]:k;
 try{const m=location.hash.match(/import=([A-Za-z0-9_-]+)/);if(m){const bin=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"));imp=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));if(!Array.isArray(imp.e))imp=null;else lang=imp.l?1:0}}catch(e){imp=null}
 const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)};
@@ -351,6 +390,13 @@ const nm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim().replace(/ (ji
 // sound-key so "Vijendra" = "विजेन्द्र जी" and "Fulen" = "फुलेन": Hindi -> Latin, drop vowels/h, merge doubles
 const DV={"अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ए":"e","ऐ":"e","ओ":"o","औ":"o","ऋ":"ri","क":"k","ख":"k","ग":"g","घ":"g","ङ":"n","च":"c","छ":"c","ज":"j","झ":"j","ञ":"n","ट":"t","ठ":"t","ड":"d","ढ":"d","ण":"n","त":"t","थ":"t","द":"d","ध":"d","न":"n","प":"p","फ":"f","ब":"b","भ":"b","म":"m","य":"y","र":"r","ल":"l","ळ":"l","व":"v","श":"s","ष":"s","स":"s","ह":"h","ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","े":"e","ै":"e","ो":"o","ौ":"o","ृ":"ri","ं":"n","ँ":"n","ः":"","़":"","्":""};
 const sk=s=>{const n=nm(s).replace(/^(shri|shree|sri|श्री)\.? */,"").replace(/ (ji|जी)$/,"");const k=[...n].map(c=>DV[c]??c).join("").toLowerCase().replace(/ph/g,"f").replace(/w/g,"v").replace(/z/g,"j").replace(/q/g,"k").replace(/x/g,"ks").replace(/ee|oo/g,"").replace(/[aeiouh]/g,"").replace(/[^a-z0-9]/g,"").replace(/(.)\1+/g,"$1");return k||n};
+// ===== Money: payments log per booking (data.pays), expenses (rows with data.k="x") =====
+const amt=v=>Math.max(0,Math.round(+String(v??"").replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c)).replace(/[^\d.]/g,"")||0));
+const paysOf=b=>Array.isArray(b.pays)?b.pays:[];
+const recv=b=>(+b.adv||0)+paysOf(b).reduce((a,p)=>a+(+p.a||0),0);
+const xsOf=ids=>xs.filter(x=>ids.includes(x.data.b));
+const sumX=L=>L.reduce((a,x)=>a+(+x.data.a||0),0);
+const XC=["staff","travel","food","print","rent","buy","other"],MD=["c","u","b","q"];
 const ph10=s=>String(s||"").replace(/\D/g,"").slice(-10);
 const freeOf=spans=>SL.slice(0,4).filter(s=>!spans.some(k=>ovl(k,[s[1],s[2]]))).map(s=>t("sl_"+s[0]));
 const whenTxt=b=>{if(b.time)return fmtT(b.time)+(b.tEnd?" – "+fmtT(b.tEnd):"");return b.slot?t("sl_"+b.slot):""};
@@ -392,7 +438,7 @@ ag+=mDays.map(d=>dayHtml(d,M[d]).replace('<div class="dd',`<div ${d===calSel?'id
 h+=`<h3 class="agt">${esc(t("agenda"))}</h3><div class="agenda">${ag||`<p class="empty">${esc(t("noMonth"))}</p>`}</div>`;
 $("dBody").innerHTML=h;if(calSel&&dRender.jump){dRender.jump=0;const e=$("dsel");if(e)e.scrollIntoView({behavior:"smooth",block:"nearest"})}}
 function render(){const td=today(),list=rows.filter(r=>B(r).st!==3);const up=list.filter(r=>B(r).date>=td);const mon=td.slice(0,7);
-const tot=list.reduce((a,r)=>a+(+B(r).total||0),0),rec=list.reduce((a,r)=>a+(+B(r).adv||0),0);
+const tot=list.reduce((a,r)=>a+(+B(r).total||0),0),rec=list.reduce((a,r)=>a+recv(B(r)),0);
 $("hiName").textContent=`${t("hi")} ${me.name} ji 🙏`;$("hiSub").textContent=[catName(me.cat),me.city].filter(Boolean).join(" · ")||me.biz;
 const k=(v,l)=>`<div class="kpi"><b>${v}</b><span>${esc(l)}</span></div>`;
 $("kpis").innerHTML=k(bookGroups(up).length,t("k_up"))+k(bookGroups(list.filter(r=>B(r).date.slice(0,7)===mon)).length,t("k_m"))+k(rs(tot),t("k_tot"))+k(rs(rec),t("k_rec"))+k(rs(tot-rec),t("k_due"));
@@ -403,19 +449,19 @@ L.sort((a,b)=>(B(a).date+(B(a).time||"")).localeCompare(B(b).date+(B(b).time||""
 const DM=byDate(),DI={},info=r=>{const ds=B(r).date;return DI[ds]||(DI[ds]=DM[ds]?dayInfo(DM[ds]):{bad:new Set(),need:new Set()})};
 const cards=bookGroups(L);
 const card=g=>{const b=B(g.items[0]),bs=g.items.map(B),ph=String((bs.find(x=>ph10(x.cphone).length===10)||b).cphone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;
-const tot=bs.reduce((a,x)=>a+(+x.total||0),0),adv=bs.reduce((a,x)=>a+(+x.adv||0),0),due=tot-adv,uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();const q=v&&sk(v);if(v&&!m.has(q))m.set(q,v)});return[...m.values()]};
+const ids=g.items.map(r=>r.id),tot=bs.reduce((a,x)=>a+(+x.total||0),0),adv=bs.reduce((a,x)=>a+recv(x),0),due=tot-adv,xp=sumX(xsOf(ids)),over=due>0&&bs[bs.length-1].date<today()&&bs.some(x=>x.st!==3),uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();const q=v&&sk(v);if(v&&!m.has(q))m.set(q,v)});return[...m.values()]};
 const evl=g.items.map(r=>{const x=B(r),I=info(r),w=whenTxt(x),[,m,d]=x.date.split("-").map(Number),wd=WD[new Date(x.date+"T00:00").getDay()][lang];
 return`<button type="button" class="ev${x.st!==3&&I.bad.has(r)?" bad":x.st!==3&&I.need.has(r)?" need":""}" data-edit="${r.id}" style="width:100%">📅 ${d} ${esc((lang?MON:MONH)[m-1])} ${esc(wd)}${x.ev?" · "+esc(x.ev):""}${w?" · ⏰ "+esc(w):""}${x.st!==3&&I.bad.has(r)?" · ⚠️ "+esc(t("lg3")):x.st!==3&&I.need.has(r)?" · "+esc(t("setTime")):""}${x.st!==(b.st??1)||x.st===3?` <span class="tag t${x.st??1}">${t("s"+(x.st??1))}</span>`:""} ✎</button>`}).join("");
 return`<h3>${esc(b.client)} <span class="tag t${b.st??1}">${t("s"+(b.st??1))}</span>${g.items.length>1?` <span class="tag">${g.items.length} ${esc(t("evN"))}</span>`:""}</h3>
 ${uq(bs.map(x=>x.place)).length?`<div class="m">📍 ${esc(uq(bs.map(x=>x.place)).join(", "))}</div>`:""}${uq(bs.map(x=>x.work)).length?`<div class="m">🛠 ${esc(uq(bs.map(x=>x.work)).join(", "))}</div>`:""}
 <div class="evs" style="flex-direction:column;align-items:stretch">${evl}</div>
-${tot?`<div class="m" style="margin-top:6px">💰 ${rs(tot)} · ${t("adv").replace(/ \(₹\)/,"")}: ${rs(adv)} · <b style="color:${due>0?"var(--red)":"var(--leaf)"}">${t("due")}: ${rs(due)}</b></div>`:""}
+${tot||adv?`<div class="m" style="margin-top:6px">💰 ${rs(tot)} · ${t("rcvd")}: ${rs(adv)} · <b style="color:${due>0?"var(--red)":"var(--leaf)"}">${t("due")}: ${rs(due)}</b>${over?` <span class="tag t3">⏰ ${esc(t("over"))}</span>`:""}</div>`:""}${xp?`<div class="m">🧾 ${t("exp")}: ${rs(xp)} · <b style="color:${tot-xp>=0?"var(--leaf)":"var(--red)"}">${t("prof")}: ${rs(tot-xp)}</b></div>`:""}
 ${uq(bs.map(x=>x.note)).map(n=>`<div class="m">📝 ${esc(n)}</div>`).join("")}
-<div class="row" style="margin-top:8px">${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${g.items.map(r=>r.id).join(",")}">${t("cfB")}</button><button class="btn sm" data-ics="${g.items.map(r=>r.id).join(",")}">${t("cal")}</button><button class="btn sm" data-addto="${g.items[0].id}">${t("addEv")}</button></div>`};
+<div class="row" style="margin-top:8px">${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${g.items.map(r=>r.id).join(",")}">${t("cfB")}</button><button class="btn sm" data-ics="${g.items.map(r=>r.id).join(",")}">${t("cal")}</button><button class="btn sm" data-addto="${g.items[0].id}">${t("addEv")}</button><button class="btn sm" data-pay="${ids.join(",")}">${t("payB")}</button><button class="btn sm" data-xadd="${ids[0]}">${t("xB")}</button>${over?`<button class="btn sm wa" data-rem="${ids.join(",")}">${t("remind")}</button>`:""}</div>`};
 let lastM="";$("list").innerHTML=cards.map(g=>{const ds=B(g.items[0]).date,[y,m]=ds.split("-").map(Number),mh=(lang?MON:MONH)[m-1]+" "+y,head=mh!==lastM?`<div class="month">${esc(mh)}</div>`:"";lastM=mh;
-return head+`<div class="bk">${dayBox(ds)}<div>${card(g)}</div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`;dRender();qList()}
-async function load(){try{const d=await api("list"),all=d.rows||[];rows=all.filter(r=>r.data&&!r.data.k);quotes=all.filter(r=>r.data&&r.data.k==="q");rc=all.find(r=>r.data&&r.data.k==="rc")||null;render()}catch(e){if(e.message!=="login")toast(t("e_net"))}}
-function logout(){tok="";me=null;rows=[];quotes=[];rc=null;localStorage.removeItem("vn_tok");localStorage.removeItem("vn_me");show()}
+return head+`<div class="bk">${dayBox(ds)}<div>${card(g)}</div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`;dRender();mRender();qList()}
+async function load(){try{const d=await api("list"),all=d.rows||[];rows=all.filter(r=>r.data&&!r.data.k);quotes=all.filter(r=>r.data&&r.data.k==="q");xs=all.filter(r=>r.data&&r.data.k==="x");rc=all.find(r=>r.data&&r.data.k==="rc")||null;render()}catch(e){if(e.message!=="login")toast(t("e_net"))}}
+function logout(){tok="";me=null;rows=[];quotes=[];xs=[];rc=null;localStorage.removeItem("vn_tok");localStorage.removeItem("vn_me");show()}
 async function afterLogin(d){tok=d.token;me=d.me;localStorage.vn_tok=tok;localStorage.vn_me=JSON.stringify(me);show();await load();if(imp)askImport()}
 function askImport(){if(!imp)return;const cats=(imp.s||"");const items=imp.e.map(e=>({data:{client:imp.f,cphone:imp.p||"",cname:imp.c||"",ev:lang?e[1]:e[0],date:e[2],time:e[3],place:e[4]||"",work:e[5]||cats,total:0,adv:0,st:1,note:imp.c?(lang?"Contact: ":"संपर्क: ")+imp.c:"",src:"wedding"}}));
 const dup=items.filter(it=>rows.some(r=>B(r).date===it.data.date&&B(r).client===it.data.client));
@@ -449,29 +495,76 @@ h+=`<div class="alert a${lvl}">${esc(t("bOther"))}${ul(oth)}${lvl?esc(t(lvl===1?
 $("bClash").innerHTML=h;return lvl}
 ["bDate","bTime","bEnd","bClient","bCPhone"].forEach(i=>$(i).addEventListener("input",()=>{saveArm=0;$("bErr").textContent="";clash()}));
 $("dB").addEventListener("close",async()=>{if($("dB").returnValue!=="save")return;const data={client:$("bClient").value.trim(),cphone:$("bCPhone").value.trim(),ev:$("bEv").value.trim(),date:$("bDate").value,time:$("bTime").value,tEnd:$("bEnd").value,slot:bSl,place:$("bPlace").value.trim(),work:$("bWork").value.trim(),total:+$("bTotal").value||0,adv:+$("bAdv").value||0,st:bSt,note:$("bNote").value.trim()};
-if(curB&&B(curB).src)data.src=B(curB).src;if(curB&&B(curB).cname)data.cname=B(curB).cname;
+{const o=curB?B(curB):null;if(o&&o.pays)data.pays=o.pays;if(data.adv&&(!o||+o.adv!==data.adv))data.advD=today();else if(o&&o.advD)data.advD=o.advD}if(curB&&B(curB).src)data.src=B(curB).src;if(curB&&B(curB).cname)data.cname=B(curB).cname;
 if(!data.client||!data.date){toast(t("client")+" / "+t("date"));return}
 try{const d=await api("save",{id:curB?curB.id:undefined,data});if(curB)curB.data=data;else rows.push({id:d.ids[0],data});render();toast(t("saved"))}catch(e){toast(errMsg(e))}});
 $("fB").addEventListener("submit",e=>{if(!e.submitter||e.submitter.value!=="save")return;if(!$("bClient").value.trim()||!$("bDate").value){e.preventDefault();$("bErr").textContent=t("client")+" / "+t("date");return}
 if(clash()&&!saveArm){e.preventDefault();saveArm=1;$("bErr").textContent=t("again")}});
 $("bDel").onclick=async()=>{if(!delArm){delArm=1;$("bErr").textContent=t("sureDel");return}const r=curB;$("dB").close("cancel");try{await api("del",{id:r.id});rows=rows.filter(x=>x!==r);render();toast(t("deleted"))}catch(e){toast(errMsg(e))}};
 
+// ===== payments dialog =====
+let pIds=[],pMd="c",pArm="";
+const pRows=()=>pIds.map(i=>rows.find(r=>r.id===i)).filter(Boolean);
+const drawPm=()=>{$("pMode").innerHTML=MD.map(m=>`<button type="button" class="chip" data-md="${m}" aria-pressed="${m===pMd}">${esc(t("md_"+m))}</button>`).join("")};
+const sDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);return`${d} ${(lang?MON:MONH)[m-1]} ${y}`};
+function pDraw(){const R=pRows(),bs=R.map(B),tot=bs.reduce((a,x)=>a+(+x.total||0),0),got=bs.reduce((a,x)=>a+recv(x),0);
+$("pWho").textContent=bs.length?bs[0].client+" · "+uniqD(bs):"";
+$("pSum").innerHTML=`<span>${t("total").replace(/ \(₹\)/,"")}</span><b>${rs(tot)}</b><span>${t("rcvd")}</span><b style="color:var(--leaf)">${rs(got)}</b><span class="big"><b>${t("due")}</b></span><b class="big">${rs(tot-got)}</b>`;
+const H=[];R.forEach(r=>{const b=B(r);if(+b.adv)H.push(`<div class="pl2"><span class="grow">${esc(t("pAdvL"))}${b.advD?" · "+esc(sDate(b.advD)):""}${R.length>1&&b.ev?" · "+esc(b.ev):""}</span><b>${rs(b.adv)}</b></div>`);
+paysOf(b).forEach((p,i)=>H.push(`<div class="pl2"><span class="grow">${esc(sDate(p.d))} · ${esc(t("md_"+(p.m||"c")))}${p.n?" · "+esc(p.n):""}</span><b>${rs(p.a)}</b><button type="button" class="btn sm" data-pdel="${r.id}:${i}" aria-label="${esc(t("del"))}">${pArm===r.id+":"+i?esc(t("del"))+"?":"✕"}</button></div>`))});
+$("pHist").innerHTML=H.join("")||`<p class="note">${esc(t("pNone"))}</p>`;$("pRcpt").hidden=!bs.some(x=>paysOf(x).length||+x.adv);$("pAmt").placeholder=tot-got>0?rs(tot-got):""}
+const uniqD=bs=>[...new Set(bs.map(x=>sDate(x.date)))].join(", ");
+function openPay(ids){pIds=ids;pMd="c";pArm="";drawPm();$("pAmt").value="";$("pNote").value="";$("pDate").value=today();$("pErr2").textContent="";pDraw();$("dP").showModal()}
+$("pAdd").onclick=async()=>{const a=amt($("pAmt").value);if(!a){$("pErr2").textContent=t("e_amt");return}
+const R=pRows(),r=R.find(x=>(+B(x).total||0)-recv(B(x))>0)||R[0];if(!r)return;const data={...B(r),pays:[...paysOf(B(r)),{a,d:$("pDate").value||today(),m:pMd,...($("pNote").value.trim()?{n:$("pNote").value.trim().slice(0,80)}:{})}]};
+$("pAdd").disabled=true;try{await api("save",{id:r.id,data});r.data=data;$("pAmt").value="";$("pNote").value="";$("pErr2").textContent="";toast(t("pOk"));pDraw();render()}catch(e){$("pErr2").textContent=errMsg(e)}finally{$("pAdd").disabled=false}};
+async function delPay(key,btn){if(pArm!==key){pArm=key;pDraw();return}pArm="";const[id,i]=key.split(":"),r=rows.find(x=>x.id===id);if(!r)return;const ps=[...paysOf(B(r))];ps.splice(+i,1);const data={...B(r),pays:ps};
+try{await api("save",{id:r.id,data});r.data=data;toast(t("deleted"));pDraw();render()}catch(e){toast(errMsg(e))}}
+$("pRcpt").onclick=()=>{const R=pRows();$("dP").close();openCf(R,"rcv")};
+// ===== expenses dialog =====
+let xCur=null,xCat="staff",xDelArm=0;
+const drawXc=()=>{$("xCat").innerHTML=XC.map(c=>`<button type="button" class="chip" data-xc="${c}" aria-pressed="${c===xCat}">${esc(t("xc_"+c))}</button>`).join("")};
+function openX(r,bid){xCur=r||null;xDelArm=0;const d=r?r.data:{a:"",d:today(),c:"staff",n:"",b:bid||""};xCat=d.c||"other";drawXc();$("xT").textContent=t(r?"xEditT":"xNewT");$("xAmt").value=d.a||"";$("xDate").value=d.d||today();$("xNote").value=d.n||"";$("xDel").hidden=!r;$("xErr").textContent="";
+const td=today(),G=bookGroups(rows.filter(x=>B(x).st!==3)).sort((a,c)=>B(c.items[0]).date.localeCompare(B(a.items[0]).date));
+$("xFor").innerHTML=`<option value="">${esc(t("xGen"))}</option>`+G.map(g=>{const b=B(g.items[0]);return`<option value="${g.items[0].id}">${esc(b.client)} · ${esc(uniqD(g.items.map(B)))}</option>`}).join("");
+const own=d.b?G.find(g=>g.items.some(x=>x.id===d.b)):null;$("xFor").value=own?own.items[0].id:"";$("dX").showModal()}
+$("xSave").onclick=async()=>{const a=amt($("xAmt").value);if(!a){$("xErr").textContent=t("e_amt");return}
+const data={k:"x",a,d:$("xDate").value||today(),c:xCat,b:$("xFor").value,n:$("xNote").value.trim().slice(0,80)};
+$("xSave").disabled=true;try{const res=await api("save",{id:xCur?xCur.id:undefined,data});if(xCur)xCur.data=data;else xs.push({id:res.ids[0],data});$("dX").close();toast(t("saved"));render()}catch(e){$("xErr").textContent=errMsg(e)}finally{$("xSave").disabled=false}};
+$("xDel").onclick=async()=>{if(!xDelArm){xDelArm=1;$("xErr").textContent=t("sureDel");return}const r=xCur;$("dX").close();try{await api("del",{id:r.id});xs=xs.filter(x=>x!==r);render();toast(t("deleted"))}catch(e){toast(errMsg(e))}};
+$("xNew").onclick=()=>openX(null,"");
+// ===== money card on the dashboard =====
+function mRender(){const td=today();if(!mM)mM=td.slice(0,7);const[y,m]=mM.split("-").map(Number),inM=d=>String(d||"").startsWith(mM);
+const live=rows.filter(r=>B(r).st!==3);let coll=0;live.forEach(r=>{const b=B(r);if(+b.adv&&inM(b.advD||b.date))coll+=+b.adv;paysOf(b).forEach(p=>{if(inM(p.d))coll+=+p.a||0})});
+const mx=xs.filter(x=>inM(x.data.d)),spent=sumX(mx),G=bookGroups(live),gm=g=>{const bs=g.items.map(B),ids=g.items.map(r=>r.id),tot=bs.reduce((a,x)=>a+(+x.total||0),0),got=bs.reduce((a,x)=>a+recv(x),0);return{g,bs,ids,tot,got,due:tot-got,xp:sumX(xsOf(ids)),last:bs[bs.length-1].date}};
+const all=G.map(gm),dueAll=all.reduce((a,x)=>a+Math.max(0,x.due),0),ov=all.filter(x=>x.due>0&&x.last<td).sort((a,c)=>a.last.localeCompare(c.last));
+const tile=(v,l,c)=>`<div class="${c||""}"><b>${v}</b><span>${esc(l)}</span></div>`;
+let h=`<div class="calh"><button type="button" class="btn sm" data-mm="-1" aria-label="previous month">◀</button><div><b>${esc((lang?MON:MONH)[m-1])} ${y}</b></div><button type="button" class="btn sm" data-mm="1" aria-label="next month">▶</button></div>
+<div class="mt">${tile(rs(coll),t("mColl"),"g")}${tile(rs(spent),t("mExp"))}${tile(rs(coll-spent),t("mProf"),coll-spent>=0?"g":"r")}${tile(rs(dueAll),t("mDueAll"),dueAll?"r":"")}</div>`;
+h+=`<h3 class="agt">${esc(t("mOverT"))}${ov.length?` (${ov.length})`:""}</h3>`+(ov.length?ov.map(x=>`<div class="ml"><span class="grow"><b>${esc(x.bs[0].client)}</b><br><small class="m">${esc(uniqD(x.bs))}</small></span><b style="color:var(--red)">${rs(x.due)}</b><button type="button" class="btn sm wa" data-rem="${x.ids.join(",")}">${t("remind")}</button><button type="button" class="btn sm" data-pay="${x.ids.join(",")}" aria-label="${esc(t("payB"))}">💵</button></div>`).join(""):`<p class="note">${esc(t("mNoOver"))}</p>`);
+const bm=all.filter(x=>x.bs.some(b=>inM(b.date)));
+h+=`<details class="ms"><summary>${esc(t("mBkT"))} (${bm.length})</summary>${bm.map(x=>`<div class="ml"><span class="grow"><b>${esc(x.bs[0].client)}</b><br><small class="m">${rs(x.tot)} − ${t("exp")} ${rs(x.xp)}</small></span><b style="color:${x.tot-x.xp>=0?"var(--leaf)":"var(--red)"}">${rs(x.tot-x.xp)}</b><button type="button" class="btn sm" data-xadd="${x.ids[0]}" aria-label="${esc(t("xB"))}">🧾+</button></div>`).join("")||`<p class="note">${esc(t("dNone"))}</p>`}</details>`;
+h+=`<details class="ms"><summary>${esc(t("mXT"))} (${mx.length}) · ${rs(spent)}</summary>${mx.sort((a,c)=>c.data.d.localeCompare(a.data.d)).map(x=>{const d=x.data,bk=d.b&&rows.find(r=>r.id===d.b);return`<div class="ml" style="cursor:pointer"><span class="grow">${esc(sDate(d.d))} · ${esc(t("xc_"+(d.c||"other")))}${bk?" · "+esc(B(bk).client):""}${d.n?`<br><small class="m">${esc(d.n)}</small>`:""}</span><b>${rs(d.a)}</b><button type="button" class="btn sm" data-xe="${x.id}" aria-label="edit">✎</button></div>`}).join("")||`<p class="note">${esc(t("mNoX"))}</p>`}</details>`;
+$("mBody").innerHTML=h}
+
 // ready WhatsApp templates for the event manager's own client
 let cfR=null,cfKind="conf";
 const longDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`${WD[wd][lang]}, ${d} ${(lang?MON:MONH)[m-1]} ${y}`};
 function cfText(bs,k){const E=lang,uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();const q=v&&sk(v);if(v&&!m.has(q))m.set(q,v)});return[...m.values()].join(", ")},b=bs.length===1?bs[0]:{...bs[0],total:bs.reduce((a,x)=>a+(+x.total||0),0),adv:bs.reduce((a,x)=>a+(+x.adv||0),0),note:uq(bs.map(x=>x.note)),place:uq(bs.map(x=>x.place)),work:uq(bs.map(x=>x.work)),ev:uq(bs.map(x=>x.ev))};
-const due=(+b.total||0)-(+b.adv||0),L=[],line="━━━━━━━━━━━━━━",nm=b.client+(E?" ji":" जी");
+const R=bs.reduce((a,x)=>a+recv(x),0),due=(+b.total||0)-R,L=[],line="━━━━━━━━━━━━━━",nm=b.client+(E?" ji":" जी");
+const lastP=bs.flatMap(paysOf).sort((a,c)=>String(a.d).localeCompare(String(c.d))).pop();
 const det=bs.length>1?()=>{L.push(line);bs.forEach(x=>{const w=whenTxt(x);L.push(`📅 *${longDate(x.date)}*${x.ev?" · "+x.ev:""}${w?" · ⏰ "+w:""}`)});if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)}:()=>{L.push(line);if(b.ev)L.push(`🎉 ${E?"Event":"कार्यक्रम"}: *${b.ev}*`);L.push(`📅 ${E?"Date":"तारीख"}: *${longDate(b.date)}*`);if(b.time||b.slot)L.push(`⏰ ${E?(b.time?"Arrival":"Time"):(b.time?"पहुंचने का समय":"समय")}: *${whenTxt(b)}*`);if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)};
-const pay=(all)=>{if(!b.total)return;L.push(`💰 ${E?"Total":"कुल रकम"}: ${rs(b.total)}`);if(all||b.adv)L.push(`✅ ${E?"Advance received":"एडवांस मिला"}: ${rs(b.adv)}`);L.push(`🧾 *${E?"Balance":"बाकी"}: ${rs(due)}*`)};
+const pay=(all)=>{if(!b.total)return;L.push(`💰 ${E?"Total":"कुल रकम"}: ${rs(b.total)}`);if(all||R)L.push(`✅ ${E?"Received so far":"अब तक मिले"}: ${rs(R)}`);L.push(`🧾 *${E?"Balance":"बाकी"}: ${rs(due)}*`)};
 L.push(`*${me.biz}*${me.city?" · "+me.city:""}`,"");
 if(k==="conf"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"Thank you for booking us. Your booking is *confirmed* ✅":"हमें बुक करने के लिए धन्यवाद। आपकी बुकिंग *पक्की* है ✅","");det();pay(1);if(b.note)L.push("",`📝 ${b.note}`);L.push("",E?"We will be there on time. For any change, please call us.":"हम समय पर पहुंचेंगे। कोई बदलाव हो तो कृपया फ़ोन करें।")}
 if(k==="rem"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"A reminder for your programme 👇":"आपके कार्यक्रम की याद दिला रहे हैं 👇","");det();L.push("",E?"Our team will reach on time. Please share the exact location / contact person if anything has changed.":"हमारी टीम समय पर पहुंचेगी। जगह या संपर्क व्यक्ति बदला हो तो बता दें।")}
 if(k==="pay"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"Payment details for your booking:":"आपकी बुकिंग का हिसाब:","");det();pay(1);L.push("",E?"Kindly clear the balance at your convenience. Thank you 🙏":"कृपया सुविधा अनुसार बाकी रकम दे दें। धन्यवाद 🙏")}
+if(k==="rcv"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,lastP?(E?`We have received *${rs(lastP.a)}* on ${longDate(lastP.d)}${lastP.m?" by "+T["md_"+lastP.m][1]:""}. Thank you 🙏`:`आपसे *${rs(lastP.a)}* ${longDate(lastP.d)} को ${lastP.m?T["md_"+lastP.m][0]+" से ":""}प्राप्त हुए। धन्यवाद 🙏`):(E?"Thank you for your payment 🙏":"भुगतान के लिए धन्यवाद 🙏"),"");det();pay(1)}
 if(k==="thx"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?`Thank you for choosing us for your ${b.ev||"programme"}. It was a pleasure to serve you. 💐`:`अपने ${b.ev||"कार्यक्रम"} के लिए हमें चुनने का धन्यवाद। आपकी सेवा करके खुशी हुई। 💐`,"",E?"Please recommend us to family and friends.":"अपने परिवार और दोस्तों को हमारे बारे में ज़रूर बताएं।")}
 L.push("",`— ${me.name}, ${me.biz}`,`📞 ${me.phone}`);return L.join("\n")}
-function cfDraw(){$("cfK").innerHTML=["conf","rem","pay","thx"].map(k=>`<button type="button" class="chip" data-cfk="${k}" aria-pressed="${k===cfKind}">${esc(t("k_"+k))}</button>`).join("");$("cfTx").value=cfText(cfR.map(B),cfKind)}
+function cfDraw(){$("cfK").innerHTML=["conf","rem","pay","rcv","thx"].map(k=>`<button type="button" class="chip" data-cfk="${k}" aria-pressed="${k===cfKind}">${esc(t("k_"+k))}</button>`).join("");$("cfTx").value=cfText(cfR.map(B),cfKind)}
 const cfPh=()=>String((cfR.map(B).find(x=>ph10(x.cphone).length===10)||B(cfR[0])).cphone||"").replace(/\D/g,"");
-function openCf(rs0){rs0=(rs0||[]).filter(Boolean);if(!rs0.length)return;cfR=rs0;const bs=rs0.map(B),b=bs[0],last=bs[bs.length-1].date,due=bs.reduce((a,x)=>a+(+x.total||0)-(+x.adv||0),0);cfKind=last<today()?(due>0?"pay":"thx"):"conf";const ph=cfPh();
+function openCf(rs0,kind){rs0=(rs0||[]).filter(Boolean);if(!rs0.length)return;cfR=rs0;const bs=rs0.map(B),b=bs[0],last=bs[bs.length-1].date,due=bs.reduce((a,x)=>a+(+x.total||0)-recv(x),0);cfKind=kind||(last<today()?(due>0?"pay":"thx"):"conf");const ph=cfPh();
 $("cfTo").textContent=ph?`${t("cfTo")} ${b.client} · ${ph}`:t("cfNo");cfDraw();$("dC").showModal()}
 $("cfK").addEventListener("click",e=>{const c=e.target.closest("[data-cfk]");if(!c)return;cfKind=c.dataset.cfk;cfDraw()});
 $("cfGo").onclick=()=>{const ph=cfPh(),num=ph.length===10?"91"+ph:ph;window.open(`https://wa.me/${num}?text=${encodeURIComponent($("cfTx").value)}`,"_blank","noopener")};
@@ -611,6 +704,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 if(d.tab){tab=d.tab;$("aErr").textContent="";paintStatic()}else if(d.f){filt=d.f;render()}else if(d.edit)openB(rows.find(r=>r.id===d.edit))
 else if(d.ics){ics(d.ics.split(",").map(i=>rows.find(r=>r.id===i)).filter(Boolean))}else if(d.addto){const o=B(rows.find(r=>r.id===d.addto));openB(null,o.date);$("bClient").value=o.client;$("bCPhone").value=o.cphone||"";$("bPlace").value=o.place||"";if(o.work)$("bWork").value=o.work;$("bEv").focus();clash()}else if(d.sl!==undefined){bSl=bSl===d.sl?"":d.sl;drawSl();saveArm=0;$("bErr").textContent="";clash()}
 else if(d.dv){dv=d.dv;try{localStorage.vn_dv2=dv}catch(x){}dRender()}else if(d.dmore){dAll=true;dRender()}else if(d.cm){const[y,m]=calM.split("-").map(Number),n=new Date(y,m-1+(+d.cm),1);calM=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");dRender()}
+else if(d.pay){openPay(d.pay.split(","))}else if(d.xadd!==undefined){openX(null,d.xadd)}else if(d.xe){openX(xs.find(x=>x.id===d.xe))}else if(d.rem){openCf(d.rem.split(",").map(i=>rows.find(r=>r.id===i)),"pay")}
+else if(d.md){pMd=d.md;drawPm()}else if(d.xc){xCat=d.xc;drawXc()}else if(d.pdel){delPay(d.pdel,b)}else if(d.mm){const[y,m]=mM.split("-").map(Number),n=new Date(y,m-1+(+d.mm),1);mM=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");mRender()}
 else if(d.cd){calSel=calSel===d.cd?"":d.cd;dRender.jump=1;dRender()}else if(d.bd){openB(null,d.bd)}else if(d.cf){openCf(d.cf.split(",").map(i=>rows.find(r=>r.id===i)))}else if(d.st!==undefined){bSt=+d.st;drawSt()}});
 $("addBtn").onclick=()=>openB(null);$("q").oninput=render;
 const setLang=l=>{lang=l;localStorage.vn_lang=l;show()};$("lhi").onclick=()=>setLang(0);$("len").onclick=()=>setLang(1);
