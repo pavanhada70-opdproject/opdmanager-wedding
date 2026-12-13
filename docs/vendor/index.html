@@ -103,6 +103,28 @@ dialog form{padding:18px}
 .qrow:first-child{border-top:0}
 .qrow .grow{flex:1}
 .qrow b.n{background:var(--soft);border-radius:10px;padding:4px 8px;font-size:13px}
+.dvt{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px}
+.dvt button{border:0;background:none;border-radius:9px;min-height:36px;padding:0 12px;font-weight:700;color:var(--mute);font-size:14px}
+.dvt button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.dd{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.dd:first-child{border-top:0}
+.dd.c2 .day{background:color-mix(in srgb,var(--red) 16%,transparent)}.dd.c1 .day{background:color-mix(in srgb,var(--gold) 28%,transparent)}
+.dg{padding:2px 0 6px}.dg+.dg{border-top:1px dashed var(--line);padding-top:8px}
+.dg h3{margin:0;font-size:17px}
+.evs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ev{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:5px 10px;min-height:38px;font-size:14px;font-weight:600;text-align:left}
+.ev.need{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.ev.bad{border-color:var(--red);color:var(--red)}
+.alert{border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:14.5px;font-weight:600}
+.alert.a2{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}.alert.a1{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--warn)}.alert.a0{background:color-mix(in srgb,var(--leaf) 13%,transparent);color:var(--leaf)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.cal .wd{font-size:12px;color:var(--mute);font-weight:700}
+.cal button{border:1px solid transparent;background:none;border-radius:10px;min-height:44px;padding:2px 0;font-weight:700;font-size:15px;line-height:1.1;position:relative}
+.cal button small{display:block;font-size:10.5px;font-weight:700}
+.cal .b1,.legend .b1{background:color-mix(in srgb,var(--leaf) 16%,transparent)}.cal .b2,.legend .b2{background:color-mix(in srgb,var(--gold) 30%,transparent)}.cal .b3,.legend .b3{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red)}
+.cal .td{border-color:var(--ink)}.cal .on{outline:3px solid var(--red2);outline-offset:-1px}.cal .past{opacity:.5}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
+.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
 </style>
 </head>
 <body>
@@ -134,6 +156,11 @@ dialog form{padding:18px}
 <section id="app" hidden>
   <div class="hero"><h2 id="hiName"></h2><p id="hiSub"></p></div>
   <div class="kpis" id="kpis"></div>
+  <div class="card" id="dCard">
+    <div class="row"><h2 class="grow" style="font-size:20px" data-t="dT"></h2><div class="dvt" id="dvt"></div></div>
+    <p class="note" data-t="dH"></p>
+    <div id="dBody" style="margin-top:8px"></div>
+  </div>
   <div class="card" id="qCard">
     <div class="row"><h2 class="grow" style="font-size:20px" data-t="qT"></h2><button class="btn pri" id="qNew" data-t="qNew"></button></div>
     <p class="note" data-t="qH"></p>
@@ -155,7 +182,9 @@ dialog form{padding:18px}
   <label for="bClient" data-t="client"></label><input id="bClient" required>
   <label for="bCPhone" data-t="cphone"></label><input id="bCPhone" type="tel" inputmode="numeric">
   <label for="bEv" data-t="ev"></label><input id="bEv" list="evList"><datalist id="evList"></datalist>
-  <div class="row"><div class="grow"><label for="bDate" data-t="date"></label><input id="bDate" type="date" required></div><div class="grow"><label for="bTime" data-t="time"></label><input id="bTime" type="time"></div></div>
+  <div class="row"><div class="grow"><label for="bDate" data-t="date"></label><input id="bDate" type="date" required></div><div class="grow"><label for="bTime" data-t="time"></label><input id="bTime" type="time"></div><div class="grow"><label for="bEnd" data-t="tEnd"></label><input id="bEnd" type="time"></div></div>
+  <label data-t="slot"></label><div class="chips" id="bSlot" style="margin-top:4px"></div>
+  <div id="bClash"></div>
   <label for="bPlace" data-t="place"></label><input id="bPlace">
   <label for="bWork" data-t="work"></label><input id="bWork">
   <div class="row"><div class="grow"><label for="bTotal" data-t="total"></label><input id="bTotal" type="number" min="0" inputmode="numeric"></div><div class="grow"><label for="bAdv" data-t="adv"></label><input id="bAdv" type="number" min="0" inputmode="numeric"></div></div>
@@ -260,7 +289,17 @@ qEmpty:["अभी कोई आइटम नहीं। “+ आइटम ज�
 qNoItem:["कम से कम एक आइटम का रेट भरें","Put a rate on at least one item"],qBig:["बहुत ज़्यादा आइटम हैं। कुछ कम करें।","Too many items. Please remove some."],qSent:["भेजा","Sent"],qDraft:["ड्राफ्ट","Draft"],
 qImgSaved:["फोटो डाउनलोड हो गई। व्हाट्सऐप में 📎 से भेजें।","Picture downloaded. Attach it in WhatsApp with 📎."],qAll:["सभी कोटेशन देखें","See all quotations"],itemPh:["आइटम का नाम","Item name"],qtyL:["संख्या","Qty"],
 noMic:["माइक की इजाज़त दें","Please allow the microphone"],noSpeech:["यह ब्राउज़र आवाज़ नहीं पहचानता। Chrome इस्तेमाल करें या कीबोर्ड का 🎤 दबाएं।","This browser can't take voice input. Use Chrome, or tap 🎤 on the keyboard."],
-iosTip:["iPhone: कीबोर्ड पर 🎤 दबाकर बोलें।","iPhone: tap 🎤 on the keyboard and speak."]};
+iosTip:["iPhone: कीबोर्ड पर 🎤 दबाकर बोलें।","iPhone: tap 🎤 on the keyboard and speak."],
+dT:["📅 बुकिंग की तारीखें","📅 Booking dates"],dH:["एक ग्राहक के एक दिन के सारे कार्यक्रम एक साथ। एक दिन दो ग्राहक हों तो समय देखकर बताएंगे।","All of a client's events on one day show together. If two clients book the same day, we check their times."],
+dList:["सूची","List"],dCal:["कैलेंडर","Calendar"],dMore:["सभी तारीखें देखें","See all dates"],dNone:["आगे की कोई बुकिंग नहीं।","No upcoming bookings."],
+tEnd:["कब तक","Until"],slot:["समय (कौन सा पहर)","Time of day"],sl_m:["सुबह","Morning"],sl_a:["दोपहर","Afternoon"],sl_e:["शाम","Evening"],sl_n:["रात","Night"],sl_f:["पूरा दिन","Full day"],
+c0:["✅ एक दिन में अलग-अलग ग्राहक, पर समय अलग है","✅ Different clients this day, but at different times"],c1:["⏰ एक दिन में अलग-अलग ग्राहक। सबसे समय पूछकर भरें","⏰ Different clients on one day. Ask each their time and fill it in"],c2:["⚠️ एक ही समय पर दो ग्राहक! एक को दूसरा समय दें या टीम बांटें","⚠️ Two clients at the same time! Move one, or split your team"],
+nClients:["ग्राहक","clients"],free:["खाली समय:","Free time:"],noFree:["इस दिन कोई पहर खाली नहीं","No free part of this day"],setTime:["समय भरें","Set time"],
+bSame:["ℹ️ इसी ग्राहक का इस दिन पहले से कार्यक्रम है, डैशबोर्ड पर एक साथ दिखेगा:","ℹ️ This client already has an event this day. They will show together:"],
+bOther:["इस दिन दूसरे ग्राहक की बुकिंग है:","Another client is booked this day:"],bAsk:["⏰ कृपया समय या पहर चुनें, ताकि दोनों बुकिंग संभाल सकें।","⏰ Please pick a time or part of day so you can manage both."],
+bBad:["⚠️ यह समय दूसरी बुकिंग से टकरा रहा है।","⚠️ This time overlaps the other booking."],again:["फिर भी सेव करना है तो दोबारा “सेव करें” दबाएं।","To save anyway, tap Save again."],
+evN:["कार्यक्रम","events"],lg1:["बुक","Booked"],lg2:["समय पूछें","Ask time"],lg3:["टकराव","Clash"],
+freeDay:["यह दिन खाली है","This day is free"],bookDay:["+ इस दिन बुकिंग","+ Book this day"]};
 const CATS=[["halwai","हलवाई / केटरर","Halwai / caterer"],["dj","डीजे / साउंड","DJ / sound"],["tent","टेंट हाउस","Tent house"],["photo","फोटोग्राफर / वीडियो","Photographer / video"],["decor","डेकोरेटर / फूल","Decorator / flowers"],["light","लाइट और जनरेटर","Light and generator"],["band","बैंड / ढोल","Band / dhol"],["ghodi","घोड़ी / बग्गी","Ghodi / baggi"],["venue","मैरिज गार्डन / हॉल","Marriage garden / hall"],["mehndi","मेहंदी","Mehndi"],["makeup","मेकअप","Makeup"],["pandit","पंडित जी","Pandit"],["transport","गाड़ी / बस","Transport"],["other","अन्य","Other"]];
 const EVS=[["शादी","Wedding"],["बारात","Barat"],["रिसेप्शन","Reception"],["मेहंदी","Mehndi"],["हल्दी","Haldi"],["माता पूजन","Matapujan"],["सगाई","Engagement"],["जन्मदिन","Birthday"],["पार्टी","Party"],["पूजा / कथा","Puja / katha"]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONH=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
@@ -293,6 +332,43 @@ $("evList").innerHTML=EVS.map(e=>`<option value="${esc(e[lang])}">`).join("");do
 
 function show(){const inApp=!!(tok&&me);$("auth").hidden=inApp;$("app").hidden=!inApp;$("addBtn").hidden=!inApp;$("menuBtn").hidden=!inApp;paintStatic();if(inApp)render()}
 const B=r=>r.data;
+// ===== Booking dates: same client merged per day, time slots, clash check =====
+const SL=[["m",360,720],["a",720,960],["e",960,1200],["n",1200,1440],["f",360,1440]];
+const mins=s=>{if(!s)return null;const[h,m]=String(s).split(":").map(Number);return isNaN(h)?null:h*60+(m||0)};
+function span(b){const sl=SL.find(x=>x[0]===b.slot),s=mins(b.time);
+if(s!=null){let e=mins(b.tEnd);if(e!=null&&e<=s)e+=1440;if(e==null)e=sl&&sl[2]>s?sl[2]:s+240;return[s,e]}
+return sl?[sl[1],sl[2]]:null}
+const ovl=(a,b)=>a[0]<b[1]&&b[0]<a[1];
+const nm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim().replace(/ (ji|जी)$/,"");
+const ph10=s=>String(s||"").replace(/\D/g,"").slice(-10);
+const freeOf=spans=>SL.slice(0,4).filter(s=>!spans.some(k=>ovl(k,[s[1],s[2]]))).map(s=>t("sl_"+s[0]));
+const whenTxt=b=>{if(b.time)return fmtT(b.time)+(b.tEnd?" – "+fmtT(b.tEnd):"");return b.slot?t("sl_"+b.slot):""};
+function groupDay(list){const G=[];list.forEach(r=>{const b=B(r),n=nm(b.client),p=ph10(b.cphone);let g=G.find(g=>g.n.has(n)||(p.length===10&&g.p.has(p)));if(!g){g={n:new Set(),p:new Set(),items:[]};G.push(g)}g.n.add(n);if(p.length===10)g.p.add(p);g.items.push(r)});
+G.forEach(g=>g.items.sort((a,b)=>(span(B(a))||[9999])[0]-(span(B(b))||[9999])[0]));return G}
+// lvl -1: one client · 0: clients at different times · 1: a time is missing · 2: times overlap
+function dayInfo(list){const G=groupDay(list),bad=new Set(),need=new Set();
+for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++)for(const a of G[i].items)for(const c of G[j].items){const x=span(B(a)),y=span(B(c));if(!x||!y){if(!x)need.add(a);if(!y)need.add(c)}else if(ovl(x,y)){bad.add(a);bad.add(c)}}
+return{G,bad,need,lvl:G.length<2?-1:bad.size?2:need.size?1:0,free:freeOf(list.map(r=>span(B(r))).filter(Boolean))}}
+const byDate=()=>{const M={};rows.forEach(r=>{const b=B(r);if(b.st!==3&&b.date)(M[b.date]=M[b.date]||[]).push(r)});return M};
+const dayBox=ds=>{const[y,m,d]=ds.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`<div class="day"><b>${d}</b>${esc((lang?MON:MONH)[m-1].slice(0,lang?3:5))}<br><span>${esc(WD[wd][lang])}</span></div>`};
+const dAlert=I=>I.lvl<0?"":`<div class="alert a${I.lvl}">${esc(t("c"+I.lvl))} (${I.G.length} ${esc(t("nClients"))})<br><span style="font-weight:500">${esc(I.free.length?t("free")+" "+I.free.join(", "):t("noFree"))}</span></div>`;
+function dayHtml(ds,list){const I=dayInfo(list);
+const gs=I.G.map(g=>{const b0=B(g.items[0]),pl=[...new Set(g.items.map(r=>B(r).place).filter(Boolean))];
+return`<div class="dg"><h3>${esc(b0.client)}${g.items.length>1?` <span class="tag">${g.items.length} ${esc(t("evN"))}</span>`:""}</h3>${pl.length?`<div class="m">📍 ${esc(pl.join(", "))}</div>`:""}
+<div class="evs">${g.items.map(r=>{const b=B(r),w=whenTxt(b),nd=I.need.has(r);return`<button type="button" class="ev${I.bad.has(r)?" bad":nd?" need":""}" data-edit="${r.id}">${esc(b.ev||b.work||t("s"+(b.st??1)))}${w?" · ⏰ "+esc(w):""}${nd?" · "+esc(t("setTime"))+" ✎":""}${b.st===0?` <span class="tag t0">${t("s0")}</span>`:""}</button>`}).join("")}</div></div>`}).join("");
+return`<div class="dd${I.lvl>0?" c"+I.lvl:""}">${dayBox(ds)}<div>${dAlert(I)}${gs}</div></div>`}
+let dv=localStorage.vn_dv||"list",dAll=false,calM="",calSel="";
+function dRender(){$("dvt").innerHTML=[["list","dList"],["cal","dCal"]].map(([k,l])=>`<button type="button" data-dv="${k}" aria-pressed="${dv===k}">${esc(t(l))}</button>`).join("");
+const M=byDate(),td=today();
+if(dv!=="cal"){const ds=Object.keys(M).filter(d=>d>=td).sort(),sh=dAll?ds:ds.slice(0,6);
+$("dBody").innerHTML=(sh.map(d=>dayHtml(d,M[d])).join("")+(ds.length>sh.length?`<button type="button" class="btn sm full" data-dmore="1" style="margin-top:8px">${esc(t("dMore"))} (${ds.length})</button>`:""))||`<p class="empty">${esc(t("dNone"))}</p>`;return}
+if(!calM)calM=td.slice(0,7);const[y,m]=calM.split("-").map(Number),first=new Date(y,m-1,1).getDay(),nd=new Date(y,m,0).getDate();
+let h=`<div class="row" style="justify-content:space-between;margin-top:4px"><button type="button" class="btn sm" data-cm="-1" aria-label="previous month">◀</button><b>${esc((lang?MON:MONH)[m-1])} ${y}</b><button type="button" class="btn sm" data-cm="1" aria-label="next month">▶</button></div><div class="cal">`+WD.map(w=>`<div class="wd">${esc(w[lang])}</div>`).join("")+"<div></div>".repeat(first);
+for(let d=1;d<=nd;d++){const ds=`${calM}-${String(d).padStart(2,"0")}`,L=M[ds];let c="",sm="";if(L){const I=dayInfo(L);c=I.lvl===2?"b3":I.lvl===1?"b2":"b1";sm=I.G.length>1?I.G.length+"👥":L.length>1?String(L.length):"●"}
+h+=`<button type="button" data-cd="${ds}" class="${c}${ds===td?" td":""}${ds===calSel?" on":""}${ds<td?" past":""}">${d}<small>${sm}</small></button>`}
+h+=`</div><div class="legend"><span><i class="b1"></i>${esc(t("lg1"))}</span><span><i class="b2"></i>${esc(t("lg2"))}</span><span><i class="b3"></i>${esc(t("lg3"))}</span></div>`;
+if(calSel&&calSel.startsWith(calM))h+=`<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:4px">${M[calSel]?dayHtml(calSel,M[calSel]):`<div class="dd">${dayBox(calSel)}<div><p class="m" style="margin:8px 0">${esc(t("freeDay"))} ✅</p></div></div>`}${calSel>=td?`<button type="button" class="btn sm pri" data-bd="${calSel}" style="margin-top:6px">${esc(t("bookDay"))}</button>`:""}</div>`;
+$("dBody").innerHTML=h}
 function render(){const td=today(),list=rows.filter(r=>B(r).st!==3);const up=list.filter(r=>B(r).date>=td);const mon=td.slice(0,7);
 const tot=list.reduce((a,r)=>a+(+B(r).total||0),0),rec=list.reduce((a,r)=>a+(+B(r).adv||0),0);
 $("hiName").textContent=`${t("hi")} ${me.name} ji 🙏`;$("hiSub").textContent=[catName(me.cat),me.city].filter(Boolean).join(" · ")||me.biz;
@@ -302,15 +378,17 @@ $("filt").innerHTML=[["up","fUp"],["past","fPast"],["all","fAll"]].map(([f,l])=>
 const q=$("q").value.trim().toLowerCase();
 let L=rows.filter(r=>{const b=B(r);if(filt==="up"&&b.date<td)return false;if(filt==="past"&&b.date>=td)return false;return!q||[b.client,b.place,b.ev,b.work,b.cphone].join(" ").toLowerCase().includes(q)});
 L.sort((a,b)=>(B(a).date+(B(a).time||"")).localeCompare(B(b).date+(B(b).time||""))*(filt==="past"?-1:1));
-const cnt={};rows.forEach(r=>{if(B(r).st!==3)cnt[B(r).date]=(cnt[B(r).date]||0)+1});
-let lastM="";$("list").innerHTML=L.map(r=>{const b=B(r),[y,m,d]=b.date.split("-").map(Number),wd=new Date(y,m-1,d).getDay();const mh=(lang?MON:MONH)[m-1]+" "+y;const head=mh!==lastM?`<div class="month">${esc(mh)}</div>`:"";lastM=mh;
+const DM=byDate(),DI={},days=[];L.forEach(r=>{const ds=B(r).date;let g=days[days.length-1];if(!g||g.ds!==ds)days.push(g={ds,items:[]});g.items.push(r)});
+const one=r=>{const b=B(r),I=DI[b.date]||(DI[b.date]=DM[b.date]?dayInfo(DM[b.date]):{bad:new Set(),need:new Set()});
 const ph=String(b.cphone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph,due=(+b.total||0)-(+b.adv||0);
-return head+`<div class="bk"><div class="day"><b>${d}</b>${esc((lang?MON:MONH)[m-1].slice(0,lang?3:5))}<br><span>${esc(WD[wd][lang])}</span></div><div>
-<h3>${esc(b.client)} <span class="tag t${b.st??1}">${t("s"+(b.st??1))}</span>${cnt[b.date]>1&&b.st!==3?` <span class="tag t3">×${cnt[b.date]}</span>`:""}</h3>
-<div class="m">${[b.ev,b.time?"⏰ "+fmtT(b.time):"",b.place?"📍 "+b.place:""].filter(Boolean).map(esc).join(" · ")}</div>
+return`<h3>${esc(b.client)} <span class="tag t${b.st??1}">${t("s"+(b.st??1))}</span>${b.st!==3&&I.bad.has(r)?` <span class="tag t3">⚠️ ${esc(t("lg3"))}</span>`:b.st!==3&&I.need.has(r)?` <span class="tag t0">⏰ ${esc(t("lg2"))}</span>`:""}</h3>
+<div class="m">${[b.ev,whenTxt(b)?"⏰ "+whenTxt(b):"",b.place?"📍 "+b.place:""].filter(Boolean).map(esc).join(" · ")}</div>
 ${b.work?`<div class="m">🛠 ${esc(b.work)}</div>`:""}${b.total?`<div class="m">💰 ${rs(b.total)} · ${t("adv").replace(/ \(₹\)/,"")}: ${rs(b.adv)} · <b style="color:${due>0?"var(--red)":"var(--leaf)"}">${t("due")}: ${rs(due)}</b></div>`:""}
 ${b.note?`<div class="m">📝 ${esc(b.note)}</div>`:""}
-<div class="row" style="margin-top:8px"><button class="btn sm" data-edit="${r.id}">✎</button>${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${r.id}">${t("cfB")}</button><button class="btn sm" data-ics="${r.id}">${t("cal")}</button></div></div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`;qList()}
+<div class="row" style="margin-top:8px"><button class="btn sm" data-edit="${r.id}">✎</button>${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${r.id}">${t("cfB")}</button><button class="btn sm" data-ics="${r.id}">${t("cal")}</button></div>`};
+let lastM="";$("list").innerHTML=days.map(g=>{const[y,m]=g.ds.split("-").map(Number),mh=(lang?MON:MONH)[m-1]+" "+y,head=mh!==lastM?`<div class="month">${esc(mh)}</div>`:"";lastM=mh;
+const I=DI[g.ds]||(DM[g.ds]?dayInfo(DM[g.ds]):null);
+return head+`<div class="bk">${dayBox(g.ds)}<div>${I&&I.lvl>0?dAlert(I):""}${g.items.map(one).join('<hr class="sep">')}</div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`;dRender();qList()}
 
 async function load(){try{const d=await api("list"),all=d.rows||[];rows=all.filter(r=>r.data&&!r.data.k);quotes=all.filter(r=>r.data&&r.data.k==="q");rc=all.find(r=>r.data&&r.data.k==="rc")||null;render()}catch(e){if(e.message!=="login")toast(t("e_net"))}}
 function logout(){tok="";me=null;rows=[];quotes=[];rc=null;localStorage.removeItem("vn_tok");localStorage.removeItem("vn_me");show()}
@@ -329,24 +407,36 @@ if(tab==="up"){act="signup";body={...body,pin:$("aPin").value,name:$("aName").va
 if(tab==="rs"){act="reset";body.pin=$("aPin2").value;if(!/^\d{4}$/.test(body.pin))return $("aErr").textContent=t("e_pin")}
 $("aGo").disabled=true;try{await afterLogin(await api(act,body))}catch(err){$("aErr").textContent=errMsg(err)}finally{$("aGo").disabled=false}};
 
-function openB(r){curB=r;delArm=0;const b=r?B(r):{date:"",st:1};$("dBT").textContent=r?t("editB"):t("newB");
+function openB(r,ds){curB=r;delArm=0;saveArm=0;const b=r?B(r):{date:ds||"",st:1};bSl=b.slot||"";drawSl();$("bEnd").value=b.tEnd||"";$("dBT").textContent=r?t("editB"):t("newB");
 [["bClient","client"],["bCPhone","cphone"],["bEv","ev"],["bDate","date"],["bTime","time"],["bPlace","place"],["bWork","work"],["bTotal","total"],["bAdv","adv"],["bNote","note"]].forEach(([i,k])=>$(i).value=b[k]??"");
 if(!r&&me.cat)$("bWork").value=catName(me.cat);bSt=b.st??1;drawSt();$("bDel").hidden=!r;$("bErr").textContent="";clash();$("dB").showModal()}
 const drawSt=()=>{$("bSt").innerHTML=[0,1,2,3].map(i=>`<button type="button" class="chip" data-st="${i}" aria-pressed="${i===bSt}">${t("s"+i)}</button>`).join("")};
-function clash(){const d=$("bDate").value,o=rows.filter(r=>r!==curB&&B(r).date===d&&B(r).st!==3);$("bErr").innerHTML=d&&o.length?esc(t("clash"))+" "+o.map(r=>esc(B(r).client)).join(", "):""}
-$("bDate").oninput=clash;
-$("dB").addEventListener("close",async()=>{if($("dB").returnValue!=="save")return;const data={client:$("bClient").value.trim(),cphone:$("bCPhone").value.trim(),ev:$("bEv").value.trim(),date:$("bDate").value,time:$("bTime").value,place:$("bPlace").value.trim(),work:$("bWork").value.trim(),total:+$("bTotal").value||0,adv:+$("bAdv").value||0,st:bSt,note:$("bNote").value.trim()};
+let bSl="",saveArm=0;
+const drawSl=()=>{$("bSlot").innerHTML=SL.map(s=>`<button type="button" class="chip" data-sl="${s[0]}" aria-pressed="${s[0]===bSl}">${esc(t("sl_"+s[0]))}</button>`).join("")};
+// warn while typing: same client -> merged note; another client -> ask for a time, or flag an overlap. Returns 0 ok, 1 time missing, 2 overlap.
+function clash(){const d=$("bDate").value,o=d?rows.filter(r=>r!==curB&&B(r).date===d&&B(r).st!==3):[];
+if(!o.length){$("bClash").innerHTML="";return 0}
+const n=nm($("bClient").value),p=ph10($("bCPhone").value),x=span({time:$("bTime").value,tEnd:$("bEnd").value,slot:bSl});
+const same=o.filter(r=>(n&&nm(B(r).client)===n)||(p.length===10&&ph10(B(r).cphone)===p)),oth=o.filter(r=>!same.includes(r));
+const li=r=>{const b=B(r),w=whenTxt(b);return`<li>${esc(b.client)}${b.ev?" · "+esc(b.ev):""}${w?" · ⏰ "+esc(w):""}</li>`},ul=a=>`<ul style="margin:4px 0;padding-left:20px">${a.map(li).join("")}</ul>`;
+let h="",lvl=0;if(same.length)h+=`<div class="alert a0">${esc(t("bSame"))}${ul(same)}</div>`;
+if(oth.length){lvl=!x?1:oth.some(r=>{const y=span(B(r));return y&&ovl(x,y)})?2:0;const fr=freeOf(oth.map(r=>span(B(r))).filter(Boolean));
+h+=`<div class="alert a${lvl}">${esc(t("bOther"))}${ul(oth)}${lvl?esc(t(lvl===1?"bAsk":"bBad"))+"<br>":""}<span style="font-weight:500">${esc(fr.length?t("free")+" "+fr.join(", "):t("noFree"))}</span></div>`}
+$("bClash").innerHTML=h;return lvl}
+["bDate","bTime","bEnd","bClient","bCPhone"].forEach(i=>$(i).addEventListener("input",()=>{saveArm=0;$("bErr").textContent="";clash()}));
+$("dB").addEventListener("close",async()=>{if($("dB").returnValue!=="save")return;const data={client:$("bClient").value.trim(),cphone:$("bCPhone").value.trim(),ev:$("bEv").value.trim(),date:$("bDate").value,time:$("bTime").value,tEnd:$("bEnd").value,slot:bSl,place:$("bPlace").value.trim(),work:$("bWork").value.trim(),total:+$("bTotal").value||0,adv:+$("bAdv").value||0,st:bSt,note:$("bNote").value.trim()};
 if(curB&&B(curB).src)data.src=B(curB).src;if(curB&&B(curB).cname)data.cname=B(curB).cname;
 if(!data.client||!data.date){toast(t("client")+" / "+t("date"));return}
 try{const d=await api("save",{id:curB?curB.id:undefined,data});if(curB)curB.data=data;else rows.push({id:d.ids[0],data});render();toast(t("saved"))}catch(e){toast(errMsg(e))}});
-$("fB").addEventListener("submit",e=>{if(e.submitter&&e.submitter.value==="save"&&(!$("bClient").value.trim()||!$("bDate").value)){e.preventDefault();$("bErr").textContent=t("client")+" / "+t("date")}});
+$("fB").addEventListener("submit",e=>{if(!e.submitter||e.submitter.value!=="save")return;if(!$("bClient").value.trim()||!$("bDate").value){e.preventDefault();$("bErr").textContent=t("client")+" / "+t("date");return}
+if(clash()&&!saveArm){e.preventDefault();saveArm=1;$("bErr").textContent=t("again")}});
 $("bDel").onclick=async()=>{if(!delArm){delArm=1;$("bErr").textContent=t("sureDel");return}const r=curB;$("dB").close("cancel");try{await api("del",{id:r.id});rows=rows.filter(x=>x!==r);render();toast(t("deleted"))}catch(e){toast(errMsg(e))}};
 
 // ready WhatsApp templates for the event manager's own client
 let cfR=null,cfKind="conf";
 const longDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`${WD[wd][lang]}, ${d} ${(lang?MON:MONH)[m-1]} ${y}`};
 function cfText(b,k){const E=lang,due=(+b.total||0)-(+b.adv||0),L=[],line="━━━━━━━━━━━━━━",nm=b.client+(E?" ji":" जी");
-const det=()=>{L.push(line);if(b.ev)L.push(`🎉 ${E?"Event":"कार्यक्रम"}: *${b.ev}*`);L.push(`📅 ${E?"Date":"तारीख"}: *${longDate(b.date)}*`);if(b.time)L.push(`⏰ ${E?"Arrival":"पहुंचने का समय"}: *${fmtT(b.time)}*`);if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)};
+const det=()=>{L.push(line);if(b.ev)L.push(`🎉 ${E?"Event":"कार्यक्रम"}: *${b.ev}*`);L.push(`📅 ${E?"Date":"तारीख"}: *${longDate(b.date)}*`);if(b.time||b.slot)L.push(`⏰ ${E?(b.time?"Arrival":"Time"):(b.time?"पहुंचने का समय":"समय")}: *${whenTxt(b)}*`);if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)};
 const pay=(all)=>{if(!b.total)return;L.push(`💰 ${E?"Total":"कुल रकम"}: ${rs(b.total)}`);if(all||b.adv)L.push(`✅ ${E?"Advance received":"एडवांस मिला"}: ${rs(b.adv)}`);L.push(`🧾 *${E?"Balance":"बाकी"}: ${rs(due)}*`)};
 L.push(`*${me.biz}*${me.city?" · "+me.city:""}`,"");
 if(k==="conf"){L.push(`🙏 ${E?"Namaste":"नमस्ते"} ${nm},`,E?"Thank you for booking us. Your booking is *confirmed* ✅":"हमें बुक करने के लिए धन्यवाद। आपकी बुकिंग *पक्की* है ✅","");det();pay(1);if(b.note)L.push("",`📝 ${b.note}`);L.push("",E?"We will be there on time. For any change, please call us.":"हम समय पर पहुंचेंगे। कोई बदलाव हो तो कृपया फ़ोन करें।")}
@@ -366,8 +456,8 @@ const icsEsc=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g
 const fold=l=>{const c=[...l],o=[c.splice(0,24).join("")];while(c.length)o.push(" "+c.splice(0,24).join(""));return o.join("\r\n")};
 const z=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
 function ics(list){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//opdmanager//vendor//EN","METHOD:PUBLISH"],now=z(new Date());
-list.forEach(r=>{const b=B(r),[y,m,d]=b.date.split("-").map(Number),[h,mi]=(b.time||"09:00").split(":").map(Number),st=new Date(Date.UTC(y,m-1,d,h,mi)-330*60000);
-L.push("BEGIN:VEVENT","UID:"+r.id+"@vendor.opdmanager.in","DTSTAMP:"+now,"DTSTART:"+z(st),"DTEND:"+z(new Date(st.getTime()+3*3600000)),"SUMMARY:"+icsEsc(`${b.client}${b.ev?" · "+b.ev:""}`),"LOCATION:"+icsEsc(b.place||""),"DESCRIPTION:"+icsEsc([b.work,b.cphone,b.note].filter(Boolean).join("\n")),
+list.forEach(r=>{const b=B(r),[y,m,d]=b.date.split("-").map(Number),sp=span(b)||[540,720],st=new Date(Date.UTC(y,m-1,d,0,sp[0])-330*60000);
+L.push("BEGIN:VEVENT","UID:"+r.id+"@vendor.opdmanager.in","DTSTAMP:"+now,"DTSTART:"+z(st),"DTEND:"+z(new Date(st.getTime()+(sp[1]-sp[0])*60000)),"SUMMARY:"+icsEsc(`${b.client}${b.ev?" · "+b.ev:""}`),"LOCATION:"+icsEsc(b.place||""),"DESCRIPTION:"+icsEsc([b.work,b.cphone,b.note].filter(Boolean).join("\n")),
 "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(b.client),"TRIGGER:-P1D","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(b.client),"TRIGGER:-PT3H","END:VALARM","END:VEVENT")});
 L.push("END:VCALENDAR");const blob=new Blob([L.map(fold).join("\r\n")],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bookings.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 $("icsAll").onclick=()=>{const td=today(),l=rows.filter(r=>B(r).date>=td&&B(r).st!==3);if(l.length)ics(l);else toast(t("empty"))};
@@ -493,7 +583,9 @@ $("pDel").onclick=async()=>{if(!$("pDelPass").value)return $("pErr").textContent
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
 if(d.tab){tab=d.tab;$("aErr").textContent="";paintStatic()}else if(d.f){filt=d.f;render()}else if(d.edit)openB(rows.find(r=>r.id===d.edit))
-else if(d.ics){ics([rows.find(r=>r.id===d.ics)])}else if(d.cf){openCf(rows.find(r=>r.id===d.cf))}else if(d.st!==undefined){bSt=+d.st;drawSt()}});
+else if(d.ics){ics([rows.find(r=>r.id===d.ics)])}else if(d.sl!==undefined){bSl=bSl===d.sl?"":d.sl;drawSl();saveArm=0;$("bErr").textContent="";clash()}
+else if(d.dv){dv=d.dv;try{localStorage.vn_dv=dv}catch(x){}dRender()}else if(d.dmore){dAll=true;dRender()}else if(d.cm){const[y,m]=calM.split("-").map(Number),n=new Date(y,m-1+(+d.cm),1);calM=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");dRender()}
+else if(d.cd){calSel=calSel===d.cd?"":d.cd;dRender()}else if(d.bd){openB(null,d.bd)}else if(d.cf){openCf(rows.find(r=>r.id===d.cf))}else if(d.st!==undefined){bSt=+d.st;drawSt()}});
 $("addBtn").onclick=()=>openB(null);$("q").oninput=render;
 const setLang=l=>{lang=l;localStorage.vn_lang=l;show()};$("lhi").onclick=()=>setLang(0);$("len").onclick=()=>setLang(1);
 if(imp)tab="up";
