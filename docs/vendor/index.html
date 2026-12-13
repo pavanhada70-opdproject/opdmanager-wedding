@@ -348,18 +348,21 @@ if(s!=null){let e=mins(b.tEnd);if(e!=null&&e<=s)e+=1440;if(e==null)e=sl&&sl[2]>s
 return sl?[sl[1],sl[2]]:null}
 const ovl=(a,b)=>a[0]<b[1]&&b[0]<a[1];
 const nm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim().replace(/ (ji|जी)$/,"");
+// sound-key so "Vijendra" = "विजेन्द्र जी" and "Fulen" = "फुलेन": Hindi -> Latin, drop vowels/h, merge doubles
+const DV={"अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ए":"e","ऐ":"e","ओ":"o","औ":"o","ऋ":"ri","क":"k","ख":"k","ग":"g","घ":"g","ङ":"n","च":"c","छ":"c","ज":"j","झ":"j","ञ":"n","ट":"t","ठ":"t","ड":"d","ढ":"d","ण":"n","त":"t","थ":"t","द":"d","ध":"d","न":"n","प":"p","फ":"f","ब":"b","भ":"b","म":"m","य":"y","र":"r","ल":"l","ळ":"l","व":"v","श":"s","ष":"s","स":"s","ह":"h","ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","े":"e","ै":"e","ो":"o","ौ":"o","ृ":"ri","ं":"n","ँ":"n","ः":"","़":"","्":""};
+const sk=s=>{const n=nm(s).replace(/^(shri|shree|sri|श्री)\.? */,"").replace(/ (ji|जी)$/,"");const k=[...n].map(c=>DV[c]??c).join("").toLowerCase().replace(/ph/g,"f").replace(/w/g,"v").replace(/z/g,"j").replace(/q/g,"k").replace(/x/g,"ks").replace(/ee|oo/g,"").replace(/[aeiouh]/g,"").replace(/[^a-z0-9]/g,"").replace(/(.)\1+/g,"$1");return k||n};
 const ph10=s=>String(s||"").replace(/\D/g,"").slice(-10);
 const freeOf=spans=>SL.slice(0,4).filter(s=>!spans.some(k=>ovl(k,[s[1],s[2]]))).map(s=>t("sl_"+s[0]));
 const whenTxt=b=>{if(b.time)return fmtT(b.time)+(b.tEnd?" – "+fmtT(b.tEnd):"");return b.slot?t("sl_"+b.slot):""};
-function groupDay(list){const G=[];list.forEach(r=>{const b=B(r),n=nm(b.client),p=ph10(b.cphone);let g=G.find(g=>g.n.has(n)||(p.length===10&&g.p.has(p)));if(!g){g={n:new Set(),p:new Set(),items:[]};G.push(g)}g.n.add(n);if(p.length===10)g.p.add(p);g.items.push(r)});
+function groupDay(list){const G=[];list.forEach(r=>{const b=B(r),n=sk(b.client),p=ph10(b.cphone);let g=G.find(g=>g.n.has(n)||(p.length===10&&g.p.has(p)));if(!g){g={n:new Set(),p:new Set(),items:[]};G.push(g)}g.n.add(n);if(p.length===10)g.p.add(p);g.items.push(r)});
 G.forEach(g=>g.items.sort((a,b)=>(span(B(a))||[9999])[0]-(span(B(b))||[9999])[0]));return G}
 // lvl -1: one client · 0: clients at different times · 1: a time is missing · 2: times overlap
 function dayInfo(list){const G=groupDay(list),bad=new Set(),need=new Set();
 for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++)for(const a of G[i].items)for(const c of G[j].items){const x=span(B(a)),y=span(B(c));if(!x||!y){if(!x)need.add(a);if(!y)need.add(c)}else if(ovl(x,y)){bad.add(a);bad.add(c)}}
 return{G,bad,need,lvl:G.length<2?-1:bad.size?2:need.size?1:0,free:freeOf(list.map(r=>span(B(r))).filter(Boolean))}}
 // one booking card per client + place (all their dates and events together); different 10-digit phones stay apart
-function bookGroups(list){const G=[];list.forEach(r=>{const b=B(r),k=nm(b.client)+"|"+nm(b.place),p=ph10(b.cphone);
-let g=G.find(g=>g.k===k&&!(p.length===10&&g.p&&g.p!==p));if(!g)G.push(g={k,p:"",items:[]});if(p.length===10&&!g.p)g.p=p;g.items.push(r)});
+function bookGroups(list){const G=[];list.forEach(r=>{const b=B(r),nk=sk(b.client),pk=sk(b.place),p0=ph10(b.cphone),p=p0.length===10?p0:"";
+let g=G.find(g=>g.pk===pk&&((p&&g.p.has(p))||(g.n.has(nk)&&!(p&&g.p.size&&!g.p.has(p)))));if(!g)G.push(g={pk,n:new Set(),p:new Set(),items:[]});g.n.add(nk);if(p)g.p.add(p);g.items.push(r)});
 G.forEach(g=>g.items.sort((a,b)=>(B(a).date+(B(a).time||"")).localeCompare(B(b).date+(B(b).time||""))));return G}
 const byDate=()=>{const M={};rows.forEach(r=>{const b=B(r);if(b.st!==3&&b.date)(M[b.date]=M[b.date]||[]).push(r)});return M};
 const dayBox=ds=>{const[y,m,d]=ds.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`<div class="day"><b>${d}</b>${esc((lang?MON:MONH)[m-1].slice(0,lang?3:5))}<br><span>${esc(WD[wd][lang])}</span></div>`};
@@ -400,7 +403,7 @@ L.sort((a,b)=>(B(a).date+(B(a).time||"")).localeCompare(B(b).date+(B(b).time||""
 const DM=byDate(),DI={},info=r=>{const ds=B(r).date;return DI[ds]||(DI[ds]=DM[ds]?dayInfo(DM[ds]):{bad:new Set(),need:new Set()})};
 const cards=bookGroups(L);
 const card=g=>{const b=B(g.items[0]),bs=g.items.map(B),ph=String((bs.find(x=>ph10(x.cphone).length===10)||b).cphone||"").replace(/\D/g,""),num=ph.length===10?"91"+ph:ph;
-const tot=bs.reduce((a,x)=>a+(+x.total||0),0),adv=bs.reduce((a,x)=>a+(+x.adv||0),0),due=tot-adv,uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();if(v&&!m.has(v.toLowerCase()))m.set(v.toLowerCase(),v)});return[...m.values()]};
+const tot=bs.reduce((a,x)=>a+(+x.total||0),0),adv=bs.reduce((a,x)=>a+(+x.adv||0),0),due=tot-adv,uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();const q=v&&sk(v);if(v&&!m.has(q))m.set(q,v)});return[...m.values()]};
 const evl=g.items.map(r=>{const x=B(r),I=info(r),w=whenTxt(x),[,m,d]=x.date.split("-").map(Number),wd=WD[new Date(x.date+"T00:00").getDay()][lang];
 return`<button type="button" class="ev${x.st!==3&&I.bad.has(r)?" bad":x.st!==3&&I.need.has(r)?" need":""}" data-edit="${r.id}" style="width:100%">📅 ${d} ${esc((lang?MON:MONH)[m-1])} ${esc(wd)}${x.ev?" · "+esc(x.ev):""}${w?" · ⏰ "+esc(w):""}${x.st!==3&&I.bad.has(r)?" · ⚠️ "+esc(t("lg3")):x.st!==3&&I.need.has(r)?" · "+esc(t("setTime")):""}${x.st!==(b.st??1)||x.st===3?` <span class="tag t${x.st??1}">${t("s"+(x.st??1))}</span>`:""} ✎</button>`}).join("");
 return`<h3>${esc(b.client)} <span class="tag t${b.st??1}">${t("s"+(b.st??1))}</span>${g.items.length>1?` <span class="tag">${g.items.length} ${esc(t("evN"))}</span>`:""}</h3>
@@ -437,8 +440,8 @@ const drawSl=()=>{$("bSlot").innerHTML=SL.map(s=>`<button type="button" class="c
 // warn while typing: same client -> merged note; another client -> ask for a time, or flag an overlap. Returns 0 ok, 1 time missing, 2 overlap.
 function clash(){const d=$("bDate").value,o=d?rows.filter(r=>r!==curB&&B(r).date===d&&B(r).st!==3):[];
 if(!o.length){$("bClash").innerHTML="";return 0}
-const n=nm($("bClient").value),p=ph10($("bCPhone").value),x=span({time:$("bTime").value,tEnd:$("bEnd").value,slot:bSl});
-const same=o.filter(r=>(n&&nm(B(r).client)===n)||(p.length===10&&ph10(B(r).cphone)===p)),oth=o.filter(r=>!same.includes(r));
+const n=sk($("bClient").value),p=ph10($("bCPhone").value),x=span({time:$("bTime").value,tEnd:$("bEnd").value,slot:bSl});
+const same=o.filter(r=>(n&&sk(B(r).client)===n)||(p.length===10&&ph10(B(r).cphone)===p)),oth=o.filter(r=>!same.includes(r));
 const li=r=>{const b=B(r),w=whenTxt(b);return`<li>${esc(b.client)}${b.ev?" · "+esc(b.ev):""}${w?" · ⏰ "+esc(w):""}</li>`},ul=a=>`<ul style="margin:4px 0;padding-left:20px">${a.map(li).join("")}</ul>`;
 let h="",lvl=0;if(same.length)h+=`<div class="alert a0">${esc(t("bSame"))}${ul(same)}</div>`;
 if(oth.length){lvl=!x?1:oth.some(r=>{const y=span(B(r));return y&&ovl(x,y)})?2:0;const fr=freeOf(oth.map(r=>span(B(r))).filter(Boolean));
@@ -456,7 +459,7 @@ $("bDel").onclick=async()=>{if(!delArm){delArm=1;$("bErr").textContent=t("sureDe
 // ready WhatsApp templates for the event manager's own client
 let cfR=null,cfKind="conf";
 const longDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number),wd=new Date(y,m-1,d).getDay();return`${WD[wd][lang]}, ${d} ${(lang?MON:MONH)[m-1]} ${y}`};
-function cfText(bs,k){const E=lang,uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();if(v&&!m.has(v.toLowerCase()))m.set(v.toLowerCase(),v)});return[...m.values()].join(", ")},b=bs.length===1?bs[0]:{...bs[0],total:bs.reduce((a,x)=>a+(+x.total||0),0),adv:bs.reduce((a,x)=>a+(+x.adv||0),0),note:uq(bs.map(x=>x.note)),place:uq(bs.map(x=>x.place)),work:uq(bs.map(x=>x.work)),ev:uq(bs.map(x=>x.ev))};
+function cfText(bs,k){const E=lang,uq=a=>{const m=new Map();a.forEach(v=>{v=String(v||"").trim();const q=v&&sk(v);if(v&&!m.has(q))m.set(q,v)});return[...m.values()].join(", ")},b=bs.length===1?bs[0]:{...bs[0],total:bs.reduce((a,x)=>a+(+x.total||0),0),adv:bs.reduce((a,x)=>a+(+x.adv||0),0),note:uq(bs.map(x=>x.note)),place:uq(bs.map(x=>x.place)),work:uq(bs.map(x=>x.work)),ev:uq(bs.map(x=>x.ev))};
 const due=(+b.total||0)-(+b.adv||0),L=[],line="━━━━━━━━━━━━━━",nm=b.client+(E?" ji":" जी");
 const det=bs.length>1?()=>{L.push(line);bs.forEach(x=>{const w=whenTxt(x);L.push(`📅 *${longDate(x.date)}*${x.ev?" · "+x.ev:""}${w?" · ⏰ "+w:""}`)});if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)}:()=>{L.push(line);if(b.ev)L.push(`🎉 ${E?"Event":"कार्यक्रम"}: *${b.ev}*`);L.push(`📅 ${E?"Date":"तारीख"}: *${longDate(b.date)}*`);if(b.time||b.slot)L.push(`⏰ ${E?(b.time?"Arrival":"Time"):(b.time?"पहुंचने का समय":"समय")}: *${whenTxt(b)}*`);if(b.place)L.push(`📍 ${E?"Place":"जगह"}: ${b.place}`);if(b.work)L.push(`🛠 ${E?"Service":"सेवा"}: ${b.work}`);L.push(line)};
 const pay=(all)=>{if(!b.total)return;L.push(`💰 ${E?"Total":"कुल रकम"}: ${rs(b.total)}`);if(all||b.adv)L.push(`✅ ${E?"Advance received":"एडवांस मिला"}: ${rs(b.adv)}`);L.push(`🧾 *${E?"Balance":"बाकी"}: ${rs(due)}*`)};
