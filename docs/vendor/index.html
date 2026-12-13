@@ -85,6 +85,24 @@ dialog form{padding:18px}
 .feat{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
 .feat li{display:flex;gap:10px;align-items:flex-start}
 [hidden]{display:none!important}
+.field{display:flex;gap:8px;align-items:center}
+.mic{width:46px;height:46px;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--red);flex:none;display:grid;place-items:center;padding:0}
+.mic.on,#qSpeak.on{background:var(--red);color:#fff;border-color:var(--red)}
+.qi{border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-top:8px;background:var(--card2)}
+.qi.off{opacity:.55}.qi.off .qn,.qi.off .amt{text-decoration:line-through}
+.qi .q1{display:flex;gap:8px;align-items:center}
+.qi .qn{flex:1;min-height:42px}
+.qi .calc{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.qi .calc input{width:74px;min-height:40px;padding:6px 8px;text-align:right}
+.qi .calc input.r{width:104px}
+.qi .amt{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.tick{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--leaf);margin:0}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);font-variant-numeric:tabular-nums}
+.sum b{text-align:right}.sum .big{font-size:21px;color:var(--red)}
+.qrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.qrow:first-child{border-top:0}
+.qrow .grow{flex:1}
+.qrow b.n{background:var(--soft);border-radius:10px;padding:4px 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -116,6 +134,11 @@ dialog form{padding:18px}
 <section id="app" hidden>
   <div class="hero"><h2 id="hiName"></h2><p id="hiSub"></p></div>
   <div class="kpis" id="kpis"></div>
+  <div class="card" id="qCard">
+    <div class="row"><h2 class="grow" style="font-size:20px" data-t="qT"></h2><button class="btn pri" id="qNew" data-t="qNew"></button></div>
+    <p class="note" data-t="qH"></p>
+    <div id="qList" style="margin-top:6px"></div>
+  </div>
   <div class="card">
     <label class="btn pri full" id="scanBtn" style="margin-bottom:12px;cursor:pointer"><span id="scanL"></span><input type="file" id="scanFile" accept="image/*" hidden></label>
     <div class="row"><input id="q" class="grow" type="search"><button class="btn sm" id="icsAll"></button></div>
@@ -148,6 +171,24 @@ dialog form{padding:18px}
   <textarea id="cfTx" rows="14" style="width:100%;font-size:15px"></textarea>
   <p class="note" id="cfTo"></p>
   <div class="row" style="margin-top:10px"><button class="btn wa grow" type="button" id="cfGo" data-t="cfGo"></button><button class="btn" type="button" id="cfCopy" data-t="cfCopy"></button><button class="btn" value="cancel" data-t="close"></button></div>
+</form></dialog>
+<dialog id="dQ"><form id="fQ" method="dialog" novalidate>
+  <h2 id="dQT" style="font-size:22px"></h2>
+  <label for="qClient" data-t="client"></label><div class="field"><input id="qClient" maxlength="80"><button type="button" class="mic" data-mic="qClient" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></button></div>
+  <div class="row"><div class="grow"><label for="qPhone" data-t="cphone"></label><input id="qPhone" type="tel" inputmode="numeric" maxlength="14"></div><div class="grow"><label for="qEv" data-t="ev"></label><input id="qEv" list="evList" maxlength="40"></div></div>
+  <div class="row"><div class="grow"><label for="qDates" data-t="qDates"></label><input id="qDates" maxlength="60"></div><div class="grow"><label for="qPlace" data-t="place"></label><div class="field"><input id="qPlace" maxlength="80"><button type="button" class="mic" data-mic="qPlace" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></button></div></div></div>
+  <h3 style="margin:18px 0 0;font-size:18px" data-t="qItems"></h3>
+  <p class="note" id="qSample" data-t="qSample"></p>
+  <div id="qItems"></div>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn sm" id="qAdd" data-t="qAdd"></button><button type="button" class="btn sm" id="qSpeak" data-t="qSpeak"></button></div>
+  <div class="chips" id="qPick"></div>
+  <div class="row"><div class="grow"><label for="qDisc" data-t="qDisc"></label><input id="qDisc" type="number" min="0" inputmode="numeric"></div><div class="grow"><label for="qAdv" data-t="qAdv"></label><input id="qAdv" type="number" min="0" inputmode="numeric"></div></div>
+  <label for="qNote" data-t="qNote"></label><div class="field"><textarea id="qNote" rows="2" maxlength="300" style="min-height:60px"></textarea><button type="button" class="mic" data-mic="qNote" aria-label="voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg></button></div>
+  <div class="sum" id="qSum"></div>
+  <button type="button" class="btn full" id="qRate" style="margin-top:10px" data-t="qRate"></button>
+  <p class="err" id="qErr"></p>
+  <div class="row"><button type="button" class="btn wa grow" id="qWa" data-t="qWa"></button><button type="button" class="btn grow" id="qImg" data-t="qImg"></button></div>
+  <div class="row" style="margin-top:8px"><button type="button" class="btn pri grow" id="qSave" data-t="save"></button><button type="button" class="btn" id="qBook" data-t="qBook"></button><button type="button" class="btn" id="qClose" data-t="close"></button><button type="button" class="btn" id="qDel" style="color:var(--red)" data-t="del"></button></div>
 </form></dialog>
 <dialog id="dS"><form method="dialog" style="padding:18px">
   <h2 style="font-size:22px" data-t="scanT"></h2><p class="note" data-t="scanH"></p>
@@ -206,12 +247,25 @@ delAcc:["खाता हमेशा के लिए हटाएं","Delete 
 scanT:["फोटो से मिली बुकिंग","Bookings found in the photo"],scanH:["जांच लें। जो सही हैं उन पर ✓ रहने दें। बाद में ✎ से बदल सकते हैं।","Check them. Keep ✓ on the right ones. You can edit later with ✎."],
 scanAdd:["चुनी हुई बुकिंग जोड़ें","Add selected bookings"],scanNone:["फोटो में कोई बुकिंग नहीं मिली। साफ़, सीधी फोटो लें।","No bookings found. Take a clear, straight photo."],
 e_nokey:["फोटो पढ़ने की सुविधा अभी चालू नहीं है।","Photo reading is not switched on yet."],e_busy:["अभी बहुत लोग इस्तेमाल कर रहे हैं। 1 मिनट बाद कोशिश करें।","Busy right now. Try again in a minute."],e_ai:["फोटो नहीं पढ़ पाए। फिर कोशिश करें।","Couldn't read the photo. Please try again."],e_image:["फोटो बहुत बड़ी है","Photo is too large"],
-sureDel:["पक्का हटाना है? दोबारा दबाएं।","Sure? Tap delete again."]};
+sureDel:["पक्का हटाना है? दोबारा दबाएं।","Sure? Tap delete again."],
+f6:["🧾 कोटेशन बनाएं और ग्राहक को सीधे व्हाट्सऐप पर भेजें","🧾 Make a quotation and send it to the customer on WhatsApp"],
+qT:["🧾 कोटेशन","🧾 Quotations"],qNew:["+ नया कोटेशन","+ New quotation"],qH:["अपने रेट भरें, कुल अपने आप जुड़ेगा, फिर ग्राहक को सीधे व्हाट्सऐप पर भेजें।","Fill your rates, the total adds up by itself, then send it to the customer on WhatsApp."],
+qNewT:["नया कोटेशन","New quotation"],qEditT:["कोटेशन","Quotation"],qDates:["कार्यक्रम की तारीख","Event date(s)"],qDatesPh:["जैसे 9 – 11 मार्च 2027","e.g. 9 – 11 Mar 2027"],qItems:["क्या-क्या देंगे","Items"],
+qSample:["ये सैंपल रेट हैं। अपने रेट भरें और नीचे “ये रेट मेरे रेट के रूप में सेव करें” दबाएं।","These are sample rates. Put in your own rates and tap “Save these as my rates” below."],
+qAdd:["+ आइटम जोड़ें","+ Add item"],qSpeak:["🎤 बोलकर आइटम जोड़ें","🎤 Speak an item"],qSpeakH:["बोलें, जैसे: “ड्रोन 2 गुणा 6000”","Say, for example: “Drone 2 into 6000”"],
+qDisc:["छूट (₹)","Discount (₹)"],qAdv:["बुकिंग के लिए एडवांस (₹)","Advance to book (₹)"],qNote:["नोट / शर्तें","Note / terms"],qSub:["जोड़","Subtotal"],qTot:["कुल","Total"],
+qRate:["💾 ये रेट मेरे रेट के रूप में सेव करें","💾 Save these as my rates"],qRateDone:["आपके रेट सेव हो गए। नया कोटेशन इन्हीं रेट से शुरू होगा।","Your rates are saved. New quotations will start with them."],
+qWa:["💬 व्हाट्सऐप पर भेजें","💬 Send on WhatsApp"],qImg:["🖼 फोटो बनाकर भेजें","🖼 Send as picture"],qBook:["📅 बुकिंग बनाएं","📅 Make booking"],
+qEmpty:["अभी कोई आइटम नहीं। “+ आइटम जोड़ें” दबाएं।","No items yet. Tap “+ Add item”."],qNone:["अभी कोई कोटेशन नहीं। “+ नया कोटेशन” दबाएं।","No quotations yet. Tap “+ New quotation”."],
+qNoItem:["कम से कम एक आइटम का रेट भरें","Put a rate on at least one item"],qBig:["बहुत ज़्यादा आइटम हैं। कुछ कम करें।","Too many items. Please remove some."],qSent:["भेजा","Sent"],qDraft:["ड्राफ्ट","Draft"],
+qImgSaved:["फोटो डाउनलोड हो गई। व्हाट्सऐप में 📎 से भेजें।","Picture downloaded. Attach it in WhatsApp with 📎."],qAll:["सभी कोटेशन देखें","See all quotations"],itemPh:["आइटम का नाम","Item name"],qtyL:["संख्या","Qty"],
+noMic:["माइक की इजाज़त दें","Please allow the microphone"],noSpeech:["यह ब्राउज़र आवाज़ नहीं पहचानता। Chrome इस्तेमाल करें या कीबोर्ड का 🎤 दबाएं।","This browser can't take voice input. Use Chrome, or tap 🎤 on the keyboard."],
+iosTip:["iPhone: कीबोर्ड पर 🎤 दबाकर बोलें।","iPhone: tap 🎤 on the keyboard and speak."]};
 const CATS=[["halwai","हलवाई / केटरर","Halwai / caterer"],["dj","डीजे / साउंड","DJ / sound"],["tent","टेंट हाउस","Tent house"],["photo","फोटोग्राफर / वीडियो","Photographer / video"],["decor","डेकोरेटर / फूल","Decorator / flowers"],["light","लाइट और जनरेटर","Light and generator"],["band","बैंड / ढोल","Band / dhol"],["ghodi","घोड़ी / बग्गी","Ghodi / baggi"],["venue","मैरिज गार्डन / हॉल","Marriage garden / hall"],["mehndi","मेहंदी","Mehndi"],["makeup","मेकअप","Makeup"],["pandit","पंडित जी","Pandit"],["transport","गाड़ी / बस","Transport"],["other","अन्य","Other"]];
 const EVS=[["शादी","Wedding"],["बारात","Barat"],["रिसेप्शन","Reception"],["मेहंदी","Mehndi"],["हल्दी","Haldi"],["माता पूजन","Matapujan"],["सगाई","Engagement"],["जन्मदिन","Birthday"],["पार्टी","Party"],["पूजा / कथा","Puja / katha"]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONH=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 const WD=[["रवि","Sun"],["सोम","Mon"],["मंगल","Tue"],["बुध","Wed"],["गुरु","Thu"],["शुक्र","Fri"],["शनि","Sat"]];
-let lang=localStorage.vn_en1?+(localStorage.vn_lang??1):1;try{localStorage.vn_en1=1;localStorage.vn_lang=lang}catch(e){};let tok=localStorage.vn_tok||"",me=null,rows=[],tab="in",filt="up",curB=null,bSt=1,delArm=0,imp=null;
+let lang=localStorage.vn_en1?+(localStorage.vn_lang??1):1;try{localStorage.vn_en1=1;localStorage.vn_lang=lang}catch(e){};let tok=localStorage.vn_tok||"",me=null,rows=[],quotes=[],rc=null,tab="in",filt="up",curB=null,bSt=1,delArm=0,imp=null;
 const t=k=>T[k]?T[k][lang]:k;
 try{const m=location.hash.match(/import=([A-Za-z0-9_-]+)/);if(m){const bin=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"));imp=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));if(!Array.isArray(imp.e))imp=null;else lang=imp.l?1:0}}catch(e){imp=null}
 const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)};
@@ -230,7 +284,7 @@ document.querySelectorAll("[data-show]").forEach(e=>e.hidden=e.dataset.show!==ta
 $("aPassL").textContent=tab==="in"?t("pass"):t("newPass");$("aPass").autocomplete=tab==="in"?"current-password":"new-password";
 $("aGo").textContent=t(tab==="in"?"goIn":tab==="up"?"goUp":"goRs");
 const co=CATS.map(c=>`<option value="${c[0]}">${esc(c[lang+1])}</option>`).join("");[$("aCat"),$("pCat")].forEach(s=>{const v=s.value;s.innerHTML=co;if(v)s.value=v});
-$("feat").innerHTML=["f1","f2","f3","f4","f5"].map(k=>`<li>${esc(t(k))}</li>`).join("");
+$("feat").innerHTML=["f1","f2","f6","f3","f4","f5"].map(k=>`<li>${esc(t(k))}</li>`).join("");
 $("impNote").hidden=!imp;if(imp)$("impNote").innerHTML=`<h2 style="font-size:18px">${t("impT")}</h2><p class="note">${t("impS")}</p><p style="margin:8px 0 0">${impDesc()}</p>`;
 $("hT").innerHTML=me?`${esc(me.biz)}<small>${t("app")}</small>`:esc(t("app"));
 $("addBtn").textContent=t("add");$("q").placeholder=t("search");$("icsAll").textContent=t("icsAll");
@@ -256,10 +310,10 @@ return head+`<div class="bk"><div class="day"><b>${d}</b>${esc((lang?MON:MONH)[m
 <div class="m">${[b.ev,b.time?"⏰ "+fmtT(b.time):"",b.place?"📍 "+b.place:""].filter(Boolean).map(esc).join(" · ")}</div>
 ${b.work?`<div class="m">🛠 ${esc(b.work)}</div>`:""}${b.total?`<div class="m">💰 ${rs(b.total)} · ${t("adv").replace(/ \(₹\)/,"")}: ${rs(b.adv)} · <b style="color:${due>0?"var(--red)":"var(--leaf)"}">${t("due")}: ${rs(due)}</b></div>`:""}
 ${b.note?`<div class="m">📝 ${esc(b.note)}</div>`:""}
-<div class="row" style="margin-top:8px"><button class="btn sm" data-edit="${r.id}">✎</button>${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${r.id}">${t("cfB")}</button><button class="btn sm" data-ics="${r.id}">${t("cal")}</button></div></div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`}
+<div class="row" style="margin-top:8px"><button class="btn sm" data-edit="${r.id}">✎</button>${ph?`<a class="btn sm" href="tel:${ph}">${t("call")}</a><a class="btn sm" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn sm wa" data-cf="${r.id}">${t("cfB")}</button><button class="btn sm" data-ics="${r.id}">${t("cal")}</button></div></div></div>`}).join("")||`<p class="empty">${t("empty")}</p>`;qList()}
 
-async function load(){try{const d=await api("list");rows=d.rows||[];render()}catch(e){if(e.message!=="login")toast(t("e_net"))}}
-function logout(){tok="";me=null;rows=[];localStorage.removeItem("vn_tok");localStorage.removeItem("vn_me");show()}
+async function load(){try{const d=await api("list"),all=d.rows||[];rows=all.filter(r=>r.data&&!r.data.k);quotes=all.filter(r=>r.data&&r.data.k==="q");rc=all.find(r=>r.data&&r.data.k==="rc")||null;render()}catch(e){if(e.message!=="login")toast(t("e_net"))}}
+function logout(){tok="";me=null;rows=[];quotes=[];rc=null;localStorage.removeItem("vn_tok");localStorage.removeItem("vn_me");show()}
 async function afterLogin(d){tok=d.token;me=d.me;localStorage.vn_tok=tok;localStorage.vn_me=JSON.stringify(me);show();await load();if(imp)askImport()}
 function askImport(){if(!imp)return;const cats=(imp.s||"");const items=imp.e.map(e=>({data:{client:imp.f,cphone:imp.p||"",cname:imp.c||"",ev:lang?e[1]:e[0],date:e[2],time:e[3],place:e[4]||"",work:e[5]||cats,total:0,adv:0,st:1,note:imp.c?(lang?"Contact: ":"संपर्क: ")+imp.c:"",src:"wedding"}}));
 const dup=items.filter(it=>rows.some(r=>B(r).date===it.data.date&&B(r).client===it.data.client));
@@ -332,6 +386,104 @@ return`<label class="bk" style="cursor:pointer"><div class="day"><b>${d}</b>${es
 $("scanList").addEventListener("change",e=>{const i=e.target.dataset.sc;if(i!==undefined)scanned[+i].on=e.target.checked});
 $("scanAdd").onclick=async()=>{const items=scanned.filter(x=>x.on).map(({on,...data})=>({data}));if(!items.length)return $("dS").close();
 $("scanAdd").disabled=true;try{for(let i=0;i<items.length;i+=50)await api("save",{items:items.slice(i,i+50)});$("dS").close();toast(t("saved")+" ("+items.length+")");load()}catch(e){toast(errMsg(e))}finally{$("scanAdd").disabled=false}};
+// ===== Quotation maker: vendor's own rates, qty x rate, strike items, discount, WhatsApp text + picture =====
+// Stored in the same private table as bookings: data.k="q" (a quotation) and data.k="rc" (the vendor's rate card, one row).
+const QP={photo:[["एल्बम 40 शीट (14×40) – प्रति शीट","Album 40 sheets (14×40) – per sheet",40,500],["बॉक्स कवर","Box cover",1,5000],["ट्रेडिशनल वीडियो – प्रति घंटा","Traditional video – per hour",3,4000],["पेनड्राइव 64GB","Pendrive 64GB",1,1000],["रील्स","Reels",4,5000],["ड्रोन – प्रति दिन","Drone – per day",2,6000],["कैंडिड फोटोग्राफी – प्रति दिन","Candid photography – per day",1,8000],["वेडिंग हाइलाइट वीडियो","Wedding highlight video",1,7000]],
+photoX:[["ट्रेडिशनल फोटो – प्रति दिन","Traditional photo – per day",1,0],["प्री-वेडिंग शूट","Pre-wedding shoot",1,0],["सिनेमैटिक वीडियो","Cinematic video",1,0],["LED वॉल","LED wall",1,0],["लाइव स्ट्रीमिंग","Live streaming",1,0],["एक्स्ट्रा एल्बम कॉपी","Extra album copy",1,0],["फोटो फ्रेम","Photo frame",1,0]]};
+const APP_URL="https://wedding.opdmanager.in";
+let qCur=null,Q=null,qDirty=false,qAllOn=false,qDelArm=0;
+const num=v=>Math.max(0,Math.round(+v||0));
+const qLine=it=>it.off?0:num(it.q)*num(it.r);
+const qCalc=d=>{const sub=d.items.reduce((a,it)=>a+qLine(it),0),disc=Math.min(num(d.disc),sub);return{sub,disc,tot:sub-disc}};
+const qDate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);return`${d} ${MON[m-1]} ${y}`};
+const isPhoto=()=>me&&me.cat==="photo";
+function qStartItems(){if(rc&&Array.isArray(rc.data.items)&&rc.data.items.length)return rc.data.items.map(x=>({n:x.n,q:x.q||1,r:x.r||0}));
+ return isPhoto()?QP.photo.map(x=>({n:x[lang],q:x[2],r:x[3]})):[]}
+function qList(){const L=[...quotes].sort((a,b)=>(b.data.no||0)-(a.data.no||0)),show=qAllOn?L:L.slice(0,4);
+ $("qList").innerHTML=show.map(r=>{const d=r.data,c=qCalc(d);return`<div class="qrow" data-qo="${r.id}"><b class="n">Q-${d.no||"?"}</b><div class="grow"><b>${esc(d.client||"—")}</b><div class="note" style="margin:0">${esc([d.ev,d.dates,qDate(d.at)].filter(Boolean).join(" · "))}</div></div><div style="text-align:right"><b>${rs(c.tot)}</b><br><span class="tag ${d.sent?"t1":"t2"}">${t(d.sent?"qSent":"qDraft")}</span></div></div>`}).join("")
+ +(L.length>4&&!qAllOn?`<button type="button" class="btn sm full" id="qAllB" style="margin-top:8px">${t("qAll")} (${L.length})</button>`:"")||`<p class="note">${t("qNone")}</p>`;
+ if($("dQ").open)qPaint()}
+$("qList").addEventListener("click",e=>{if(e.target.id==="qAllB"){qAllOn=true;qList();return}const r=e.target.closest("[data-qo]");if(r)qOpen(quotes.find(x=>x.id===r.dataset.qo))});
+function qOpen(r){qCur=r||null;qDirty=false;qDelArm=0;const d=r?JSON.parse(JSON.stringify(r.data)):{k:"q",client:"",cphone:"",ev:"",dates:"",place:"",items:qStartItems(),disc:0,adv:0,note:""};Q=d;
+ [["qClient","client"],["qPhone","cphone"],["qEv","ev"],["qDates","dates"],["qPlace","place"],["qNote","note"]].forEach(([i,k])=>$(i).value=d[k]||"");$("qDisc").value=d.disc||"";$("qAdv").value=d.adv||"";
+ $("qErr").textContent="";qPaint();$("dQ").showModal();if(!r)setTimeout(()=>$("qClient").focus(),50)}
+function qPaint(){$("dQT").textContent=qCur?`${t("qEditT")} Q-${Q.no||""}`:t("qNewT");$("qDates").placeholder=t("qDatesPh");$("qDel").hidden=!qCur;$("qBook").hidden=!qCur;$("qSample").hidden=!!rc||!isPhoto();qDraw()}
+function qDraw(){$("qItems").innerHTML=Q.items.map((it,i)=>`<div class="qi${it.off?" off":""}"><div class="q1"><input type="checkbox" class="tick" data-qon="${i}" ${it.off?"":"checked"} aria-label="✓"><input class="qn" data-qf="n" data-i="${i}" value="${esc(it.n)}" maxlength="60" placeholder="${esc(t("itemPh"))}"><button type="button" class="btn sm" data-qx="${i}" aria-label="${esc(t("del"))}">✕</button></div>
+<div class="calc"><input type="number" min="0" inputmode="numeric" data-qf="q" data-i="${i}" value="${it.q}" aria-label="${esc(t("qtyL"))}"><span>× ₹</span><input class="r" type="number" min="0" inputmode="numeric" data-qf="r" data-i="${i}" value="${it.r||""}" aria-label="₹"><span class="amt" id="qa${i}">= ${rs(num(it.q)*num(it.r))}</span></div></div>`).join("")||`<p class="empty">${t("qEmpty")}</p>`;
+ qPick();qSum()}
+function qPick(){const have=new Set(Q.items.map(x=>x.n.trim().toLowerCase())),seen=new Set(),out=[];
+ const src=[...(rc?rc.data.items||[]:[]).map(x=>[x.n,x.q,x.r]),...(isPhoto()?[...QP.photo,...QP.photoX].map(x=>[x[lang],x[2],x[3]]):[])];
+ src.forEach(x=>{const k=x[0].trim().toLowerCase();if(!have.has(k)&&!seen.has(k)){seen.add(k);out.push(x)}});
+ $("qPick").innerHTML=out.slice(0,14).map((x,i)=>`<button type="button" class="chip" data-qp="${i}">+ ${esc(x[0])}</button>`).join("");qPick.list=out}
+function qSum(){const c=qCalc(Q);$("qSum").innerHTML=`<span>${t("qSub")}</span><b>${rs(c.sub)}</b>${c.disc?`<span>${t("qDisc").replace(/ \(₹\)/,"")}</span><b>− ${rs(c.disc)}</b>`:""}<span class="big"><b>${t("qTot")}</b></span><b class="big">${rs(c.tot)}</b>${num(Q.adv)?`<span>${t("qAdv").replace(/ \(₹\)/,"")}</span><b>${rs(Q.adv)}</b>`:""}`}
+$("qItems").addEventListener("input",e=>{const el=e.target,i=+el.dataset.i,f=el.dataset.qf;if(!f||!Q.items[i])return;Q.items[i][f]=f==="n"?el.value:num(el.value);qDirty=true;if(f!=="n"){$("qa"+i).textContent="= "+rs(num(Q.items[i].q)*num(Q.items[i].r));qSum()}});
+$("qItems").addEventListener("change",e=>{const i=e.target.dataset.qon;if(i===undefined)return;Q.items[+i].off=!e.target.checked;if(!Q.items[+i].off)delete Q.items[+i].off;qDirty=true;qDraw()});
+$("qItems").addEventListener("click",e=>{const b=e.target.closest("[data-qx]");if(!b)return;Q.items.splice(+b.dataset.qx,1);qDirty=true;qDraw()});
+$("qPick").addEventListener("click",e=>{const b=e.target.closest("[data-qp]");if(!b)return;const x=qPick.list[+b.dataset.qp];Q.items.push({n:x[0],q:x[1]||1,r:x[2]||0});qDirty=true;qDraw()});
+$("qAdd").onclick=()=>{Q.items.push({n:"",q:1,r:0});qDirty=true;qDraw();const ins=$("qItems").querySelectorAll(".qn");ins[ins.length-1].focus()};
+[["qClient","client"],["qPhone","cphone"],["qEv","ev"],["qDates","dates"],["qPlace","place"],["qNote","note"]].forEach(([i,k])=>$(i).addEventListener("input",()=>{Q[k]=$(i).value;qDirty=true}));
+[["qDisc","disc"],["qAdv","adv"]].forEach(([i,k])=>$(i).addEventListener("input",()=>{Q[k]=num($(i).value);qDirty=true;qSum()}));
+$("fQ").addEventListener("submit",e=>e.preventDefault());
+// voice: one recogniser for mic buttons and the "speak an item" button
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function listen(btn,field,cb){if(!SRC){if(field)field.focus();toast(t(IOS?"iosTip":"noSpeech"));return}const r=new SRC();r.lang=lang?"en-IN":"hi-IN";r.interimResults=false;r.maxAlternatives=1;btn.classList.add("on");
+ r.onresult=e=>{const s=(e.results[0]&&e.results[0][0].transcript||"").trim();if(s)cb(s)};r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))toast(t("noMic"))};r.onend=()=>btn.classList.remove("on");try{r.start()}catch(e){btn.classList.remove("on")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mic]");if(!b)return;const f=$(b.dataset.mic);if(!f)return;listen(b,f,s=>{f.value=f.value.trim()?f.value.trim()+" "+s:s;f.dispatchEvent(new Event("input",{bubbles:true}))})});
+// "Drone 2 into 6000" / "ड्रोन 2 गुणा 6000" / "पेनड्राइव 1000 रुपये" -> name, qty, rate
+function parseItem(s){s=s.replace(/(\d),(?=\d)/g,"$1").replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c));const ns=[...s.matchAll(/\d+(?:\.\d+)?/g)];if(!ns.length)return{n:s,q:1,r:0};
+ const last=ns[ns.length-1];let r=+last[0],q=1,cut=last.index;if(/^\s*(हज़ार|हजार|thousand|k\b)/i.test(s.slice(last.index+last[0].length)))r*=1000;
+ const pre=s.slice(0,last.index).replace(/\s*(₹|rs\.?|रुपये|रुपए)\s*$/i,""),m=pre.match(/(\d+)\s*(x|×|\*|into|गुणा|गुना|बाय|by|multiply)\s*$/i);
+ if(m){q=+m[1];cut=m.index}else{const u=pre.match(/(\d+)\s*(घंटे|घंटा|hours?|hrs?|दिन|days?|शीट|sheets?|पीस|pcs|pieces|reels?|रील्स?)\s*$/i);if(u)q=+u[1];cut=pre.length}
+ return{n:s.slice(0,cut).replace(/\s*(₹|rs\.?|रुपये|रुपए|rupees?|-|–|=)\s*$/i,"").trim().slice(0,60)||t("itemPh"),q,r:Math.round(r)}}
+$("qSpeak").onclick=()=>{toast(t("qSpeakH"));listen($("qSpeak"),null,s=>{Q.items.push(parseItem(s));qDirty=true;qDraw()})};
+// text for WhatsApp: Hindi + English together, so the customer can read it either way
+function qText(d){const c=qCalc(d),L=[],line="━━━━━━━━━━━━━━",it=d.items.filter(x=>!x.off&&x.n.trim()&&qLine(x)>0);
+ L.push(`*${me.biz}*${me.city?" · "+me.city:""}`,`🧾 *कोटेशन / Quotation*  Q-${d.no||""} · ${qDate(d.at||today())}`,line);
+ if(d.client)L.push(`🙏 नमस्ते / Namaste *${d.client} जी*`);if(d.ev)L.push(`🎉 कार्यक्रम / Event: ${d.ev}`);if(d.dates)L.push(`📅 तारीख / Date: ${d.dates}`);if(d.place)L.push(`📍 जगह / Place: ${d.place}`);
+ L.push(line);it.forEach((x,i)=>L.push(num(x.q)>1?`${i+1}. ${x.n.trim()}\n     ${num(x.q)} × ${rs(x.r)} = *${rs(qLine(x))}*`:`${i+1}. ${x.n.trim()} — *${rs(qLine(x))}*`));L.push(line);
+ if(c.disc)L.push(`जोड़ / Subtotal: ${rs(c.sub)}`,`छूट / Discount: − ${rs(c.disc)}`);L.push(`💰 *कुल / Total: ${rs(c.tot)}*`);if(num(d.adv))L.push(`✅ बुकिंग एडवांस / Advance to book: ${rs(d.adv)}`);
+ if(d.note&&d.note.trim())L.push("",`📝 ${d.note.trim()}`);
+ L.push("",`— ${me.name}, ${me.biz}`,`📞 ${me.phone}`,"",`💍 शादी की पूरी तैयारी (मेहमान, निमंत्रण, बुकिंग) एक मुफ़्त ऐप में`,`Plan your whole wedding free: ${APP_URL}`);return L.join("\n")}
+function qData(){const d={k:"q",no:Q.no||0,client:$("qClient").value.trim().slice(0,80),cphone:$("qPhone").value.trim().slice(0,14),ev:$("qEv").value.trim().slice(0,40),dates:$("qDates").value.trim().slice(0,60),place:$("qPlace").value.trim().slice(0,80),
+ items:Q.items.filter(x=>x.n.trim()||num(x.r)).slice(0,30).map(x=>({n:x.n.trim().slice(0,60),q:num(x.q),r:num(x.r),...(x.off?{off:1}:{})})),disc:num($("qDisc").value),adv:num($("qAdv").value),note:$("qNote").value.trim().slice(0,300),at:Q.at||today(),sent:Q.sent||0};
+ if(!d.no)d.no=quotes.reduce((a,r)=>Math.max(a,r.data.no||0),0)+1;d.total=qCalc(d).tot;return d}
+async function qSave(quiet){const d=qData();if(JSON.stringify(d).length>5800){$("qErr").textContent=t("qBig");return null}
+ try{const r=await api("save",{id:qCur?qCur.id:undefined,data:d});Q.no=d.no;Q.at=d.at;if(qCur)qCur.data=d;else{qCur={id:r.ids[0],data:d};quotes.push(qCur)}qDirty=false;qList();if(!quiet)toast(t("saved"));return d}catch(e){$("qErr").textContent=errMsg(e);return null}}
+const qReady=()=>{const d=qData();if(!d.items.some(x=>!x.off&&qLine(x)>0)){$("qErr").textContent=t("qNoItem");return null}$("qErr").textContent="";return d};
+$("qSave").onclick=()=>qSave();
+$("qWa").onclick=()=>{const d=qReady();if(!d)return;const ph=d.cphone.replace(/\D/g,""),n=ph.length===10?"91"+ph:ph;
+ window.open(`https://wa.me/${n}?text=${encodeURIComponent(qText(d))}`,"_blank","noopener");Q.sent=1;qSave(true)};
+$("qRate").onclick=async()=>{const items=Q.items.filter(x=>x.n.trim()).slice(0,40).map(x=>({n:x.n.trim().slice(0,60),q:num(x.q)||1,r:num(x.r)}));if(!items.length)return($("qErr").textContent=t("qNoItem"));
+ try{const r=await api("save",{id:rc?rc.id:undefined,data:{k:"rc",items}});rc={id:rc?rc.id:r.ids[0],data:{k:"rc",items}};$("qSample").hidden=true;qPick();toast(t("qRateDone"))}catch(e){$("qErr").textContent=errMsg(e)}};
+$("qClose").onclick=async()=>{if(qDirty&&(Q.items.length||$("qClient").value.trim()))await qSave(true);$("dQ").close()};
+$("qDel").onclick=async()=>{if(!qCur)return;if(!qDelArm){qDelArm=1;$("qErr").textContent=t("sureDel");return}const r=qCur;try{await api("del",{id:r.id});quotes=quotes.filter(x=>x!==r);qDirty=false;$("dQ").close();qList();toast(t("deleted"))}catch(e){$("qErr").textContent=errMsg(e)}};
+$("qBook").onclick=async()=>{const d=await qSave(true);if(!d)return;$("dQ").close();openB(null);$("bClient").value=d.client;$("bCPhone").value=d.cphone;$("bEv").value=d.ev;$("bPlace").value=d.place;
+ $("bWork").value=d.items.filter(x=>!x.off&&qLine(x)>0).map(x=>x.n).join(", ").slice(0,120);$("bTotal").value=d.total||"";$("bNote").value=`Q-${d.no}${d.dates?" · "+d.dates:""}`;$("bDate").focus()};
+$("qNew").onclick=()=>qOpen(null);
+// picture of the quotation (canvas -> PNG), shared through the phone's share sheet so it can go to WhatsApp
+function qCanvas(d){const W=1080,P=64,c=document.createElement("canvas");c.width=W;c.height=4200;const x=c.getContext("2d"),F="Hind,'Noto Sans Devanagari','Plus Jakarta Sans',system-ui,sans-serif";
+ const font=(s,w=400)=>x.font=`${w} ${s}px ${F}`;const wrap=(s,mw)=>{const out=[];let cur="";String(s).split(/\s+/).forEach(w=>{const tr=cur?cur+" "+w:w;if(x.measureText(tr).width>mw&&cur){out.push(cur);cur=w}else cur=tr});if(cur)out.push(cur);return out};
+ x.fillStyle="#fffdf9";x.fillRect(0,0,W,c.height);const g=x.createLinearGradient(0,0,W,260);g.addColorStop(0,"#b0124a");g.addColorStop(.6,"#7c1d6f");g.addColorStop(1,"#3b1456");x.fillStyle=g;x.fillRect(0,0,W,250);
+ x.fillStyle="#fff";font(54,700);x.fillText(me.biz,P,96,W-2*P);font(30);x.globalAlpha=.9;x.fillText([me.name,me.city,"📞 "+me.phone].filter(Boolean).join("  ·  "),P,148,W-2*P);x.globalAlpha=1;
+ font(34,700);x.fillStyle="#f2b632";x.fillText("कोटेशन / QUOTATION",P,212);x.textAlign="right";x.fillStyle="#fff";font(30);x.fillText(`Q-${d.no} · ${qDate(d.at)}`,W-P,212);x.textAlign="left";
+ let y=310;x.fillStyle="#1d1724";const kv=(k,v)=>{if(!v)return;font(30,700);x.fillText(k,P,y);const kw=x.measureText(k).width+14;font(30);wrap(v,W-2*P-kw).forEach((l,i)=>{x.fillText(l,P+kw,y);y+=44});};
+ kv("प्रति / To:",d.client?d.client+" जी":"");kv("कार्यक्रम / Event:",d.ev);kv("तारीख / Date:",d.dates);kv("जगह / Place:",d.place);
+ y+=10;x.fillStyle="#f7eef3";x.fillRect(P-16,y,W-2*P+32,56);x.fillStyle="#7c1d6f";font(26,700);x.fillText("#",P,y+38);x.fillText("विवरण / Item",P+50,y+38);x.textAlign="right";x.fillText("संख्या × रेट / Qty × Rate",W-P-230,y+38);x.fillText("रकम / Amount",W-P,y+38);x.textAlign="left";y+=96;
+ const items=d.items.filter(i=>!i.off&&i.n.trim()&&qLine(i)>0);items.forEach((it,i)=>{x.fillStyle="#1d1724";font(32);const ls=wrap(it.n,500);x.fillText(String(i+1)+".",P,y);ls.forEach((l,j)=>x.fillText(l,P+50,y+j*42));
+  x.textAlign="right";x.fillStyle="#6e6577";font(28);x.fillText(num(it.q)>1?`${num(it.q)} × ${rs(it.r)}`:rs(it.r),W-P-230,y);x.fillStyle="#1d1724";font(32,700);x.fillText(rs(qLine(it)),W-P,y);x.textAlign="left";
+  y+=ls.length*42+16;x.fillStyle="#ebe5ee";x.fillRect(P,y-30,W-2*P,2);y+=24});
+ const cc=qCalc(d),tot=(k,v,big)=>{x.textAlign="right";x.fillStyle=big?"#b0124a":"#1d1724";font(big?44:30,big?800:600);x.fillText(k,W-P-260,y);x.fillText(v,W-P,y);x.textAlign="left";y+=big?64:46};
+ y+=10;if(cc.disc){tot("जोड़ / Subtotal",rs(cc.sub));tot("छूट / Discount","− "+rs(cc.disc));y+=18}x.fillStyle="#f7eef3";x.fillRect(W/2-40,y-50,W/2-P+56,74);tot("कुल / Total",rs(cc.tot),1);if(num(d.adv))tot("बुकिंग एडवांस / Advance",rs(d.adv));
+ if(d.note&&d.note.trim()){y+=16;x.fillStyle="#1d1724";font(28);wrap("📝 "+d.note.trim(),W-2*P).forEach(l=>{x.fillText(l,P,y);y+=40})}
+ y+=30;x.fillStyle="#6e6577";font(28);x.fillText("धन्यवाद 🙏 Thank you",P,y);y+=50;
+ x.fillStyle="#1d1724";x.fillRect(0,y,W,120);x.fillStyle="#fff";font(28,700);x.fillText("💍 शादी की पूरी तैयारी एक मुफ़्त ऐप में / Plan your wedding free",P,y+50,W-2*P);x.fillStyle="#f2b632";font(30,700);x.fillText("wedding.opdmanager.in",P,y+92);y+=120;
+ const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(c,0,0);return o}
+$("qImg").onclick=async()=>{const d=qReady();if(!d)return;const url=qCanvas(d).toDataURL("image/png"),bin=atob(url.split(",")[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+ const name=`Quotation-Q${d.no}-${(d.client||"").replace(/[^\p{L}\p{N}]+/gu,"-").slice(0,30)}.png`,file=new File([u8],name,{type:"image/png"});Q.sent=1;
+ const cap=`🧾 ${me.biz} · कोटेशन / Quotation Q-${d.no}\n💰 कुल / Total: ${rs(d.total)}\n\nPlan your whole wedding free: ${APP_URL}`;
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:cap});qSave(true);return}catch(e){if(e.name==="AbortError")return}}
+ const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast(t("qImgSaved"));qSave(true)};
+
 // profile
 $("menuBtn").onclick=()=>{$("pName").value=me.name;$("pBiz").value=me.biz;$("pCat").value=me.cat||"other";$("pCity").value=me.city||"";$("pOld").value=$("pNew").value="";$("pErr").textContent="";$("dM").showModal()};
 $("pSave").onclick=async()=>{try{const d=await api("profile",{name:$("pName").value,biz:$("pBiz").value,cat:$("pCat").value,city:$("pCity").value});me=d.me;localStorage.vn_me=JSON.stringify(me);$("dM").close();show();toast(t("saved"))}catch(e){$("pErr").textContent=errMsg(e)}};
