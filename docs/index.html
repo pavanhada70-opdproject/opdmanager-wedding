@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ftlccyinrqrtweslmnai.supabase.co; connect-src 'self' https://ftlccyinrqrtweslmnai.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
@@ -208,6 +208,7 @@ html.hc body{font-weight:500}html.hc .note,html.hc small{color:var(--ink)}html.h
 .ctsel{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.ctsel select,.ctsel input{min-height:42px;padding:6px 10px;font-size:15px}
 </style>
 </head>
+<style>html.locked body>*:not(#login):not(script){display:none!important}html.locked #login{display:grid!important}</style>
 <body>
 <header class="top">
   <h1 data-t="app">शादी प्रबंधक</h1>
@@ -712,7 +713,7 @@ const cache=()=>{try{localStorage.setItem("wm-real-1",JSON.stringify({S,last,rev
 const setSync=ok=>{online=ok;$("sync").style.background=ok?"#3ccf6e":"#f5a400";$("sync").title=ok?"":t("offline")};
 const API_URL="https://ftlccyinrqrtweslmnai.supabase.co/functions/v1/wm";
 async function api(a,body,qs){let r;if(a==="logout"){try{localStorage.removeItem("wm_tok")}catch(e){}}const h={"Content-Type":"application/json"};const tk=localStorage.getItem("wm_tok");if(tk)h["x-wm-token"]=tk;try{r=await fetch(API_URL+"?action="+a+(qs||""),{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined})}catch(e){setSync(false);return null}
-if(r.status===401&&a!=="login"){try{localStorage.removeItem("wm_tok")}catch(e){}showLogin(1);return null}let j=null;try{j=await r.json()}catch(e){}if(!r.ok){if(a!=="login")setSync(false);return a==="login"?{err:r.status}:null}setSync(true);return j}
+if(r.status===401&&a!=="login"){if(tk)return endSession();showLogin(1);return null}let j=null;try{j=await r.json()}catch(e){}if(!r.ok){if(a!=="login")setSync(false);return a==="login"?{err:r.status}:null}setSync(true);return j}
 async function push(){if(pushing){again=true;return}pushing=true;const now=snap(),keys=[];for(const k in now)if(last[k]!==now[k])keys.push(k);for(const k in last)if(!(k in now))keys.push(k);
 if(keys.length){const rows=keys.map(k=>{const i=k.indexOf("|");return{c:k.slice(0,i),id:k.slice(i+1),data:k in now?now[k]:null,del:k in now?0:1}});
 const res=await api("push",{rows,who:memName(S.me)});if(res){keys.forEach(k=>{if(k in now)last[k]=now[k];else delete last[k]});cache()}}
@@ -1128,12 +1129,13 @@ $("lupBox").hidden=ltab!=="up";$("lpassL").textContent=t(ltab==="up"?"lpUp":"lpI
 $("lgo").textContent=t(lstep===2?"goJoin":ltab==="up"?"goUp":"goIn");
 $("lrel").innerHTML=RELS.map(r=>`<option value="${esc(r[0])}">${esc(r[L()])}</option>`).join("");
 $("ljoinList").innerHTML=S.family.filter(m=>m.id!=S.head&&m.rel!=="self").map(m=>`<button type="button" class="chip" data-jp="${m.id}" aria-pressed="${String(joinPick)===String(m.id)}">${esc(m.name)}${m.rel&&m.rel!=="self"?" · "+esc(m.rel):""}</button>`).join("")||"—"}
-function showLogin(step){lstep=step;$("login").style.display="grid";$("lstep1").hidden=step!==1;$("lstep2").hidden=step!==2;$("lerr").textContent="";lPaint();(step===1?($("lcode").value?$("lpass"):$("lcode")):$("lname")).focus()}
+function endSession(){try{["wm_tok","wm_ses","wm-real-1"].forEach(k=>localStorage.removeItem(k))}catch(e){}document.documentElement.classList.add("locked");location.replace(location.pathname+location.hash);return null}
+function showLogin(step){document.documentElement.classList.add("locked");lstep=step;$("login").style.display="grid";$("lstep1").hidden=step!==1;$("lstep2").hidden=step!==2;$("lerr").textContent="";lPaint();(step===1?($("lcode").value?$("lpass"):$("lcode")):$("lname")).focus()}
 $("lform").addEventListener("click",e=>{const b=e.target.closest("[data-lt],[data-jp]");if(!b)return;if(b.dataset.lt){ltab=b.dataset.lt;$("lerr").textContent="";lPaint()}else{joinPick=String(joinPick)===b.dataset.jp?null:b.dataset.jp;lPaint()}});
 $("llhi").onclick=()=>{S.lang=0;cache();render();lPaint()};$("llen").onclick=()=>{S.lang=1;cache();render();lPaint()};
 async function call(a,body){const h={"Content-Type":"application/json"},tk=localStorage.getItem("wm_tok");if(tk)h["x-wm-token"]=tk;try{const r=await fetch(API_URL+"?action="+a,{method:"POST",headers:h,body:JSON.stringify(body||{})});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}catch(e){return{ok:false,status:0,j:{error:"net"}}}}
 const lErr=j=>j.error==="locked"?t("e_locked")+" "+j.minutes:j.error==="wrong"?t("e_wrong")+(j.left?` (${j.left} ${t("left")})`:""):j.error==="sameAsHead"||j.error==="sameAsFam"?t("e_same"):T["e_"+j.error]?t("e_"+j.error):t("offline");
-function afterPull(){if(!ses)return showLogin(1);if(ses.mid&&ses.mid!=="0"){S.me=+ses.mid||ses.mid;cache()}if(ses.role==="m"&&(!ses.mid||ses.mid==="0"))showLogin(2);else $("login").style.display="none";render();window.obCheck&&obCheck()}
+function afterPull(){if(!ses)return showLogin(1);if(ses.mid&&ses.mid!=="0"){S.me=+ses.mid||ses.mid;cache()}if(ses.role==="m"&&(!ses.mid||ses.mid==="0"))showLogin(2);else{$("login").style.display="none";document.documentElement.classList.remove("locked")}render();window.obCheck&&obCheck()}
 async function enter(j){localStorage.setItem("wm_tok",j.token);const cw=C&&C.wid;setSes(j);
  if((cw&&cw!==j.wid)||(!cw&&C&&j.code!=="hada")){try{localStorage.removeItem("wm-real-1")}catch(e){}location.replace(location.pathname);return}
  const ok=await pull(true);if(ok)afterPull()}
@@ -1237,9 +1239,9 @@ function maybeNudge(){if(window.__obOpen&&__obOpen()||!ses||$("login").style.dis
 const nudgeDone=()=>{$("nudge").hidden=true;localStorage.setItem("wm_nudge",Date.now());localStorage.setItem("wm_nudgeN",(+localStorage.getItem("wm_nudgeN")||0)+1)};
 $("nudgeGo").onclick=()=>{const k=$("nudge").dataset.kind;nudgeDone();if(k==="inv")openInv();else shareText(t("recMsg"))};$("nudgeX").onclick=nudgeDone;
 setTimeout(maybeNudge,20000);setInterval(maybeNudge,120000);
-render();
-if(!localStorage.getItem("wm_tok")||!ses)showLogin(1);else pull(true).then(ok=>{if(ok)afterPull()});
-setInterval(()=>{if(!document.hidden){push();pull()}},12000);
+// Boot after the whole script has run, so every helper (e.g. the invite card's cdOn) exists before the first render.
+setTimeout(()=>{if(!localStorage.getItem("wm_tok")||!ses){showLogin(1);render()}else{document.documentElement.classList.remove("locked");render();pull(true).then(ok=>{if(ok)afterPull()})}},0);
+setInterval(()=>{if(!document.hidden&&localStorage.getItem("wm_tok")){push();pull()}},12000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
 
 /* Home page highlight: family name or countdown; asked once, change in More → Head */
