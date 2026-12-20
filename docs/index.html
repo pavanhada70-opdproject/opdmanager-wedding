@@ -1741,7 +1741,8 @@ const CDT={tile:["निमंत्रण वेबसाइट","Invitation we
  msgH:["व्हाट्सऐप निमंत्रण में हर मेहमान का अपना लिंक अपने-आप जुड़ जाता है (संदेश में {link} लिखकर जगह चुन सकते हैं)।","Each guest's own link is added to the WhatsApp invite automatically (write {link} in the message to choose where)."],
  member:["परिवार के मुखिया यह पेज बदल सकते हैं। आप इसे देख और भेज सकते हैं।","The head of the family edits this page. You can view and share it."],
  notOn:["मुखिया ने अभी वेबसाइट चालू नहीं की है।","The head has not turned the website on yet."],
- rsvpS:["🌐 जवाब","🌐 RSVP"],up:["अपलोड हो रहा है…","Uploading…"],max:["6 फ़ोटो से ज़्यादा नहीं","No more than 6 photos"]};
+ rsvpS:["🌐 जवाब","🌐 RSVP"],create:["✅ वेबसाइट बनाएं और लिंक पाएं","✅ Create website & get link"],ready:["✅ आपकी निमंत्रण वेबसाइट तैयार है! देखें या व्हाट्सऐप पर भेजें:","✅ Your invitation website is ready! Preview it or send it on WhatsApp:"],
+ steps:["1) नीचे दूल्हा-दुल्हन, माता-पिता और कार्यक्रम का पता भरें।\n2) सबसे नीचे \"✅ वेबसाइट बनाएं\" दबाएं।\n3) अब मेहमान सूची से व्हाट्सऐप भेजें, हर मेहमान को उनका अपना लिंक अपने-आप जाएगा।","1) Fill in the couple, parents and function addresses below.\n2) Press \"✅ Create website\" at the bottom.\n3) Now send WhatsApp invites from the guest list. Each guest gets their own link automatically."],off2:["वेबसाइट बंद करें","Turn the website off"],made:["वेबसाइट बन गई 🎉","Website created 🎉"],up:["अपलोड हो रहा है…","Uploading…"],max:["6 फ़ोटो से ज़्यादा नहीं","No more than 6 photos"]};
 const ct=k=>CDT[k][L()];
 const cdNote=["श्री गणेश जी और बड़ों के आशीर्वाद से, हम आपको इस शुभ अवसर पर सपरिवार सादर आमंत्रित करते हैं। आपकी उपस्थिति और आशीर्वाद से हमारा उत्सव पूरा होगा।","With the blessings of Lord Ganesha and our elders, we joyfully invite you and your family to celebrate with us. Your presence and blessings will make our celebration complete."];
 const cdOn=()=>!!(S.card&&S.card.on&&ses&&ses.code);
@@ -1762,8 +1763,7 @@ function openCard(){const h=isHead(),c=S.card||{},w=S.wd||{},x=c.evx||{};
  const top=`<div class="row"><h2 style="font-size:22px;flex:1">${ct("title")}</h2><button class="tag" value="close" aria-label="close">✕</button></div><p class="note">${ct("help")}</p>`;
  const acts=`<div class="row" style="margin:10px 0;flex-wrap:wrap"><button type="button" class="btn alt" id="cdView">${ct("view")}</button><button type="button" class="btn wa" id="cdShare">${ct("share")}</button><button type="button" class="btn alt" id="cdCopy">${ct("copy")}</button></div>`;
  if(!h){$("cdF").innerHTML=top+`<p class="note">${cdOn()?ct("member"):ct("notOn")}</p>`+(cdOn()?acts:"");$("cdDlg").showModal();return}
- $("cdF").innerHTML=top+`<label class="task" style="display:flex;gap:10px;align-items:center;font-weight:700;margin:10px 0"><input type="checkbox" id="cdOn" ${c.on?"checked":""} style="width:24px;height:24px"> <span id="cdOnL">${c.on?ct("on"):ct("off")}</span></label>`
-  +`<div id="cdActs" ${c.on?"":"hidden"}>${acts}<p class="note">${ct("msgH")}</p></div>`
+ $("cdF").innerHTML=top+`<input type="checkbox" id="cdOn" ${c.on?"checked":""} hidden><div id="cdStat" style="margin:10px 0"></div>`
   +`<div class="pfsec">`+`<div class="row"><div class="grow">${cdField("cdG",ct("groom"),c.groom||w.groom)}</div><div class="grow">${cdField("cdB",ct("bride"),c.bride||w.bride)}</div></div>`
   +cdField("cdGP",ct("gp"),c.gp,0,L()?"Shri … & Smt …":"श्री … एवं श्रीमती …")+cdField("cdBP",ct("bp"),c.bp,0,L()?"Shri … & Smt …":"श्री … एवं श्रीमती …")
   +cdField("cdNote",ct("note"),typeof c.note==="string"?c.note:"",1,cdNote[L()])+`<small class="note">${ct("noteH")}</small></div>`
@@ -1773,8 +1773,11 @@ function openCard(){const h=isHead(),c=S.card||{},w=S.wd||{},x=c.evx||{};
   +`<label class="task" style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="cdRsvp" ${c.rsvp===0?"":"checked"} style="width:22px;height:22px"> ${ct("rsvp")}</label>`
   +`<label class="task" style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="cdCall" ${c.call?"checked":""} style="width:22px;height:22px"> ${ct("call")}${w.cphone?" ("+esc(w.cphone)+")":""}</label></div>`
   +`<div class="pfsec"><h3>${ct("ph")}</h3><div id="cdPh" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0"></div><label class="btn alt" style="cursor:pointer;width:100%"><span id="cdPhL">${ct("addPh")}</span><input type="file" id="cdFile" accept="image/*" hidden></label></div>`
-  +`<p class="row" style="margin-top:14px;position:sticky;bottom:0;background:var(--card);padding:8px 0"><button type="button" class="btn grow" id="cdSave">${ct("save")}</button></p>`;
- $("cdDlg").showModal();drawCdPh();try{micAll($("cdF"))}catch(e){}}
+  +`<p class="row" style="margin-top:14px;position:sticky;bottom:0;background:var(--card);padding:8px 0"><button type="button" class="btn grow" id="cdSave"></button></p>`;
+ cdAct=acts;drawCdStat();$("cdDlg").showModal();drawCdPh();try{micAll($("cdF"))}catch(e){}}
+let cdAct="";
+function drawCdStat(){const on=$("cdOn").checked;$("cdSave").textContent=on?ct("save"):ct("create");
+ $("cdStat").innerHTML=on?`<div style="padding:12px;border-radius:14px;background:#e8f6ee;border:1px solid #9fd8b6"><b>${ct("ready")}</b><p class="note" style="word-break:break-all;margin:6px 0">${esc(cardUrl(null))}</p>${cdAct}<p class="note">${ct("msgH")}</p><button type="button" class="hb" id="cdOff" style="margin-top:4px">${ct("off2")}</button></div>`:`<div style="padding:12px;border-radius:14px;background:var(--soft)"><p class="note" style="white-space:pre-line;margin:0;font-size:17px">${ct("steps")}</p></div>`}
 function drawCdPh(){const P=(S.card&&S.card.ph)||[],need=P.filter(p=>!cdUrls[p]);
  $("cdPh").innerHTML=P.map((p,i)=>`<div style="position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)">${cdUrls[p]?`<img src="${esc(cdUrls[p])}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<span style="display:grid;place-items:center;height:100%">⏳</span>`}<button type="button" class="tag" data-cdphdel="${i}" style="position:absolute;top:4px;right:4px;min-height:28px;padding:0 8px">✕</button></div>`).join("");
  if(need.length)call("photourl",{paths:need}).then(r=>{if(r.ok){Object.assign(cdUrls,r.j.urls||{});if(Object.keys(r.j.urls||{}).length)drawCdPh()}})}
@@ -1783,10 +1786,10 @@ function cdRead(){const c=Object.assign({},S.card||{}),v=id=>($(id)?$(id).value.
  const x={};GFN.forEach(f=>{const e={addr:v("cdA_"+f.k),map:v("cdM_"+f.k),note:v("cdN_"+f.k)};if(e.map&&!/^https:\/\//.test(e.map))e.map="";if(e.addr||e.map||e.note)x[f.k]=e});
  Object.keys(c.evx||{}).forEach(k=>{if(!GFN.some(f=>f.k===k))x[k]=c.evx[k]});c.evx=x;c.ph=(S.card&&S.card.ph)||[];return c}
 function cdStore(){if(!isHead()||!$("cdOn"))return;S.card=cdRead();const w=S.wd||(S.wd={});if(S.card.groom&&!w.groom)w.groom=S.card.groom;if(S.card.bride&&!w.bride)w.bride=S.card.bride;save()}
-$("cdF").addEventListener("change",e=>{if(e.target.id==="cdOn"){$("cdOnL").textContent=e.target.checked?ct("on"):ct("off");$("cdActs").hidden=!e.target.checked;cdStore()}});
 $("cdF").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.cdphdel!==undefined){e.preventDefault();cdStore();const P=S.card.ph||[],i=+b.dataset.cdphdel,p=P[i];if(!p)return;S.card.ph=P.filter((_,j)=>j!==i);save();drawCdPh();call("photodel",{path:p});return}
- if(b.id==="cdSave"){cdStore();render();toast(t("saved"));$("cdDlg").close();return}
+ if(b.id==="cdSave"){const was=$("cdOn").checked;$("cdOn").checked=true;cdStore();render();if(was){toast(t("saved"));$("cdDlg").close()}else{drawCdStat();toast(ct("made"));$("cdStat").scrollIntoView({block:"start",behavior:"smooth"})}return}
+ if(b.id==="cdOff"){$("cdOn").checked=false;cdStore();render();drawCdStat();return}
  const u=cardUrl(null);
  if(b.id==="cdView"){cdStore();window.open(u+"&l="+(L()?"en":"hi"),"_blank","noopener")}
  else if(b.id==="cdShare"){cdStore();const c=pubCard();shareText(`💌 ${L()?"Wedding invitation":"शुभ विवाह निमंत्रण"}${c.groom&&c.bride?"\n"+c.groom+" ❤ "+c.bride:""}\n${u}`)}
