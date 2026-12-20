@@ -1300,7 +1300,7 @@ function go(){const q=$("askIn").value;const m=match(q);if(m){run(m.a,m.rest);re
  $("askMsg").textContent=q.trim()?(L()?"Didn't catch that. Pick one:":"समझ नहीं आया। इनमें से चुनें:"):(L()?"Pick one:":"इनमें से चुनें:");chips(base())}
 function hear(){if(cur.r){cur.stop();return}$("askMsg").textContent=L()?"Listening…":"सुन रहा हूँ…";
  recog($("askMic"),$("askIn"),txt=>{$("askIn").value=txt;go()})}
-$("askBtn").onclick=()=>{texts();$("askIn").value="";$("askMsg").textContent="";chips(base());$("askDlg").showModal();hear()};
+$("askBtn").onclick=()=>{texts();$("askIn").value="";$("askMsg").textContent="";chips(base());$("askDlg").showModal()};
 $("askMic").onclick=hear;$("askX").onclick=()=>{cur.stop();$("askDlg").close()};
 $("askForm").onsubmit=e=>{e.preventDefault();go()};
 $("askChips").onclick=e=>{const b=e.target.closest("[data-ask]");if(!b)return;const a=A.find(x=>x.k===b.dataset.ask);if(a)run(a,"")};
