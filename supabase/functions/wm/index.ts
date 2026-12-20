@@ -204,6 +204,56 @@ Deno.serve(async (req) => {
     }
     if (action === "logout") return out({ ok: 1 });
 
+    // Public invitation website (/i/?w=<code>&g=<guest key>): no login. Only the card the head published is returned.
+    if (action === "card" || action === "rsvp") {
+      const src = action === "card" ? url.searchParams : new URLSearchParams();
+      const code = codeOf(src.get("w") ?? body.w), gk = String(src.get("g") ?? body.g ?? "").replace(/[^a-z0-9]/g, "").slice(0, 16);
+      if (action === "rsvp" && await tooMany(req, "ip_rsvp", 30, 60)) return out({ error: "locked", minutes: 60 }, 429);
+      const { data: w } = await db.from("wm_weddings").select("id, code, lock_until").eq("code", code).maybeSingle();
+      if (!w || (w.lock_until && new Date(w.lock_until).getFullYear() > 2900)) return out({ error: "nocard" }, 404);
+      const { data: cr } = await db.from("wm_items").select("data").eq("wid", w.id).eq("coll", "settings").eq("id", "card").eq("del", 0).maybeSingle();
+      let card: Record<string, unknown> | null = null;
+      try { card = cr?.data ? JSON.parse(cr.data) : null; } catch { card = null; }
+      if (!card || !card.on) return out({ error: "nocard" }, 404);
+      const { data: gr } = await db.from("wm_items").select("id, data").eq("wid", w.id).eq("coll", "guests").eq("del", 0);
+      const guests = (gr ?? []).map((r) => { try { return JSON.parse(r.data); } catch { return null; } }).filter(Boolean) as Record<string, unknown>[];
+      const byKey = gk.length >= 6 ? guests.find((g) => g.ik === gk) : undefined;
+      if (action === "card") {
+        const ph = (Array.isArray(card.ph) ? card.ph : []).filter((p: unknown) => typeof p === "string" && p.startsWith(w.id + "/") && !p.includes("..")).slice(0, 8);
+        let photos: string[] = [];
+        if (ph.length) {
+          await ensureBucket();
+          const { data } = await db.storage.from(BUCKET).createSignedUrls(ph, 86400);
+          photos = (data ?? []).map((d) => d.signedUrl).filter(Boolean) as string[];
+        }
+        const g = byKey ? { name: byKey.name, n: byKey.n, fn: byKey.fn, rsvp: byKey.rsvp ?? null } : null;
+        return out({ ok: 1, card: { ...card, ph: undefined }, photos, guest: g });
+      }
+      if (req.method !== "POST") return out({ error: "post" }, 405);
+      // RSVP: update the invited guest (personal link, else same mobile number), or add them to the guest list.
+      const name = str(body.name), phone = str(body.phone, 20).replace(/[^\d+]/g, ""), yes = !!body.yes;
+      const n = Math.max(1, Math.min(50, Math.round(Number(body.n) || 1)));
+      const evKeys = new Set((Array.isArray(card.ev) ? card.ev : []).map((e: { k?: unknown }) => String(e?.k ?? "")));
+      const fns = (Array.isArray(body.fns) ? body.fns : []).map(String).filter((k: string) => evKeys.has(k)).slice(0, 20);
+      const arr = /^\d{4}-\d{2}-\d{2}$/.test(String(body.arr ?? "")) ? String(body.arr) : "";
+      const note = str(body.note, 400), place = str(body.place, 60);
+      if (!byKey && !name) return out({ error: "name" }, 400);
+      const ten = phone.replace(/\D/g, "").slice(-10);
+      const g = byKey ?? (ten.length === 10 ? guests.find((x) => String(x.phone ?? "").replace(/\D/g, "").slice(-10) === ten) : undefined);
+      const rsvp = { yes: yes ? 1 : 0, n, at: new Date().toISOString(), note, web: 1, ...(name && g && name !== g.name ? { as: name } : {}) };
+      let row: Record<string, unknown>;
+      if (g) {
+        row = { ...g, rsvp, n: yes ? n : g.n, st: yes ? 3 : g.st, fn: yes && fns.length ? fns : g.fn, arr: yes && arr ? arr : g.arr, phone: g.phone || phone };
+      } else {
+        const id = Date.now();
+        row = { id, name, place, n, phone, side: 0, fn: fns.length ? fns : [...evKeys], st: yes ? 3 : 0, room: 0, pick: 0, arr, arrT: "", by: 0, grp: [], rsvp };
+      }
+      const { error } = await db.rpc("wm_push", { rows: [{ c: "guests", id: String(row.id), data: JSON.stringify(row), del: 0 }], who: "RSVP · " + (name || String(row.name)).slice(0, 60), w: w.id });
+      if (error) throw error;
+      await hit(req, "ip_rsvp");
+      return out({ ok: 1 });
+    }
+
     const s = await session(req.headers.get("x-wm-token"));
     if (!s) return out({ error: "login required" }, 401);
 
