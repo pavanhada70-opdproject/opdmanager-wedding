@@ -93,6 +93,22 @@ async function tooMany(req: Request, kind: string, max: number, minutes: number)
   return (count ?? 0) >= max;
 }
 async function hit(req: Request, kind: string) { await db.from("wm_audit").insert({ who: "ip", action: kind, target: await ipKey(req) }); }
+// Login history per wedding (shown to the head): action wm_login / wm_fail / wm_join, target = wedding id.
+function devOf(req: Request) {
+  const ua = req.headers.get("user-agent") ?? "";
+  const os = /iPhone|iPad/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "?";
+  const br = /SamsungBrowser/.test(ua) ? "Samsung" : /Edg\//.test(ua) ? "Edge" : /CriOS|Chrome/.test(ua) ? "Chrome" : /Firefox|FxiOS/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "";
+  return (os + (br ? " · " + br : "")).slice(0, 40);
+}
+function ipShort(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") ?? req.headers.get("cf-connecting-ip") ?? "").split(",")[0].trim();
+  const p = ip.split(".");
+  return p.length === 4 ? `${p[0]}.${p[1]}.x.x` : ip.split(":").slice(0, 3).join(":") + (ip.includes(":") ? ":…" : "");
+}
+async function logIn(req: Request, wid: string, action: string, detail: Record<string, unknown>) {
+  const cc = (req.headers.get("cf-ipcountry") ?? "").slice(0, 2);
+  await db.from("wm_audit").insert({ who: "wm", action, target: wid, detail: { ...detail, dev: devOf(req), ip: ipShort(req), cc } });
+}
 const codeOf = (v: unknown) => String(v ?? "").trim().toLowerCase().replace(/\s+/g, "-");
 
 async function headOf(wid: string) {
@@ -193,10 +209,12 @@ Deno.serve(async (req) => {
         const fails = w.fails + 1, lock = fails >= MAX_FAILS ? new Date(Date.now() + LOCK_MIN * 60000).toISOString() : null;
         await db.from("wm_weddings").update({ fails: lock ? 0 : fails, lock_until: lock }).eq("id", w.id);
         await hit(req, "ip_fail_wm");
+        await logIn(req, w.id, "wm_fail", { locked: lock ? 1 : 0 });
         await pause();
         return out(lock ? { error: "locked", minutes: LOCK_MIN } : { error: "wrong", left: MAX_FAILS - fails }, 401);
       }
       if (w.fails) await db.from("wm_weddings").update({ fails: 0, lock_until: null }).eq("id", w.id);
+      await logIn(req, w.id, "wm_login", { role });
       const mid = role === "a" ? await headOf(w.id) : "0";
       const s: Ses = { w, role, mid: mid || "0" };
       const fam = role === "m" ? (await familyOf(w.id)).map((m) => ({ id: m.id, name: m.name, rel: m.rel ?? "" })) : undefined;
@@ -271,6 +289,8 @@ Deno.serve(async (req) => {
         if (error) throw error;
         mid = String(id);
       }
+      const who = fam.find((m) => String(m.id) === mid)?.name ?? str(body.name);
+      await logIn(req, s.w.id, "wm_join", { name: String(who ?? "").slice(0, 60) });
       const n: Ses = { ...s, mid };
       return out({ ok: 1, token: await token(s.w, s.role, mid), ...info(n) });
     }
@@ -380,6 +400,18 @@ Read Devanagari digits correctly. Keep item names in the script written. Do not 
       const av = w.av + 1;
       await db.from("wm_weddings").update({ admin_hash: await hashPw(p), av }).eq("id", s.w.id);
       return out({ ok: 1, token: await token({ ...w, av }, "a", s.mid) });
+    }
+    if (action === "logins") {
+      const { data } = await db.from("wm_audit").select("at, action, detail").in("action", ["wm_login", "wm_fail", "wm_join", "wm_kick"]).eq("target", s.w.id).order("at", { ascending: false }).limit(60);
+      return out({ ok: 1, rows: data ?? [] });
+    }
+    if (action === "kickall") {
+      // Log out every other phone: bumps both versions, so all old head and family tokens stop working.
+      const { data: w } = await db.from("wm_weddings").select("*").eq("id", s.w.id).single();
+      const av = w.av + 1, fv = w.fv + 1;
+      await db.from("wm_weddings").update({ av, fv }).eq("id", s.w.id);
+      await logIn(req, s.w.id, "wm_kick", {});
+      return out({ ok: 1, token: await token({ ...w, av, fv }, "a", s.mid) });
     }
     if (action === "rename") {
       const name = str(body.name);
