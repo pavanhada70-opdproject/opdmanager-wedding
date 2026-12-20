@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ftlccyinrqrtweslmnai.supabase.co; connect-src 'self' https://ftlccyinrqrtweslmnai.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ftlccyinrqrtweslmnai.supabase.co; connect-src 'self' https://ftlccyinrqrtweslmnai.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,6 +12,11 @@
 <meta property="og:title" content="💌 शुभ विवाह निमंत्रण · Wedding invitation">
 <meta property="og:description" content="आप सपरिवार सादर आमंत्रित हैं · You and your family are warmly invited">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://wedding.opdmanager.in/i/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="शुभ विवाह · opdmanager">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF6EF">
 <link rel="icon" href="/icons/w192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +25,15 @@
 :root{--bg:#FAF6EF;--card:#fffdf9;--ink:#2b1a1f;--mute:#7a6568;--line:#eadcc6;--m:#6b1631;--m2:#8e2343;--gold:#b08431;--gold2:#e7c77f;--soft:#f5ecdd;--ok:#1d7a4a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg) radial-gradient(#e9dcc3 1px,transparent 1px) 0 0/22px 22px;color:var(--ink);font:17px/1.6 "Cormorant Garamond","Tiro Devanagari Hindi",Hind,Georgia,serif;-webkit-font-smoothing:antialiased}
+:root{--dot:#e9dcc3}
+body[data-th=marigold]{--bg:#FFF8E8;--card:#fffdf6;--ink:#3a2306;--mute:#86663c;--line:#f2d89a;--m:#b54708;--m2:#d9620f;--gold:#d99a00;--gold2:#ffd36b;--soft:#fdecc4;--dot:#f6dc9a}
+body[data-th=pink]{--bg:#FFF5F7;--card:#fffafb;--ink:#3b1a2a;--mute:#8a6274;--line:#f3cfdc;--m:#b0306a;--m2:#c94d84;--gold:#c99a4b;--gold2:#f2cf8a;--soft:#fbe3ec;--dot:#f6d4e1}
+body[data-th=raj]{--bg:#FBF3E4;--card:#fffaf0;--ink:#2a1a12;--mute:#7c5e46;--line:#e7c999;--m:#1f3a7a;--m2:#2c4d9a;--gold:#d97706;--gold2:#fbbf54;--soft:#f6e4c4;--dot:#ecd0a0}
+body[data-th=white]{--bg:#FFFFFF;--card:#ffffff;--ink:#1f1f1f;--mute:#6b6b6b;--line:#e6e2da;--m:#2b2b2b;--m2:#444;--gold:#a8874a;--gold2:#e2cf9f;--soft:#f5f2ec;--dot:#eeeae2}
+body[data-th=raj]{background-image:repeating-linear-gradient(45deg,#d9770614 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,#1f3a7a12 0 2px,transparent 2px 22px)}body[data-th=raj] #gate{background-image:repeating-linear-gradient(45deg,#d9770614 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,#1f3a7a12 0 2px,transparent 2px 22px)}
+body[data-th=raj] .hero:before{content:"";display:block;width:100%;height:26px;margin-bottom:10px;background:conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%,var(--m) 0 75%,transparent 0) 0 0/26px 26px repeat-x;clip-path:polygon(0 50%,100% 50%,100% 100%,0 100%)}
+body[data-th=marigold] .hero:before,body[data-th=pink] .hero:before{content:"";display:block;width:100%;height:28px;margin-bottom:10px;background:radial-gradient(circle,var(--gold2) 7px,var(--m2) 8px 10px,transparent 11px) 0 0/26px 28px repeat-x}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1px,transparent 1px) 0 0/22px 22px;color:var(--ink);font:17px/1.6 "Cormorant Garamond","Tiro Devanagari Hindi",Hind,Georgia,serif;-webkit-font-smoothing:antialiased}
 .hi{font-family:"Tiro Devanagari Hindi",Hind,serif}
 button,input,select,textarea{font:inherit}
 .wrap{max-width:680px;margin:0 auto;padding:0 18px 40px}
@@ -29,7 +42,7 @@ button,input,select,textarea{font:inherit}
 .lang button[aria-pressed=true]{background:var(--m);color:#fff}
 .shl{color:var(--gold);font-family:"Tiro Devanagari Hindi",serif;letter-spacing:.04em;font-size:17px;text-align:center}
 /* envelope gate */
-#gate{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:var(--bg) radial-gradient(#e9dcc3 1px,transparent 1px) 0 0/22px 22px;transition:opacity .8s,visibility .8s;padding:20px}
+#gate{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:var(--bg) radial-gradient(var(--dot) 1px,transparent 1px) 0 0/22px 22px;transition:opacity .8s,visibility .8s;padding:20px}
 #gate.go{opacity:0;visibility:hidden}
 .env{position:relative;width:min(330px,86vw);aspect-ratio:1.45;margin:18px auto 30px;border-radius:14px;background:linear-gradient(#fbf3e6,#f3e6d0);box-shadow:0 18px 40px #6b16311f;border:1px solid #e7d3b0;overflow:hidden}
 .env:before{content:"";position:absolute;inset:0 0 auto 0;height:62%;background:linear-gradient(160deg,#efdfc2,#e6d2ae);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
@@ -75,6 +88,8 @@ h2{font-weight:600;font-size:34px;color:var(--m);margin:6px 0 16px;line-height:1
 .gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 0 0 1px var(--gold2),0 10px 24px #6b163118}
 .gal img:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:4/3}
 form.card{text-align:left}
+.cimg{display:block;width:100%;border-radius:18px;border:4px solid #fff;box-shadow:0 0 0 1px var(--gold2),0 14px 34px #0002}
+.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--gold2),0 14px 34px #0002;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 label{display:block;font-family:Hind,sans-serif;font-size:14px;color:var(--mute);letter-spacing:.06em;margin:14px 0 6px;text-transform:uppercase}
 input,select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-family:Hind,sans-serif;font-size:17px;color:var(--ink)}
 textarea{min-height:90px}
@@ -112,7 +127,7 @@ textarea{min-height:90px}
 "use strict";
 const API="https://ftlccyinrqrtweslmnai.supabase.co/functions/v1/wm";
 const Q=new URLSearchParams(location.search),W=(Q.get("w")||location.hash.replace(/^#/,"")||"").toLowerCase().replace(/[^a-z0-9-]/g,""),GK=(Q.get("g")||"").toLowerCase().replace(/[^a-z0-9]/g,"");
-let lang=Q.get("l")==="en"?1:(+localStorage.getItem("inv_l")||0),C=null,PH=[],GU=null,yes=null,sel=new Set();
+let CI="";let lang=Q.get("l")==="en"?1:(+localStorage.getItem("inv_l")||0),C=null,PH=[],GU=null,yes=null,sel=new Set();
 const T={
 open:["निमंत्रण खोलें","Open invitation"],warm:["आप सपरिवार सादर आमंत्रित हैं","You are warmly invited"],
 weds:["संग","weds"],days:["दिन","Days"],hrs:["घंटे","Hours"],mins:["मिनट","Minutes"],secs:["सेकंड","Seconds"],
@@ -130,7 +145,7 @@ share:["💬 व्हाट्सऐप पर भेजें","💬 Share on 
 thanksF:["आपकी उपस्थिति हमारा सौभाग्य होगी","Your presence will make our celebration complete"],blessing:["विघ्नहर्ता श्री गणेश इस शुभ बंधन को आशीर्वाद दें","May the remover of obstacles bless this union and every guest"],
 nf:["यह निमंत्रण अभी उपलब्ध नहीं है। परिवार से लिंक दोबारा माँगें।","This invitation is not available right now. Please ask the family for the link again."],
 son:["सुपुत्र","Son of"],dau:["सुपुत्री","Daughter of"],shareMsg:["💌 शुभ विवाह निमंत्रण","💌 Wedding invitation"],
-over:["शुभ विवाह संपन्न 🙏","Married! 🙏"],with:["सप्रेम","With love & blessings"]};
+over:["शुभ विवाह संपन्न 🙏","Married! 🙏"],cardT:["निमंत्रण पत्र","Our invitation card"],vidT:["निमंत्रण वीडियो","Invitation video"],watch:["▶ वीडियो देखें","▶ Watch the video"],big:["🔍 बड़ा करके देखें","🔍 Open full size"],with:["सप्रेम","With love & blessings"]};
 const t=k=>T[k][lang];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -149,7 +164,7 @@ const initials=()=>((C.groom||"").trim().charAt(0)+"·"+(C.bride||"").trim().cha
 
 async function load(){if(!W){fail();return}
  try{const r=await fetch(API+"?action=card&w="+encodeURIComponent(W)+(GK?"&g="+GK:""));const j=await r.json().catch(()=>({}));if(!r.ok||!j.card){fail();return}
-  C=j.card;PH=j.photos||[];GU=j.guest||null;if(Q.get("l")!=="en"&&!localStorage.getItem("inv_l")&&C.lang===1)lang=1;
+  C=j.card;PH=j.photos||[];CI=C.ci&&PH.length?PH.shift():"";const th=Q.get("t")||C.theme||"";if(/^[a-z]+$/.test(th))document.body.dataset.th=th;GU=j.guest||null;if(Q.get("l")!=="en"&&!localStorage.getItem("inv_l")&&C.lang===1)lang=1;
   $("msg").hidden=true;document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.l===lang));paintGate();$("gate").hidden=false;if(sessionStorage.getItem("inv_open_"+W))openGate(true)}
  catch(e){$("msgT").textContent=t("net")}}
 function fail(){$("msgT").textContent=t("nf")}
@@ -165,6 +180,8 @@ function paint(){if(!C)return;document.documentElement.lang=lang?"en":"hi";docum
   ${me?`<p class="cap" style="margin-top:22px" id="cdT">${t("count")}</p><div class="cd" id="cd"></div>`:""}
   </section>`;
  if(GU){h+=`<section class="fade"><div class="card"><p class="greet">🙏 ${t("dear")} ${esc(String(GU.name).replace(/\s+(ji|जी)$/i,""))} ${t("ji")},</p><p class="note">${t("warm")}${lang?".":"।"}</p></div></section>`}
+ if(CI)h+=`<section class="fade"><p class="cap">${t("cardT")}</p><a href="${esc(CI)}" target="_blank" rel="noopener"><img class="cimg" src="${esc(CI)}" alt="${esc(t("cardT"))}"></a><p class="small" style="margin-top:6px">${t("big")}</p></section>`;
+ const yt=ytId(C.vid);if(/^https:\/\//.test(C.vid||""))h+=`<section class="fade"><p class="cap">${t("vidT")}</p>${yt?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:`<a class="btn" href="${esc(C.vid)}" target="_blank" rel="noopener">${t("watch")}</a>`}</section>`;
  const note=pk(C.note);if(note)h+=`<section class="fade"><p class="cap">${t("welcome")}</p><div class="card"><p class="note">${esc(note)}</p></div></section>`;
  if(C.groom&&C.bride)h+=`<section class="fade"><p class="cap">${t("coupleT")}</p><div class="card couple">
   <div class="p"><small class="cap">${t("groom")}</small><b>${esc(C.groom)}</b>${C.gp?`<small>${t("son")} ${esc(C.gp)}</small>`:""}</div><div class="w">${t("weds")}</div>
@@ -200,6 +217,7 @@ function drawRsvp(state){const box=$("rsvpBox");if(!box)return;
   <label for="rNote">${t("note")}</label><textarea id="rNote" maxlength="400"></textarea>
   <p class="err" id="rErr" role="alert"></p>
   <button class="btn" id="rSend" style="width:100%;margin-top:6px">${t("send")}</button></form>`}
+const ytId=u=>{const m=String(u||"").match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:""};
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;

@@ -1741,9 +1741,12 @@ const CDT={tile:["निमंत्रण वेबसाइट","Invitation we
  msgH:["व्हाट्सऐप निमंत्रण में हर मेहमान का अपना लिंक अपने-आप जुड़ जाता है (संदेश में {link} लिखकर जगह चुन सकते हैं)।","Each guest's own link is added to the WhatsApp invite automatically (write {link} in the message to choose where)."],
  member:["परिवार के मुखिया यह पेज बदल सकते हैं। आप इसे देख और भेज सकते हैं।","The head of the family edits this page. You can view and share it."],
  notOn:["मुखिया ने अभी वेबसाइट चालू नहीं की है।","The head has not turned the website on yet."],
- rsvpS:["🌐 जवाब","🌐 RSVP"],create:["✅ वेबसाइट बनाएं और लिंक पाएं","✅ Create website & get link"],ready:["✅ आपकी निमंत्रण वेबसाइट तैयार है! देखें या व्हाट्सऐप पर भेजें:","✅ Your invitation website is ready! Preview it or send it on WhatsApp:"],
+ rsvpS:["🌐 जवाब","🌐 RSVP"],themeT:["🎨 डिज़ाइन चुनें","🎨 Choose a design"],cardT:["📜 आपका छपा निमंत्रण कार्ड (फ़ोटो)","📜 Your printed invitation card (photo)"],cardH:["कार्ड की साफ़ फ़ोटो खींचें। यह वेबसाइट में सबसे ऊपर दिखेगा।","Take a clear photo of the card. It shows at the top of the website."],cardAdd:["📷 कार्ड की फ़ोटो जोड़ें","📷 Add card photo"],cardChg:["📷 कार्ड बदलें","📷 Change card"],
+ vid:["🎬 निमंत्रण वीडियो का लिंक (YouTube)","🎬 Invitation video link (YouTube)"],vidH:["वीडियो YouTube पर डालें (Unlisted भी चलेगा) और उसका लिंक यहाँ चिपकाएं। वेबसाइट में वहीं चलेगा।","Upload the video to YouTube (Unlisted is fine) and paste its link here. It plays right on the website."],vidBad:["वीडियो लिंक https:// से शुरू होना चाहिए","The video link must start with https://"],auto:["✨ नाम, तारीखें, समय, पहनावा और घर का पता ऐप से अपने-आप भर दिए हैं। बस जांचें और बनाएं।","✨ Names, dates, times, dress and home address are filled from the app. Just check and create."],create:["✅ वेबसाइट बनाएं और लिंक पाएं","✅ Create website & get link"],ready:["✅ आपकी निमंत्रण वेबसाइट तैयार है! देखें या व्हाट्सऐप पर भेजें:","✅ Your invitation website is ready! Preview it or send it on WhatsApp:"],
  steps:["1) नीचे दूल्हा-दुल्हन, माता-पिता और कार्यक्रम का पता भरें।\n2) सबसे नीचे \"✅ वेबसाइट बनाएं\" दबाएं।\n3) अब मेहमान सूची से व्हाट्सऐप भेजें, हर मेहमान को उनका अपना लिंक अपने-आप जाएगा।","1) Fill in the couple, parents and function addresses below.\n2) Press \"✅ Create website\" at the bottom.\n3) Now send WhatsApp invites from the guest list. Each guest gets their own link automatically."],off2:["वेबसाइट बंद करें","Turn the website off"],made:["वेबसाइट बन गई 🎉","Website created 🎉"],up:["अपलोड हो रहा है…","Uploading…"],max:["6 फ़ोटो से ज़्यादा नहीं","No more than 6 photos"]};
 const ct=k=>CDT[k][L()];
+const CDTH=[["royal","👑 शाही मैरून","👑 Royal maroon","#6b1631","#b08431","#FAF6EF"],["marigold","🌼 गेंदा पीला","🌼 Marigold","#b54708","#d99a00","#FFF8E8"],["pink","🌸 गुलाबी फूल","🌸 Pink floral","#b0306a","#c99a4b","#FFF5F7"],["raj","🐘 राजस्थानी","🐘 Rajasthani","#1f3a7a","#d97706","#FBF3E4"],["white","🤍 सादा सफ़ेद","🤍 Classic white","#2b2b2b","#a8874a","#FFFFFF"]];
+const cdHome=f=>/घर|home/i.test((f.venue||[]).join(" "));
 const cdNote=["श्री गणेश जी और बड़ों के आशीर्वाद से, हम आपको इस शुभ अवसर पर सपरिवार सादर आमंत्रित करते हैं। आपकी उपस्थिति और आशीर्वाद से हमारा उत्सव पूरा होगा।","With the blessings of Lord Ganesha and our elders, we joyfully invite you and your family to celebrate with us. Your presence and blessings will make our celebration complete."];
 const cdOn=()=>!!(S.card&&S.card.on&&ses&&ses.code);
 const cdRid=()=>{const a=new Uint8Array(6);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join("")+Date.now().toString(36).slice(-2)};
@@ -1752,9 +1755,9 @@ function cardUrl(g){let u=CD_BASE+"?w="+encodeURIComponent(ses.code);if(g){if(!g
 function gMsg(msg,g){let s=String(msg||"");if(g)s=s.replaceAll("{name}",g.name);const u=cdOn()?cardUrl(g):"";if(s.includes("{link}"))return s.replaceAll("{link}",u);return u?s+"\n\n💌 "+CDT.linkL[0]+"\n"+(CDT.linkL[1])+"\n"+u:s}
 function pubCard(){const c=S.card||{},w=S.wd||{},x=c.evx||{};
  return{v:1,on:c.on?1:0,groom:c.groom||w.groom||"",bride:c.bride||w.bride||"",gp:c.gp||"",bp:c.bp||"",fam:(S.hl&&S.hl.mode==="family"&&S.hl.name)||(ses&&ses.name)||"",city:w.city||"",
-  note:c.note||cdNote,dress:c.dress||"",story:c.story||"",rsvp:c.rsvp===0?0:1,lang:S.lang?1:0,ph:(c.ph||[]).slice(0,6),
-  cname:c.call?(w.cname||""):"",cphone:c.call?(w.cphone||""):"",
-  ev:GFN.map(f=>{const e=x[f.k]||{};return{k:f.k,hi:f.hi,en:f.en,date:f.date,st:f.st,time:f.time||[tm12(f.st,0),tm12(f.st,1)],venue:f.venue||["",""],dress:f.dress||["",""],main:f===mainF()?1:0,addr:e.addr||"",map:e.map||"",note:e.note||""}})}}
+  note:c.note||cdNote,dress:c.dress||"",story:c.story||"",rsvp:c.rsvp===0?0:1,lang:S.lang?1:0,theme:c.theme||"royal",vid:/^https:\/\//.test(c.vid||"")?c.vid:"",ci:c.cimg?1:0,ph:(c.cimg?[c.cimg]:[]).concat((c.ph||[]).slice(0,6)),
+  cname:(c.call??(w.cphone?1:0))?(w.cname||""):"",cphone:(c.call??(w.cphone?1:0))?(w.cphone||""):"",
+  ev:GFN.map(f=>{const e=x[f.k]||{};return{k:f.k,hi:f.hi,en:f.en,date:f.date,st:f.st,time:f.time||[tm12(f.st,0),tm12(f.st,1)],venue:f.venue||["",""],dress:f.dress||["",""],main:f===mainF()?1:0,addr:e.addr!==undefined?e.addr:(cdHome(f)&&w.addr?w.addr:""),map:e.map||"",note:e.note||""}})}}
 function cardSnap(m){try{if(isHead()&&S.card)m["settings|card"]=JSON.stringify(pubCard());else if(last["settings|card"])m["settings|card"]=last["settings|card"]}catch(e){if(last["settings|card"])m["settings|card"]=last["settings|card"]}}
 document.body.insertAdjacentHTML("beforeend",`<dialog id="cdDlg"><form method="dialog" id="cdF" style="padding:18px" novalidate></form></dialog>`);
 let cdUrls={};
@@ -1764,18 +1767,27 @@ function openCard(){const h=isHead(),c=S.card||{},w=S.wd||{},x=c.evx||{};
  const acts=`<div class="row" style="margin:10px 0;flex-wrap:wrap"><button type="button" class="btn alt" id="cdView">${ct("view")}</button><button type="button" class="btn wa" id="cdShare">${ct("share")}</button><button type="button" class="btn alt" id="cdCopy">${ct("copy")}</button></div>`;
  if(!h){$("cdF").innerHTML=top+`<p class="note">${cdOn()?ct("member"):ct("notOn")}</p>`+(cdOn()?acts:"");$("cdDlg").showModal();return}
  $("cdF").innerHTML=top+`<input type="checkbox" id="cdOn" ${c.on?"checked":""} hidden><div id="cdStat" style="margin:10px 0"></div>`
+  +(c.on?"":`<p class="note" style="background:#fff8e1;border-radius:12px;padding:8px 10px">${ct("auto")}</p>`)
+  +`<div class="pfsec"><h3>${ct("themeT")}</h3><div id="cdTh" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px"></div></div>`
+  +`<div class="pfsec"><h3>${ct("cardT")}</h3><p class="note">${ct("cardH")}</p><div id="cdCi" style="margin:8px 0"></div><label class="btn alt" style="cursor:pointer;width:100%"><span id="cdCiL"></span><input type="file" id="cdCiFile" accept="image/*" hidden></label>`
+  +cdField("cdVid",ct("vid"),c.vid,0,"https://youtu.be/…")+`<small class="note">${ct("vidH")}</small></div>`
   +`<div class="pfsec">`+`<div class="row"><div class="grow">${cdField("cdG",ct("groom"),c.groom||w.groom)}</div><div class="grow">${cdField("cdB",ct("bride"),c.bride||w.bride)}</div></div>`
   +cdField("cdGP",ct("gp"),c.gp,0,L()?"Shri … & Smt …":"श्री … एवं श्रीमती …")+cdField("cdBP",ct("bp"),c.bp,0,L()?"Shri … & Smt …":"श्री … एवं श्रीमती …")
   +cdField("cdNote",ct("note"),typeof c.note==="string"?c.note:"",1,cdNote[L()])+`<small class="note">${ct("noteH")}</small></div>`
   +`<div class="pfsec"><h3>${ct("evT")}</h3>`+GFN.map(f=>{const e=x[f.k]||{};return`<div style="padding:10px;border-radius:14px;background:var(--soft);margin:8px 0"><b>${esc(fname(f.k))} · ${esc(fD(f))} · ${esc(pick(f.time||["",""]))}</b>`
-   +cdField("cdA_"+f.k,ct("addr"),e.addr,0,pick(f.venue||["",""]))+cdField("cdM_"+f.k,ct("map"),e.map,0,"https://maps.app.goo.gl/…")+cdField("cdN_"+f.k,ct("evNote"),e.note)+`</div>`}).join("")+`</div>`
+   +cdField("cdA_"+f.k,ct("addr"),e.addr!==undefined?e.addr:(cdHome(f)&&w.addr?w.addr:""),0,pick(f.venue||["",""]))+cdField("cdM_"+f.k,ct("map"),e.map,0,"https://maps.app.goo.gl/…")+cdField("cdN_"+f.k,ct("evNote"),e.note)+`</div>`}).join("")+`</div>`
   +`<div class="pfsec">`+cdField("cdDress",ct("dress"),c.dress,1)+cdField("cdStory",ct("story"),c.story,1)
   +`<label class="task" style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="cdRsvp" ${c.rsvp===0?"":"checked"} style="width:22px;height:22px"> ${ct("rsvp")}</label>`
-  +`<label class="task" style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="cdCall" ${c.call?"checked":""} style="width:22px;height:22px"> ${ct("call")}${w.cphone?" ("+esc(w.cphone)+")":""}</label></div>`
+  +`<label class="task" style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="cdCall" ${(c.call??(w.cphone?1:0))?"checked":""} style="width:22px;height:22px"> ${ct("call")}${w.cphone?" ("+esc(w.cphone)+")":""}</label></div>`
   +`<div class="pfsec"><h3>${ct("ph")}</h3><div id="cdPh" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0"></div><label class="btn alt" style="cursor:pointer;width:100%"><span id="cdPhL">${ct("addPh")}</span><input type="file" id="cdFile" accept="image/*" hidden></label></div>`
   +`<p class="row" style="margin-top:14px;position:sticky;bottom:0;background:var(--card);padding:8px 0"><button type="button" class="btn grow" id="cdSave"></button></p>`;
- cdAct=acts;drawCdStat();$("cdDlg").showModal();drawCdPh();try{micAll($("cdF"))}catch(e){}}
-let cdAct="";
+ cdAct=acts;cdThSel=c.theme||"royal";drawCdTh();drawCdStat();$("cdDlg").showModal();drawCdPh();drawCdCi();try{micAll($("cdF"))}catch(e){}}
+let cdAct="",cdThSel="royal";
+function drawCdTh(){const c=S.card||{},w=S.wd||{},nm=esc((c.groom||w.groom||"Rohan")+" & "+(c.bride||w.bride||"Priya"));
+ $("cdTh").innerHTML=CDTH.map(([k,hi,en,m,g,bg])=>`<button type="button" data-cdth="${k}" aria-pressed="${cdThSel===k}" style="cursor:pointer;border-radius:14px;padding:10px 8px;background:${bg};border:${cdThSel===k?"3px solid "+m:"1px solid #ddd"};text-align:center;font:inherit"><div style="color:${g};font-size:11px">॥ श्री गणेशाय नमः ॥</div><div style="font:22px/1.2 'Great Vibes',cursive;color:${m};margin:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nm}</div><div style="height:2px;background:${g};margin:4px 20%"></div><b style="font-size:14px;color:#222">${cdThSel===k?"✅ ":""}${L()?en:hi}</b></button>`).join("")}
+function drawCdCi(){const p=S.card&&S.card.cimg;$("cdCiL").textContent=p?ct("cardChg"):ct("cardAdd");
+ $("cdCi").innerHTML=p?`<div style="position:relative;max-width:240px">${cdUrls[p]?`<img src="${esc(cdUrls[p])}" alt="" style="width:100%;border-radius:12px">`:`<span>⏳</span>`}<button type="button" class="tag" data-cdcidel="1" style="position:absolute;top:4px;right:4px;min-height:28px;padding:0 8px">✕</button></div>`:"";
+ if(p&&!cdUrls[p])call("photourl",{paths:[p]}).then(r=>{if(r.ok&&r.j.urls&&r.j.urls[p]){cdUrls[p]=r.j.urls[p];drawCdCi()}})}
 function drawCdStat(){const on=$("cdOn").checked;$("cdSave").textContent=on?ct("save"):ct("create");
  $("cdStat").innerHTML=on?`<div style="padding:12px;border-radius:14px;background:#e8f6ee;border:1px solid #9fd8b6"><b>${ct("ready")}</b><p class="note" style="word-break:break-all;margin:6px 0">${esc(cardUrl(null))}</p>${cdAct}<p class="note">${ct("msgH")}</p><button type="button" class="hb" id="cdOff" style="margin-top:4px">${ct("off2")}</button></div>`:`<div style="padding:12px;border-radius:14px;background:var(--soft)"><p class="note" style="white-space:pre-line;margin:0;font-size:17px">${ct("steps")}</p></div>`}
 function drawCdPh(){const P=(S.card&&S.card.ph)||[],need=P.filter(p=>!cdUrls[p]);
@@ -1784,9 +1796,12 @@ function drawCdPh(){const P=(S.card&&S.card.ph)||[],need=P.filter(p=>!cdUrls[p])
 function cdRead(){const c=Object.assign({},S.card||{}),v=id=>($(id)?$(id).value.trim():"");
  c.on=$("cdOn").checked?1:0;c.groom=v("cdG");c.bride=v("cdB");c.gp=v("cdGP");c.bp=v("cdBP");c.note=v("cdNote");c.dress=v("cdDress");c.story=v("cdStory");c.rsvp=$("cdRsvp").checked?1:0;c.call=$("cdCall").checked?1:0;
  const x={};GFN.forEach(f=>{const e={addr:v("cdA_"+f.k),map:v("cdM_"+f.k),note:v("cdN_"+f.k)};if(e.map&&!/^https:\/\//.test(e.map))e.map="";if(e.addr||e.map||e.note)x[f.k]=e});
- Object.keys(c.evx||{}).forEach(k=>{if(!GFN.some(f=>f.k===k))x[k]=c.evx[k]});c.evx=x;c.ph=(S.card&&S.card.ph)||[];return c}
+ Object.keys(c.evx||{}).forEach(k=>{if(!GFN.some(f=>f.k===k))x[k]=c.evx[k]});c.evx=x;c.ph=(S.card&&S.card.ph)||[];c.cimg=(S.card&&S.card.cimg)||"";c.theme=cdThSel;const vd=v("cdVid");c.vid=/^https:\/\//.test(vd)?vd:"";return c}
 function cdStore(){if(!isHead()||!$("cdOn"))return;S.card=cdRead();const w=S.wd||(S.wd={});if(S.card.groom&&!w.groom)w.groom=S.card.groom;if(S.card.bride&&!w.bride)w.bride=S.card.bride;save()}
 $("cdF").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.cdth){cdThSel=b.dataset.cdth;drawCdTh();cdStore();return}
+ if(b.dataset.cdcidel){e.preventDefault();cdStore();const p=S.card.cimg;S.card.cimg="";save();drawCdCi();if(p)call("photodel",{path:p});return}
+ if(b.id==="cdSave"&&$("cdVid").value.trim()&&!/^https:\/\//.test($("cdVid").value.trim())){toast(ct("vidBad"));$("cdVid").focus();return}
  if(b.dataset.cdphdel!==undefined){e.preventDefault();cdStore();const P=S.card.ph||[],i=+b.dataset.cdphdel,p=P[i];if(!p)return;S.card.ph=P.filter((_,j)=>j!==i);save();drawCdPh();call("photodel",{path:p});return}
  if(b.id==="cdSave"){const was=$("cdOn").checked;$("cdOn").checked=true;cdStore();render();if(was){toast(t("saved"));$("cdDlg").close()}else{drawCdStat();toast(ct("made"));$("cdStat").scrollIntoView({block:"start",behavior:"smooth"})}return}
  if(b.id==="cdOff"){$("cdOn").checked=false;cdStore();render();drawCdStat();return}
@@ -1794,6 +1809,9 @@ $("cdF").addEventListener("click",async e=>{const b=e.target.closest("button");i
  if(b.id==="cdView"){cdStore();window.open(u+"&l="+(L()?"en":"hi"),"_blank","noopener")}
  else if(b.id==="cdShare"){cdStore();const c=pubCard();shareText(`💌 ${L()?"Wedding invitation":"शुभ विवाह निमंत्रण"}${c.groom&&c.bride?"\n"+c.groom+" ❤ "+c.bride:""}\n${u}`)}
  else if(b.id==="cdCopy"){cdStore();try{await navigator.clipboard.writeText(u);toast(ct("copied"))}catch(x){prompt("",u)}}});
+$("cdF").addEventListener("change",async e=>{if(e.target.id!=="cdCiFile")return;const f=e.target.files[0];e.target.value="";if(!f)return;cdStore();$("cdCiL").textContent=ct("up");
+ try{const img=await shrinkImg(f),r=await call("photoup",{image:img});if(!r.ok){toast(lErr(r.j));drawCdCi();return}const old=S.card.cimg;cdUrls[r.j.path]="data:image/jpeg;base64,"+img;S.card.cimg=r.j.path;save();drawCdCi();if(old)call("photodel",{path:old})}
+ catch(x){toast(t("offline"));drawCdCi()}});
 $("cdF").addEventListener("change",async e=>{if(e.target.id!=="cdFile")return;const f=e.target.files[0];e.target.value="";if(!f)return;cdStore();
  if(((S.card&&S.card.ph)||[]).length>=6){toast(ct("max"));return}$("cdPhL").textContent=ct("up");
  try{const img=await shrinkImg(f),r=await call("photoup",{image:img});if(!r.ok){toast(lErr(r.j));return}cdUrls[r.j.path]="data:image/jpeg;base64,"+img;S.card.ph=[...(S.card.ph||[]),r.j.path];save();drawCdPh()}
