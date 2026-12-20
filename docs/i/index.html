@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ftlccyinrqrtweslmnai.supabase.co; connect-src 'self' https://ftlccyinrqrtweslmnai.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>शुभ विवाह निमंत्रण · Wedding invitation</title>
+<meta name="description" content="आप सपरिवार सादर आमंत्रित हैं · You are warmly invited">
+<meta property="og:title" content="💌 शुभ विवाह निमंत्रण · Wedding invitation">
+<meta property="og:description" content="आप सपरिवार सादर आमंत्रित हैं · You and your family are warmly invited">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF6EF">
+<link rel="icon" href="/icons/w192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi:ital@0;1&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6EF;--card:#fffdf9;--ink:#2b1a1f;--mute:#7a6568;--line:#eadcc6;--m:#6b1631;--m2:#8e2343;--gold:#b08431;--gold2:#e7c77f;--soft:#f5ecdd;--ok:#1d7a4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) radial-gradient(#e9dcc3 1px,transparent 1px) 0 0/22px 22px;color:var(--ink);font:17px/1.6 "Cormorant Garamond","Tiro Devanagari Hindi",Hind,Georgia,serif;-webkit-font-smoothing:antialiased}
+.hi{font-family:"Tiro Devanagari Hindi",Hind,serif}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 40px}
+.lang{position:fixed;top:12px;right:12px;z-index:20;display:flex;background:#fffdf9e6;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 4px 14px #6b163114}
+.lang button{background:none;border:0;color:var(--mute);padding:4px 14px;min-height:36px;font-weight:700;border-radius:999px;cursor:pointer;font-family:Hind,sans-serif;font-size:15px}
+.lang button[aria-pressed=true]{background:var(--m);color:#fff}
+.shl{color:var(--gold);font-family:"Tiro Devanagari Hindi",serif;letter-spacing:.04em;font-size:17px;text-align:center}
+/* envelope gate */
+#gate{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:var(--bg) radial-gradient(#e9dcc3 1px,transparent 1px) 0 0/22px 22px;transition:opacity .8s,visibility .8s;padding:20px}
+#gate.go{opacity:0;visibility:hidden}
+.env{position:relative;width:min(330px,86vw);aspect-ratio:1.45;margin:18px auto 30px;border-radius:14px;background:linear-gradient(#fbf3e6,#f3e6d0);box-shadow:0 18px 40px #6b16311f;border:1px solid #e7d3b0;overflow:hidden}
+.env:before{content:"";position:absolute;inset:0 0 auto 0;height:62%;background:linear-gradient(160deg,#efdfc2,#e6d2ae);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+#gate.open .env:before{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9b2c4d,var(--m));border:3px solid var(--gold2);display:grid;place-items:center;color:var(--gold2);font:28px "Great Vibes",cursive;box-shadow:0 6px 16px #6b163150;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(var(--m2),var(--m));color:#f8e7c2;font-weight:700;letter-spacing:.08em;text-decoration:none;cursor:pointer;font-size:17px}
+.btn.alt{background:var(--card);color:var(--m)}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff;letter-spacing:.02em}
+.btn[disabled]{opacity:.6}
+.cap{font-size:13px;letter-spacing:.28em;color:var(--mute);text-transform:uppercase;font-family:Hind,sans-serif}
+html[lang=hi] .cap,html[lang=hi] .hdate{letter-spacing:.03em}
+/* sections */
+section{padding:46px 0 8px;text-align:center}
+h2{font-weight:600;font-size:34px;color:var(--m);margin:6px 0 16px;line-height:1.15}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:60px}
+.names{font:clamp(54px,15vw,86px)/1.05 "Great Vibes",cursive;color:var(--m);margin:10px 0}
+.names .amp{display:block;font-size:.55em;color:var(--gold)}
+.hdate{font-size:20px;letter-spacing:.22em;color:var(--m2);font-weight:700}
+.orn{width:180px;height:14px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent);mask:radial-gradient(circle at 50% 50%,#000 4px,transparent 5px) center/14px 14px repeat-x,linear-gradient(#000,#000) center/100% 1px no-repeat}
+.cd{display:flex;gap:10px;justify-content:center;margin:20px 0 6px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:66px;padding:8px 6px;box-shadow:0 6px 18px #6b16310d}
+.cd b{display:block;font-size:30px;color:var(--m);line-height:1.1}
+.cd small{font-family:Hind,sans-serif;font-size:12px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:0 10px 30px #6b16310f;text-align:center}
+.greet{font-size:22px;color:var(--m)}
+.note{white-space:pre-line;font-size:19px}
+.couple{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.couple .p b{display:block;font:40px/1.1 "Great Vibes",cursive;color:var(--m)}
+.couple .p small{display:block;color:var(--mute);font-size:16px}
+.couple .w{font:26px "Great Vibes",cursive;color:var(--gold)}
+@media(max-width:480px){.couple{grid-template-columns:1fr}.couple .w{margin:4px 0}}
+.ev{display:grid;grid-template-columns:86px 1fr;gap:16px;text-align:left;margin:14px 0;padding:18px}
+.ev .d{border-right:1px solid var(--line);text-align:center;padding-right:10px}
+.ev .d b{display:block;font-size:40px;line-height:1;color:var(--m)}
+.ev .d small{display:block;font-family:Hind,sans-serif;font-size:13px;color:var(--mute);letter-spacing:.06em}
+.ev h3{margin:0 0 2px;font-size:25px;color:var(--m)}
+.ev .meta{font-family:Hind,sans-serif;font-size:15px;color:var(--mute);margin:0 0 6px}
+.ev p{margin:4px 0}
+.ev .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ev .row a,.ev .row button{min-height:40px;padding:0 14px;font-size:14px;letter-spacing:.04em}
+.ev.main{border-color:var(--gold);box-shadow:0 10px 30px #b0843126}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 0 0 1px var(--gold2),0 10px 24px #6b163118}
+.gal img:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:4/3}
+form.card{text-align:left}
+label{display:block;font-family:Hind,sans-serif;font-size:14px;color:var(--mute);letter-spacing:.06em;margin:14px 0 6px;text-transform:uppercase}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-family:Hind,sans-serif;font-size:17px;color:var(--ink)}
+textarea{min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-family:Hind,sans-serif;font-size:16px}
+.chip[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn .chip{min-height:54px;font-size:17px;border-radius:14px}
+.yn .chip[data-yes="1"][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.err{color:#b3261e;font-family:Hind,sans-serif;min-height:1.2em;margin:10px 0 0}
+.done{font-size:22px;color:var(--ok)}
+.foot{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:16px}
+.foot .btn{width:min(100%,360px)}
+.small{font-family:Hind,sans-serif;font-size:14px;color:var(--mute)}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.fade.in{opacity:1;transform:none}
+#msg{padding:30vh 20px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="0" aria-pressed="true">हिंदी</button><button type="button" data-l="1" aria-pressed="false">English</button></div>
+<div id="msg"><p class="shl">॥ श्री गणेशाय नमः ॥</p><p id="msgT">⏳</p></div>
+<div id="gate" hidden>
+ <div style="text-align:center">
+  <p class="shl">॥ श्री गणेशाय नमः ॥</p>
+  <p class="cap" id="gCouple"></p>
+  <div class="env"><button type="button" class="seal" id="seal" aria-label="Open"></button></div>
+  <button type="button" class="btn" id="openB"></button>
+  <p class="cap" id="gSub" style="margin-top:14px"></p>
+ </div>
+</div>
+<main class="wrap" id="app" hidden></main>
+<script>
+"use strict";
+const API="https://ftlccyinrqrtweslmnai.supabase.co/functions/v1/wm";
+const Q=new URLSearchParams(location.search),W=(Q.get("w")||location.hash.replace(/^#/,"")||"").toLowerCase().replace(/[^a-z0-9-]/g,""),GK=(Q.get("g")||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+let lang=Q.get("l")==="en"?1:(+localStorage.getItem("inv_l")||0),C=null,PH=[],GU=null,yes=null,sel=new Set();
+const T={
+open:["निमंत्रण खोलें","Open invitation"],warm:["आप सपरिवार सादर आमंत्रित हैं","You are warmly invited"],
+weds:["संग","weds"],days:["दिन","Days"],hrs:["घंटे","Hours"],mins:["मिनट","Minutes"],secs:["सेकंड","Seconds"],
+count:["शुभ घड़ी में बाकी","The countdown to forever begins"],dear:["आदरणीय","Dear"],ji:["जी","ji"],
+welcome:["सादर निमंत्रण","With folded hands"],coupleT:["वर और वधू","The bride & the groom"],groom:["वर","The groom"],bride:["वधू","The bride"],
+sched:["कार्यक्रम","Wedding celebration schedule"],schedC:["शुभ अवसर","Celebrations"],map:["📍 नक्शा","📍 Map"],cal:["📅 कैलेंडर में जोड़ें","📅 Add to calendar"],
+dress:["पहनावा","Dress"],venue:["स्थान","Venue"],dressT:["पहनावा","Dress code"],story:["हमारी कहानी","Our story"],gal:["यादें","Moments & memories"],
+rsvpC:["आने की पुष्टि","RSVP"],rsvpT:["क्या आप आ रहे हैं?","Will you join us?"],yesB:["✅ हाँ, ज़रूर आएंगे","✅ Yes, we will come"],noB:["🙏 नहीं आ पाएंगे","🙏 Sorry, can't come"],
+name:["आपका नाम","Your full name"],phone:["मोबाइल नंबर","Mobile number"],place:["आपका शहर / गाँव","Your town / city"],n:["कितने लोग आएंगे","Number of guests"],
+fns:["किन कार्यक्रमों में आएंगे","Functions you plan to attend"],arr:["कब पहुँचेंगे (तारीख)","Expected arrival date"],note:["वर-वधू के लिए संदेश","A message for the couple"],
+send:["भेजें","Submit RSVP"],sending:["भेज रहे हैं…","Sending…"],thanks:["धन्यवाद! 🙏 आपका जवाब परिवार तक पहुँच गया।","Thank you! 🙏 Your reply has reached the family."],
+thanksNo:["धन्यवाद! आपका आशीर्वाद हमारे साथ है। 🙏","Thank you! Your blessings are with us. 🙏"],already:["आपने जवाब दे दिया है","You have already replied"],change:["जवाब बदलें","Change my reply"],
+pickYN:["कृपया हाँ या ना चुनें","Please choose yes or no"],needName:["कृपया नाम लिखें","Please write your name"],busy:["बहुत बार भेजा गया, थोड़ी देर बाद कोशिश करें","Too many tries, please try a little later"],net:["इंटरनेट नहीं है, फिर कोशिश करें","No internet, please try again"],
+share:["💬 व्हाट्सऐप पर भेजें","💬 Share on WhatsApp"],ics:["📅 सारे कार्यक्रम कैलेंडर में","📅 Add all functions to calendar"],call:["📞 परिवार से बात करें","📞 Call the family"],
+thanksF:["आपकी उपस्थिति हमारा सौभाग्य होगी","Your presence will make our celebration complete"],blessing:["विघ्नहर्ता श्री गणेश इस शुभ बंधन को आशीर्वाद दें","May the remover of obstacles bless this union and every guest"],
+nf:["यह निमंत्रण अभी उपलब्ध नहीं है। परिवार से लिंक दोबारा माँगें।","This invitation is not available right now. Please ask the family for the link again."],
+son:["सुपुत्र","Son of"],dau:["सुपुत्री","Daughter of"],shareMsg:["💌 शुभ विवाह निमंत्रण","💌 Wedding invitation"],
+over:["शुभ विवाह संपन्न 🙏","Married! 🙏"],with:["सप्रेम","With love & blessings"]};
+const t=k=>T[k][lang];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MLN=[["जनवरी","January"],["फ़रवरी","February"],["मार्च","March"],["अप्रैल","April"],["मई","May"],["जून","June"],["जुलाई","July"],["अगस्त","August"],["सितंबर","September"],["अक्टूबर","October"],["नवंबर","November"],["दिसंबर","December"]];
+const WDN=[["रविवार","Sunday"],["सोमवार","Monday"],["मंगलवार","Tuesday"],["बुधवार","Wednesday"],["गुरुवार","Thursday"],["शुक्रवार","Friday"],["शनिवार","Saturday"]];
+const pd=s=>{const[a,b,c]=String(s||"").split("-").map(Number);return new Date(a,(b||1)-1,c||1)};
+const dl=s=>{const d=pd(s);return d.getDate()+" "+MLN[d.getMonth()][lang]+" "+d.getFullYear()};
+const pk=a=>Array.isArray(a)?(a[lang]||a[0]||""):(a||"");
+const evName=e=>lang?(e.en||e.hi):(e.hi||e.en);
+const evs=()=>(C&&Array.isArray(C.ev)?C.ev:[]).filter(e=>e&&e.date);
+function range(){const E=evs();if(!E.length)return"";const a=pd(E[0].date),z=pd(E[E.length-1].date);if(E.length===1||+a===+z)return dl(E[0].date);
+ return a.getMonth()===z.getMonth()?`${a.getDate()} – ${z.getDate()} ${MLN[z.getMonth()][lang]} ${z.getFullYear()}`:`${a.getDate()} ${MLN[a.getMonth()][lang]} – ${dl(E[E.length-1].date)}`}
+const mainEv=()=>evs().find(e=>e.main)||evs()[evs().length-1];
+const mapUrl=e=>e.map&&/^https:\/\//.test(e.map)?e.map:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([e.addr||pk(e.venue),C.city].filter(Boolean).join(", "));
+const initials=()=>((C.groom||"").trim().charAt(0)+"·"+(C.bride||"").trim().charAt(0)).replace(/^·|·$/g,"")||"♥";
+
+async function load(){if(!W){fail();return}
+ try{const r=await fetch(API+"?action=card&w="+encodeURIComponent(W)+(GK?"&g="+GK:""));const j=await r.json().catch(()=>({}));if(!r.ok||!j.card){fail();return}
+  C=j.card;PH=j.photos||[];GU=j.guest||null;if(Q.get("l")!=="en"&&!localStorage.getItem("inv_l")&&C.lang===1)lang=1;
+  $("msg").hidden=true;document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.l===lang));paintGate();$("gate").hidden=false;if(sessionStorage.getItem("inv_open_"+W))openGate(true)}
+ catch(e){$("msgT").textContent=t("net")}}
+function fail(){$("msgT").textContent=t("nf")}
+function paintGate(){$("gCouple").textContent=C.groom&&C.bride?`${C.groom} & ${C.bride} · ${range()}`:range();$("seal").textContent=initials();$("openB").textContent=t("open");$("gSub").textContent=t("warm")}
+function openGate(fast){sessionStorage.setItem("inv_open_"+W,"1");$("gate").classList.add("open");setTimeout(()=>$("gate").classList.add("go"),fast?0:650);paint();$("app").hidden=false;setTimeout(()=>$("gate").hidden=true,fast?0:1500)}
+$("openB").onclick=()=>openGate();$("seal").onclick=()=>openGate();
+
+function paint(){if(!C)return;document.documentElement.lang=lang?"en":"hi";document.title=(C.groom&&C.bride?`${C.groom} & ${C.bride} · `:"")+t("shareMsg").replace("💌 ","");
+ const E=evs(),me=mainEv(),fam=C.fam||"";
+ let h=`<section class="hero"><p class="shl">॥ श्री गणेशाय नमः ॥</p><p class="cap">${esc(fam||t("welcome"))}</p>
+  ${C.groom&&C.bride?`<div class="names">${esc(C.groom)}<span class="amp">&amp;</span>${esc(C.bride)}</div>`:`<div class="names">${esc(t("shareMsg").replace("💌 ",""))}</div>`}
+  <div class="orn"></div><p class="hdate">${esc(range())}</p>${C.city?`<p class="cap">${esc(C.city)}</p>`:""}
+  ${me?`<p class="cap" style="margin-top:22px" id="cdT">${t("count")}</p><div class="cd" id="cd"></div>`:""}
+  </section>`;
+ if(GU){h+=`<section class="fade"><div class="card"><p class="greet">🙏 ${t("dear")} ${esc(String(GU.name).replace(/\s+(ji|जी)$/i,""))} ${t("ji")},</p><p class="note">${t("warm")}${lang?".":"।"}</p></div></section>`}
+ const note=pk(C.note);if(note)h+=`<section class="fade"><p class="cap">${t("welcome")}</p><div class="card"><p class="note">${esc(note)}</p></div></section>`;
+ if(C.groom&&C.bride)h+=`<section class="fade"><p class="cap">${t("coupleT")}</p><div class="card couple">
+  <div class="p"><small class="cap">${t("groom")}</small><b>${esc(C.groom)}</b>${C.gp?`<small>${t("son")} ${esc(C.gp)}</small>`:""}</div><div class="w">${t("weds")}</div>
+  <div class="p"><small class="cap">${t("bride")}</small><b>${esc(C.bride)}</b>${C.bp?`<small>${t("dau")} ${esc(C.bp)}</small>`:""}</div></div></section>`;
+ if(E.length)h+=`<section class="fade"><p class="cap">${t("schedC")}</p><h2>${t("sched")}</h2>${E.map((e,i)=>{const d=pd(e.date);return`<div class="card ev${e===me?" main":""}">
+  <div class="d"><b>${d.getDate()}</b><small>${esc(MLN[d.getMonth()][lang])}</small><small>${esc(WDN[d.getDay()][lang])}</small></div>
+  <div><h3>${esc(evName(e))}</h3><p class="meta">🕒 ${esc(pk(e.time))}${pk(e.venue)?" · "+esc(pk(e.venue)):""}</p>
+  ${e.addr?`<p>📍 ${esc(e.addr)}</p>`:""}${pk(e.dress)&&pk(e.dress)!=="—"?`<p>👗 ${t("dress")}: ${esc(pk(e.dress))}</p>`:""}${e.note?`<p>${esc(e.note)}</p>`:""}
+  <div class="row">${e.addr||e.map||pk(e.venue)?`<a class="btn alt" href="${esc(mapUrl(e))}" target="_blank" rel="noopener">${t("map")}</a>`:""}<button type="button" class="btn alt" data-ics="${i}">${t("cal")}</button></div></div></div>`}).join("")}</section>`;
+ if(C.dress)h+=`<section class="fade"><p class="cap">${t("dressT")}</p><div class="card"><p class="note">${esc(C.dress)}</p></div></section>`;
+ if(C.story)h+=`<section class="fade"><p class="cap">${t("story")}</p><div class="card"><p class="note">${esc(C.story)}</p></div></section>`;
+ if(PH.length)h+=`<section class="fade"><p class="cap">${t("gal")}</p><div class="gal">${PH.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div></section>`;
+ if(C.rsvp!==0)h+=`<section class="fade" id="rsvp"><p class="cap">${t("rsvpC")}</p><h2>${t("rsvpT")}</h2><div id="rsvpBox"></div></section>`;
+ h+=`<section class="fade"><p class="shl">॥ श्री गणेशाय नमः ॥</p><p class="note">${t("blessing")}</p><p class="cap" style="margin-top:20px">${t("with")}</p>
+  <div class="names" style="font-size:44px">${esc(C.groom&&C.bride?C.groom+" & "+C.bride:fam)}</div>${fam&&C.groom?`<p class="cap">${esc(fam)}</p>`:""}<p class="note">${t("thanksF")}</p>
+  <div class="foot"><button type="button" class="btn wa" id="shareB">${t("share")}</button>${E.length?`<button type="button" class="btn alt" id="icsAll">${t("ics")}</button>`:""}${C.cphone?`<a class="btn alt" href="tel:${esc(String(C.cphone).replace(/[^\d+]/g,""))}">${t("call")}${C.cname?" · "+esc(C.cname):""}</a>`:""}</div>
+  <p class="small" style="margin-top:26px">${esc(C.groom&&C.bride?C.groom+" ❤ "+C.bride+" · ":"")}${esc(range())}</p></section>`;
+ $("app").innerHTML=h;if(C.rsvp!==0)drawRsvp(drawRsvp.edit?"":drawRsvp.sent?"sent":GU&&GU.rsvp?"done":"");tick();observe()}
+
+function drawRsvp(state){const box=$("rsvpBox");if(!box)return;
+ if(state==="done"||state==="sent"){const r=state==="sent"?{yes:yes?1:0}:GU.rsvp;box.innerHTML=`<div class="card"><p class="done">${r.yes?t("thanks"):t("thanksNo")}</p>${state==="done"?`<p class="small">${t("already")}</p>`:""}<button type="button" class="btn alt" id="chgB" style="margin-top:10px">${t("change")}</button></div>`;return}
+ const E=evs();if(!sel.size)(GU&&GU.fn&&GU.fn.length?GU.fn:E.map(e=>e.k)).forEach(k=>sel.add(k));
+ if(yes===null&&GU&&GU.rsvp)yes=!!GU.rsvp.yes;
+ box.innerHTML=`<form class="card" id="rf" novalidate>
+  <div class="yn"><button type="button" class="chip" data-yes="1" aria-pressed="${yes===true}">${t("yesB")}</button><button type="button" class="chip" data-yes="0" aria-pressed="${yes===false}">${t("noB")}</button></div>
+  <label for="rName">${t("name")}</label><input id="rName" autocomplete="name" maxlength="80" value="${esc(GU?GU.name:"")}">
+  ${GU?"":`<label for="rPhone">${t("phone")}</label><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15"><label for="rPlace">${t("place")}</label><input id="rPlace" maxlength="60">`}
+  <div id="yesOnly" ${yes===false?"hidden":""}>
+  <label for="rN">${t("n")}</label><select id="rN">${Array.from({length:20},(_,i)=>`<option value="${i+1}" ${(GU?+GU.n||1:1)===i+1?"selected":""}>${i+1}</option>`).join("")}</select>
+  ${E.length>1?`<label>${t("fns")}</label><div class="chips" id="rFns">${E.map(e=>`<button type="button" class="chip" data-fk="${esc(e.k)}" aria-pressed="${sel.has(e.k)}">${esc(evName(e))} · ${pd(e.date).getDate()} ${esc(MLN[pd(e.date).getMonth()][lang].slice(0,3))}</button>`).join("")}</div>`:""}
+  ${E.length?`<label for="rArr">${t("arr")}</label><input id="rArr" type="date" min="${esc(addD(E[0].date,-15))}" max="${esc(E[E.length-1].date)}">`:""}
+  </div>
+  <label for="rNote">${t("note")}</label><textarea id="rNote" maxlength="400"></textarea>
+  <p class="err" id="rErr" role="alert"></p>
+  <button class="btn" id="rSend" style="width:100%;margin-top:6px">${t("send")}</button></form>`}
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.l!==undefined){lang=+b.dataset.l;localStorage.setItem("inv_l",lang);document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(C){paintGate();if(!$("app").hidden){const keep=$("rf")?{...rsvpVals()}:null;paint();if(keep)restore(keep)}}else fail();return}
+ if(b.dataset.yes!==undefined){yes=b.dataset.yes==="1";b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));$("yesOnly").hidden=!yes;$("rErr").textContent="";return}
+ if(b.dataset.fk!==undefined){const k=b.dataset.fk;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",sel.has(k));return}
+ if(b.dataset.ics!==undefined){dlIcs([evs()[+b.dataset.ics]]);return}
+ if(b.id==="icsAll"){dlIcs(evs());return}
+ if(b.id==="shareB"){share();return}
+ if(b.id==="chgB"){drawRsvp.edit=1;drawRsvp.sent=0;drawRsvp("");return}});
+function rsvpVals(){const v=id=>$(id)?$(id).value:"";return{name:v("rName"),phone:v("rPhone"),place:v("rPlace"),n:v("rN"),arr:v("rArr"),note:v("rNote")}}
+function restore(o){const s=(id,v)=>{if($(id)&&v)$(id).value=v};s("rName",o.name);s("rPhone",o.phone);s("rPlace",o.place);s("rN",o.n);s("rArr",o.arr);s("rNote",o.note)}
+document.addEventListener("submit",async e=>{if(e.target.id!=="rf")return;e.preventDefault();const v=rsvpVals();
+ if(yes===null){$("rErr").textContent=t("pickYN");return}if(!v.name.trim()){$("rErr").textContent=t("needName");$("rName").focus();return}
+ const b=$("rSend");b.disabled=true;b.textContent=t("sending");
+ try{const r=await fetch(API+"?action=rsvp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({w:W,g:GK,yes,name:v.name.trim(),phone:v.phone,place:v.place,n:+v.n||1,fns:[...sel],arr:v.arr,note:v.note})});
+  if(r.ok){drawRsvp.edit=0;if(GU)GU.rsvp={yes:yes?1:0};else drawRsvp.sent=1;drawRsvp("sent");$("rsvp").scrollIntoView({block:"center"});return}
+  $("rErr").textContent=r.status===429?t("busy"):r.status===400?t("needName"):t("net")}
+ catch(x){$("rErr").textContent=t("net")}
+ b.disabled=false;b.textContent=t("send")});
+
+function share(){const url=location.origin+location.pathname+"?w="+encodeURIComponent(W);const txt=`${t("shareMsg")}\n${C.groom&&C.bride?C.groom+" ❤ "+C.bride+"\n":""}${range()}\n${url}`;
+ if(navigator.share)navigator.share({text:txt}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener")}
+const icsEsc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+function dlIcs(E){const p=n=>String(n).padStart(2,"0"),fl=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(d.getHours())+p(d.getMinutes())+"00";
+ const now=new Date(),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//opdmanager//wedding invite//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+ E.forEach((e,i)=>{const[h,m]=String(e.st||"10:00").split(":").map(Number),s=pd(e.date);s.setHours(h||0,m||0);const z=new Date(+s+3*36e5);
+  L.push("BEGIN:VEVENT","UID:"+W+"-"+e.k+"-"+e.date+"@wedding.opdmanager.in","DTSTAMP:"+now.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),"DTSTART:"+fl(s),"DTEND:"+fl(z),
+   "SUMMARY:"+icsEsc(evName(e)+(C.groom&&C.bride?" · "+C.groom+" & "+C.bride:"")),"LOCATION:"+icsEsc(e.addr||[pk(e.venue),C.city].filter(Boolean).join(", ")),"DESCRIPTION:"+icsEsc(location.href),
+   "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(evName(e)),"TRIGGER:-PT12H","END:VALARM","END:VEVENT")});
+ L.push("END:VCALENDAR");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download=(E.length===1?E[0].k:"wedding")+".ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+let timer=0;function tick(){clearTimeout(timer);const el=$("cd"),me=mainEv();if(!el||!me)return;const[h,m]=String(me.st||"10:00").split(":").map(Number),d=pd(me.date);d.setHours(h||0,m||0);let s=Math.floor((d-Date.now())/1000);
+ if(s<=0){el.innerHTML="";$("cdT").textContent=t("over");return}
+ const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);s%=60;
+ el.innerHTML=[[D,"days"],[H,"hrs"],[M,"mins"],[s,"secs"]].map(([n,k])=>`<div><b>${n}</b><small>${t(k)}</small></div>`).join("");timer=setTimeout(tick,1000)}
+function observe(){const els=document.querySelectorAll(".fade");if(!("IntersectionObserver" in window)){els.forEach(x=>x.classList.add("in"));return}
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});els.forEach(x=>io.observe(x))}
+document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.l===lang));
+load();
+</script>
+</body>
+</html>
